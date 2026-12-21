@@ -26,10 +26,12 @@ export const modes: Mode[] = [
 const bypass: Mode = { value: 'bypassPermissions', icon: ShieldOff };
 
 export default function PermissionMenu({
+  codex,
   mode,
   disabled,
   change,
 }: {
+  codex?: boolean;
   mode: PermissionMode;
   disabled: boolean;
   change: (mode: PermissionMode) => void;
@@ -39,7 +41,7 @@ export default function PermissionMenu({
   const [confirming, setConfirming] = useState(false);
   const allowed = usePrefs().bypassPermissions;
   // A session already in that mode shows it, whatever the setting says now.
-  const offered = allowed || mode === bypass.value ? [...modes, bypass] : modes;
+  const offered = codex ? modes : allowed || mode === bypass.value ? [...modes, bypass] : modes;
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;

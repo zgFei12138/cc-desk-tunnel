@@ -45,7 +45,13 @@ export function packageServer(root, output) {
         'packages/protocol/package.json',
         'packages/protocol/src',
         'scripts/install-linux.sh',
-        'deploy',
+        'README.md',
+        'NOTICE',
+        'LICENSE',
+        'deploy/manage.sh',
+        'deploy/compose.yml',
+        'deploy/docker',
+        'deploy/nginx.conf.example',
         '-C',
         staging,
         'apps/server/web',
@@ -66,5 +72,5 @@ export function packageServer(root, output) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('..', import.meta.url));
-  packageServer(root, resolve(process.argv[2] ?? '.local/cc-desk-tunnel-server.tar.gz'));
+  packageServer(root, resolve(process.argv[2] ?? '.local/cxdt-server.tar.gz'));
 }

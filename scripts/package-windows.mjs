@@ -19,18 +19,18 @@ for (const file of ['openssh/ccdt-sshd.exe', 'openssh/ssh-keygen.exe', 'pwsh/pws
     throw new Error(`Missing bundled component: ${file}. Run npm run prepare:windows:package.`);
 }
 await stageDesktop(root, app, {
-  description: 'Windows client for a native remote Claude Code session',
+  description: 'Windows client for a native remote Codex session',
   files: ['prepare-ssh.ps1', 'component-host.ps1', 'job-object.ps1', 'bg-host.ps1'],
 });
-// ccdt comes with the client, as its own package has it: the same ccdt.mjs, Node and launchers, with the OpenSSH and
+// cxdt comes with the client, as its own package has it: the same ccdt.mjs, Node and launchers, with the OpenSSH and
 // PowerShell of this package as the components of its SSH service (apps/cli/src/runtime.mjs). The installer puts its
-// folder on the user's PATH, ahead of a ccdt installed on its own (windows-installer.nsh).
-const productName = 'CC Desk Tunnel';
+// folder on the user's PATH, ahead of a cxdt installed on its own (windows-installer.nsh).
+const productName = 'Codex Desk Tunnel';
 const version = JSON.parse(readFileSync(join(root, 'apps/desktop/package.json'), 'utf8')).version;
-const ccdt = join(root, '.local/windows-package/ccdt');
-rmSync(ccdt, { recursive: true, force: true });
-await stageCcdt(root, ccdt, { version, desktop: true });
-cpSync(join(root, 'apps/cli/install/desktop-path.ps1'), join(ccdt, 'desktop-path.ps1'));
+const cxdt = join(root, '.local/windows-package/cxdt');
+rmSync(cxdt, { recursive: true, force: true });
+await stageCcdt(root, cxdt, { version, desktop: true });
+cpSync(join(root, 'apps/cli/install/desktop-path.ps1'), join(cxdt, 'desktop-path.ps1'));
 const electron = JSON.parse(readFileSync(join(root, 'node_modules/electron/package.json'), 'utf8'));
 // Security software may hold an executable for some seconds after it is copied, while it scans it; electron-builder
 // writes the executable's resources right after copying it and fails. Its writes wait for the file instead.
@@ -51,7 +51,7 @@ const results = await electronBuild({
   targets: Platform.WINDOWS.createTarget(unpacked ? 'dir' : 'nsis', Arch.x64),
   publish: 'never',
   config: {
-    appId: 'io.github.ccdesktunnel.desktop',
+    appId: 'io.github.zgfei12138.cxdt',
     productName,
     electronVersion: electron.version,
     electronDist: join(root, 'node_modules/electron/dist'),
@@ -66,7 +66,7 @@ const results = await electronBuild({
         to: 'vendor',
         filter: ['openssh/**', 'pwsh/**', '!**/runtime.json'],
       },
-      ccdtResource(ccdt),
+      ccdtResource(cxdt),
     ],
     win: {
       target: 'nsis',
@@ -80,16 +80,16 @@ const results = await electronBuild({
       allowToChangeInstallationDirectory: true,
       createDesktopShortcut: true,
       createStartMenuShortcut: true,
-      shortcutName: 'CC Desk Tunnel',
+      shortcutName: 'Codex Desk Tunnel',
       runAfterFinish: false,
       deleteAppDataOnUninstall: false,
-      artifactName: 'CC-Desk-Tunnel-Setup-${version}-${arch}.${ext}',
+      artifactName: 'Codex-Desk-Tunnel-Setup-${version}-${arch}.${ext}',
       include: join(root, 'scripts/windows-installer.nsh'),
     },
   },
 });
-// The ccdt it carries runs.
-checkCcdt(join(output, 'win-unpacked/resources/ccdt/ccdt.cmd'), version);
+// The cxdt it carries runs.
+checkCcdt(join(output, 'win-unpacked/resources/cxdt/cxdt.cmd'), version);
 // Exercise the actual packaged main process and preload before a release can upload this installer.
 // Always use an isolated profile and stay offline, even if the caller configured native testing.
 execFileSync(
@@ -106,7 +106,7 @@ execFileSync(
     stdio: 'inherit',
     env: {
       ...process.env,
-      WINDOWS_PACKAGE_EXE: join(output, 'win-unpacked/CC Desk Tunnel.exe'),
+      WINDOWS_PACKAGE_EXE: join(output, 'win-unpacked/Codex Desk Tunnel.exe'),
       NATIVE_TEST_CONFIG: '',
     },
   },
@@ -123,7 +123,7 @@ execFileSync(
   { windowsHide: true, stdio: 'inherit' },
 );
 console.log(
-  `Windows package: ${results.join(', ') || join(output, 'win-unpacked/CC Desk Tunnel.exe')}`,
+  `Windows package: ${results.join(', ') || join(output, 'win-unpacked/Codex Desk Tunnel.exe')}`,
 );
 console.log(
   'No service token, OAuth data, local history, test fixtures or source repository included.',

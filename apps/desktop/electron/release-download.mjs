@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { failure, phrase } from './failure.cjs';
 
 // Where the desktop releases are published. The service also distributes the Windows installer.
-export const releasePage = 'https://github.com/sun168567/cc-desk-tunnel/releases/download';
+export const releasePage = 'https://github.com/zgFei12138/cc-desk-tunnel/releases/download';
 // A connection to the release host can start fast and then slow to a crawl, or stop without closing. The file
 // is fetched in stretches: each connection is used for `stretch` milliseconds at most and the next continues
 // where it ended; one that delivers nothing for `stall` is given up at once, and after `attempts` connections
@@ -32,7 +32,7 @@ export async function downloadRelease(
   version,
   directory,
   {
-    name = `CC-Desk-Tunnel-Setup-${version}-x64.exe`,
+    name = `Codex-Desk-Tunnel-Setup-${version}-x64.exe`,
     announced,
     progress = () => {},
     report = () => {},

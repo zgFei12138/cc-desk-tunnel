@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { packageName } from './runtime.mjs';
 import { t } from './i18n.mjs';
 
-const RELEASES = 'https://github.com/sun168567/cc-desk-tunnel/releases/download';
+const RELEASES = 'https://github.com/zgFei12138/cc-desk-tunnel/releases/download';
 // The first release whose install script replaces a ccdt while it runs; an earlier one's would leave it half removed.
 export const FIRST_UPGRADABLE = '0.3.9';
 
@@ -67,11 +67,11 @@ export function install({ name, body }, { windows = process.platform === 'win32'
             '-ExecutionPolicy',
             'Bypass',
             '-File',
-            join(folder, 'ccdt', 'install.ps1'),
+            join(folder, 'cxdt', 'install.ps1'),
           ],
           { stdio: 'pipe', windowsHide: true },
         );
-      else execFileSync('sh', [join(folder, 'ccdt', 'install.sh')], { stdio: 'pipe' });
+      else execFileSync('sh', [join(folder, 'cxdt', 'install.sh')], { stdio: 'pipe' });
     } catch (error) {
       throw new Error(
         t('cli:upgrade.installFailed', { reason: String(error.stderr ?? error.message).trim() }),

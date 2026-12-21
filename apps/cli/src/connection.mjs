@@ -1,3 +1,4 @@
+import { subscribe } from './agent.mjs';
 import { randomUUID } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { hostname } from 'node:os';
@@ -158,6 +159,8 @@ export class Service extends EventEmitter {
             waiting.reject(Object.assign(new Error(told(message)), { code: message.code }));
           else waiting.resolve(message);
         }
+        if (message.type === 'session.detached' && this.currentSession === message.sessionId)
+          this.currentSession = undefined;
         this.emit('message', message);
       });
       socket.on('close', () => {
@@ -169,7 +172,15 @@ export class Service extends EventEmitter {
   }
   // What the service answers to a command: its `response`, or the message it answers with instead. A command may
   // bring its own request ID, as a message does whose events are to be told from others before the answer comes.
-  request(command) {
+  async request(command) {
+    if (
+      this.adapter === 'codex' &&
+      command.sessionId &&
+      command.type !== 'session.subscribe' &&
+      this.currentSession !== command.sessionId
+    ) {
+      await subscribe(this, command.sessionId);
+    }
     const requestId = command.requestId ?? randomUUID();
     return new Promise((resolve, reject) => {
       if (this.ended) return reject(new Error(t('cli:connection.closed')));

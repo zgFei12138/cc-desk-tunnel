@@ -119,11 +119,13 @@ export default function AccountPanel({
       setWorking(false);
     }
   }
+  const codex = client.state.adapter === 'codex';
+
   return (
     <Page
       title={usageOnly ? t('account:usageTitle') : t('account:title')}
       label={usageOnly ? t('account:usageTitle') : t('account:infoTitle')}
-      intro={!usageOnly && t('account:intro')}
+      intro={!usageOnly && (codex ? t('account:codex.intro') : t('account:intro'))}
       actions={
         <IconButton
           title={usageOnly ? t('account:refreshUsage') : t('account:refreshInfo')}
@@ -139,7 +141,93 @@ export default function AccountPanel({
           {error}
         </p>
       )}
-      {!usageOnly && (
+      {codex && !usageOnly && (
+        <div className="card account-card">
+          <div className="account-identity">
+            <div className="account-avatar">
+              <UserRound />
+            </div>
+            <div>
+              <h2>{state?.email ?? (apiKeyUsed ? 'OpenAI API' : 'ChatGPT')}</h2>
+              <p>{plan ?? (state?.loggedIn ? 'Codex' : t('account:login.none'))}</p>
+            </div>
+            {state?.loggedIn ? (
+              <button
+                className="button secondary"
+                disabled={working}
+                onClick={() => void act({ type: 'account.logout' })}
+              >
+                <LogOut />
+                {t('account:login.signOut')}
+              </button>
+            ) : (
+              !state?.login && (
+                <button
+                  className="button primary"
+                  disabled={working}
+                  onClick={() => void act({ type: 'account.login' })}
+                >
+                  <LogIn />
+                  {t('account:codex.chatgpt')}
+                </button>
+              )
+            )}
+          </div>
+          {state?.login && (
+            <div className="account-confirm">
+              <p>{t('account:codex.device')}</p>
+              <code>{state.login.userCode}</code>
+              <button
+                className="button primary"
+                onClick={() => {
+                  const url = state.login!.url;
+                  if (new URL(url).protocol !== 'https:') return;
+                  if (window.desktop) void window.desktop.openExternal(url);
+                  else window.open(url, '_blank', 'noopener,noreferrer');
+                }}
+              >
+                <ExternalLink />
+                {state.login.url}
+              </button>
+              <button
+                className="button secondary"
+                onClick={() => void act({ type: 'account.cancel' })}
+              >
+                {t('common:cancel')}
+              </button>
+            </div>
+          )}
+          {signedOut && !state.login && (
+            <form
+              className="account-login-actions"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void act({ type: 'account.apiKey', key: token.trim() });
+                setToken('');
+              }}
+            >
+              <input
+                type="password"
+                autoComplete="off"
+                placeholder="OpenAI API key"
+                aria-label="OpenAI API key"
+                value={token}
+                onChange={(event) => setToken(event.target.value)}
+              />
+              <button className="button secondary" disabled={!token.trim() || working}>
+                <KeyRound />
+                {t('account:codex.key')}
+              </button>
+            </form>
+          )}
+          {(failure || state?.notice) && (
+            <p className="error-text" role="alert">
+              {failure ?? (state?.notice && wordsText(t, state.notice))}
+            </p>
+          )}
+        </div>
+      )}
+      {!usageOnly && !codex && (
         <div className="card account-card">
           {state?.apiKey && <CredentialSwitch account={state} act={act} working={working} />}
           <div className="account-identity">
@@ -436,7 +524,7 @@ export default function AccountPanel({
           )}
         </div>
       )}
-      {!usageOnly && (
+      {!usageOnly && !codex && (
         <>
           <div className="page-heading account-section-title">
             <h2>
@@ -447,7 +535,7 @@ export default function AccountPanel({
           <ApiKeyCard account={state} act={act} working={working} />
         </>
       )}
-      {!usageOnly && (
+      {!usageOnly && !codex && (
         <div className="page-heading account-section-title">
           <h2>
             {apiKeyUsed ? t('account:billing.title') : t('account:usageTitle')}
@@ -461,7 +549,11 @@ export default function AccountPanel({
       )}
       <div className={`card account-card${usageOnly ? ' quota-card' : ''}`}>
         {apiKeyUsed ? (
-          <ApiKeyBilling client={client} />
+          codex ? (
+            <p>OpenAI API · {t('account:codex.billing')}</p>
+          ) : (
+            <ApiKeyBilling client={client} />
+          )
         ) : quota?.rateLimits?.available ? (
           <div className="quota-list">
             {quota.rateLimits.windows.map((window, index) => (

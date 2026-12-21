@@ -53,7 +53,7 @@ const SYSTEMS = {
 };
 export const packageName = (release, system = `${process.platform}-${process.arch}`) => {
   const name = SYSTEMS[system];
-  return name && `ccdt-${release}-${name}.${name.startsWith('windows') ? 'zip' : 'tar.gz'}`;
+  return name && `cxdt-${release}-${name}.${name.startsWith('windows') ? 'zip' : 'tar.gz'}`;
 };
 
 export const releasePage = (release) =>

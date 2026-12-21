@@ -13,7 +13,7 @@ function port(value: string | undefined, fallback: number, name: string) {
 export function clearServiceVariables(env: NodeJS.ProcessEnv) {
   for (const name of Object.keys(env))
     if (
-      /^(PROXY_|FRPS_)/.test(name) ||
+      /^(PROXY_|FRPS_|CXDT_)/.test(name) ||
       [
         'CLAUDE_PATH',
         'CLAUDE_MODEL',
@@ -25,7 +25,8 @@ export function clearServiceVariables(env: NodeJS.ProcessEnv) {
 }
 
 export function environmentConfig(env: NodeJS.ProcessEnv, defaultDataDir: string) {
-  const native = env.PROXY_ADAPTER === 'claude-code';
+  const codex = env.PROXY_ADAPTER === 'codex';
+  const native = codex || env.PROXY_ADAPTER === 'claude-code';
   const reverseProxy = env.PROXY_TLS_MODE === 'reverse-proxy';
   if (env.PROXY_TLS_MODE && !['direct', 'reverse-proxy'].includes(env.PROXY_TLS_MODE))
     throw new Error('PROXY_TLS_MODE must be direct or reverse-proxy.');
@@ -42,7 +43,7 @@ export function environmentConfig(env: NodeJS.ProcessEnv, defaultDataDir: string
     throw new Error('Direct mode requires PROXY_TLS_CERT and PROXY_TLS_KEY.');
   const options: ServerOptions = {
     token: env.PROXY_TOKEN ?? '',
-    dataDir: resolve(env.PROXY_DATA_DIR ?? defaultDataDir),
+    dataDir: resolve(env.PROXY_DATA_DIR ?? (codex ? defaultDataDir + '-cxdt' : defaultDataDir)),
     host: env.PROXY_HOST ?? (native && !reverseProxy ? '0.0.0.0' : '127.0.0.1'),
     reverseProxy,
     tls:
@@ -58,15 +59,16 @@ export function environmentConfig(env: NodeJS.ProcessEnv, defaultDataDir: string
     allowedOrigins: env.PROXY_ORIGINS?.split(','),
     claude: native
       ? {
-          executable: env.CLAUDE_PATH ?? 'claude',
-          model: env.CLAUDE_MODEL,
+          ...(codex ? { codex: true } : {}),
+          executable: codex ? (env.CXDT_CODEX ?? 'codex') : (env.CLAUDE_PATH ?? 'claude'),
+          model: codex ? env.CXDT_MODEL : env.CLAUDE_MODEL,
           settingsPath: env.CLAUDE_SETTINGS_PATH,
           contextRetentionDays: retention,
         }
       : undefined,
   };
   // Releases are followed only by a real service; the entry script of the image says where programs and runtime are.
-  if (native && env.PROXY_RELEASE_REPO !== 'none')
+  if (native && !codex && env.PROXY_RELEASE_REPO !== 'none')
     options.updates = {
       repository: env.PROXY_RELEASE_REPO ?? 'sun168567/cc-desk-tunnel',
       token: env.PROXY_RELEASE_TOKEN || undefined,

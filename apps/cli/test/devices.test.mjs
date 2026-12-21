@@ -11,7 +11,7 @@ import { createProxyServer } from '../../server/src/server.ts';
 import { Service } from '../src/connection.mjs';
 import { computersNamed, devicesCommand } from '../src/devices.mjs';
 
-// `ccdt devices` against a service of the offline simulation, with this computer as ccdt's own connection and a
+// `cxdt devices` against a service of the offline simulation, with this computer as cxdt's own connection and a
 // laptop sending what its client would.
 const token = 'devices-test-' + randomUUID();
 
@@ -68,7 +68,7 @@ async function fixture(t) {
   return { computer, devices, deviceId };
 }
 
-test('ccdt devices: lists the computers, names one by any of its names, and gives it its host name back', async (t) => {
+test('cxdt devices: lists the computers, names one by any of its names, and gives it its host name back', async (t) => {
   const f = await fixture(t);
   const laptopId = randomUUID();
   await f.computer(laptopId, 'LAPTOP-7Q2');

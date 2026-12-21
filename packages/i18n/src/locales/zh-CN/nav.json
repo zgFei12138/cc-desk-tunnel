@@ -81,7 +81,7 @@
     "clear": "清空",
     "none": "暂无通知",
     "taskDone": "任务完成",
-    "question": "Claude 有问题要问你",
+    "question": "Codex 有问题要问你",
     "approval": "等待审批",
     "terminalWaiting": "终端等你确认",
     "taskFailed": "任务失败",
@@ -100,7 +100,7 @@
   },
   "bar": {
     "account": "账号 · {{name}}",
-    "signIn": "点击登录 Claude 账号",
+    "signIn": "点击登录 Codex 账号",
     "accountQuota": "账号与额度",
     "settings": "设置",
     "signOut": "退出登录",
@@ -125,7 +125,7 @@
   },
   "sessionActionsOf": "会话操作 · {{title}}",
   "quota": {
-    "signedOut": "尚未登录 Claude",
+    "signedOut": "尚未登录 Codex",
     "afterSession": "开始会话后可读取额度"
   },
   "title": {

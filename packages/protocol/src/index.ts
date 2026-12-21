@@ -123,7 +123,11 @@ export const accountStateSchema = z.object({
   loginExpiresAt: z.string().optional(),
   // Present while the official sign-in command waits for the code shown after browser authorization.
   login: z
-    .object({ url: z.url(), method: z.enum(['browser', 'setup-token']).optional() })
+    .object({
+      url: z.url(),
+      userCode: z.string().optional(),
+      method: z.enum(['browser', 'setup-token']).optional(),
+    })
     .nullable(),
   // Why the last sign-in failed, or what the official command last said.
   notice: wordsSchema.optional(),
@@ -1180,6 +1184,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   z
     .object({
       type: z.literal('session.subscribe'),
+      takeover: z.boolean().optional(),
       ...request,
       sessionId: id,
       afterSequence: z.number().int().nonnegative().default(0),
@@ -1495,7 +1500,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('ready'),
     protocolVersion: z.literal(PROTOCOL_VERSION),
     connectionId: id,
-    adapter: z.enum(['simulation', 'claude-code']),
+    adapter: z.enum(['simulation', 'claude-code', 'codex']),
     model: z.string().optional(),
     // The service's own release version, and where it stands against the published releases if it follows them.
     version: versionSchema,
@@ -1556,6 +1561,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     runId: id,
     payload: eventPayloadSchema,
   }),
+  z.object({ type: z.literal('session.detached'), sessionId: id }),
   z.object({ type: z.literal('account.state'), ...accountStateSchema.shape }),
   // One-time result for the connection that generated it; never part of broadcast account state or history.
   z.object({ type: z.literal('account.token.created'), ...setupTokenResultSchema.shape }),

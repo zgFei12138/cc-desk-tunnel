@@ -84,7 +84,7 @@
     "none": "No notifications",
     "taskDone": "Task done",
     "terminalWaiting": "Terminal waiting for you",
-    "question": "Claude has a question for you",
+    "question": "Codex has a question for you",
     "approval": "Waiting for approval",
     "taskFailed": "Task failed",
     "mcpFailed": "MCP “{{name}}” failed",
@@ -102,7 +102,7 @@
   },
   "bar": {
     "account": "Account · {{name}}",
-    "signIn": "Click to sign in to Claude",
+    "signIn": "Click to sign in to Codex",
     "accountQuota": "Account and quota",
     "settings": "Settings",
     "signOut": "Sign out",
@@ -127,7 +127,7 @@
   },
   "sessionActionsOf": "Session actions · {{title}}",
   "quota": {
-    "signedOut": "Not signed in to Claude",
+    "signedOut": "Not signed in to Codex",
     "afterSession": "Quota can be read once a session has started"
   },
   "title": {

@@ -93,7 +93,9 @@
     "deleteRunActive": "请先停止运行再删除会话。",
     "modeRunActive": "请先结束当前运行再修改审批模式。",
     "projectRunActive": "请先结束当前运行再更换项目。",
-    "renameRunActive": "请先结束当前运行再改名。"
+    "renameRunActive": "请先结束当前运行再改名。",
+    "occupied": "该会话正由另一端使用。",
+    "detached": "请重新打开会话。"
   },
   "run": {
     "active": "当前会话正在运行。",

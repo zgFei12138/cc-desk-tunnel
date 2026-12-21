@@ -154,7 +154,7 @@ test('Claude Code goes on above the open box, and a message written there is sen
     'line 9',
     'line 10red',
   ]);
-  assert.match(screen[8], /^ ccdt compose · Enter send/);
+  assert.match(screen[8], /^ cxdt compose · Enter send/);
   assert.deepEqual(screen.slice(9), ['> 中字', '  ok', '']);
   // The real cursor stands at the draft's, for an input method's window to follow.
   assert.deepEqual([f.screen.buffer.active.cursorY, f.screen.buffer.active.cursorX], [10, 4]);
@@ -188,7 +188,7 @@ test('a message the service refuses stays in the box with why; Esc empties it, t
   await press(f, '\x1b[93;5u', 'hello', '\r');
   await tick();
   const screen = await f.lines();
-  assert.match(screen[8], /^ Not sent: it waits · ccdt compose/);
+  assert.match(screen[8], /^ Not sent: it waits · cxdt compose/);
   assert.equal(screen[9], '> hello');
   assert.equal(draft.text, 'hello');
   await press(f, '\x1b');
@@ -253,7 +253,7 @@ test('opened from the start, the terminal is made with the rows the box leaves, 
   await press(f, 'first');
   let screen = await f.lines();
   assert.deepEqual(screen.slice(0, 2), ['● ready', '>']);
-  assert.match(screen[8], /^ ccdt compose · Enter send/);
+  assert.match(screen[8], /^ cxdt compose · Enter send/);
   assert.equal(screen[9], '> first');
   await press(f, '\x1d');
   assert.equal(f.last('terminal.resize').rows, 12);

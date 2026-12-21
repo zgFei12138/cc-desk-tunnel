@@ -2,7 +2,7 @@
   "file": {
     "key": "说明",
     "guide": {
-      "intro": "CC Desk Tunnel 客户端的定时任务。到点时客户端向会话发送一条带“定时任务”标签的消息，内容为 prompt。",
+      "intro": "Codex Desk Tunnel 客户端的定时任务。到点时客户端向会话发送一条带“定时任务”标签的消息，内容为 prompt。",
       "reload": "修改本文件后几秒内生效，无需重启；格式不对的任务不会运行，并在客户端“定时任务”面板里提示原因。",
       "fields": "任务字段：id（任意不重复字符串）、name、enabled（true/false）、prompt（不超过 15000 字）、schedule、target、model、effort。",
       "schedule": "schedule 四选一，时间均为本机时间：{\"type\":\"once\",\"at\":\"2026-01-31T09:00\"}、{\"type\":\"daily\",\"time\":\"09:00\"}、",
@@ -39,7 +39,15 @@
     "minutes_other": "每 {{count}} 分钟",
     "hours_other": "每 {{count}} 小时"
   },
-  "weekday": { "1": "一", "2": "二", "3": "三", "4": "四", "5": "五", "6": "六", "7": "日" },
+  "weekday": {
+    "1": "一",
+    "2": "二",
+    "3": "三",
+    "4": "四",
+    "5": "五",
+    "6": "六",
+    "7": "日"
+  },
   "dayBox": "周{{day}}",
   "message": "[定时任务「{{name}}」· 计划时间 {{time}}]",
   "outcome": {
@@ -54,14 +62,22 @@
     "prompt": "提示词",
     "repeat": "重复",
     "repeatLabel": "重复规则",
-    "kind": { "once": "仅一次", "daily": "每天", "weekly": "每周", "interval": "按间隔" },
+    "kind": {
+      "once": "仅一次",
+      "daily": "每天",
+      "weekly": "每周",
+      "interval": "按间隔"
+    },
     "time": "时间",
     "timeLabel": "运行时间",
     "interval": "间隔（分钟）",
     "intervalLabel": "间隔分钟",
     "days": "星期",
     "target": "发送到",
-    "targetKind": { "session": "接续已有会话", "new": "每次新开会话" },
+    "targetKind": {
+      "session": "接续已有会话",
+      "new": "每次新开会话"
+    },
     "session": "会话",
     "sessionLabel": "目标会话",
     "sessionGone": "（会话已不存在）",
@@ -82,7 +98,10 @@
   "list": "任务列表",
   "heading": "任务",
   "empty": "暂无已安排的任务",
-  "where": { "new": "新会话 · {{folder}}", "gone": "会话已不存在" },
+  "where": {
+    "new": "新会话 · {{folder}}",
+    "gone": "会话已不存在"
+  },
   "row": {
     "enable": "启用 {{name}}",
     "next": "下次 {{time}}",
@@ -96,10 +115,10 @@
   },
   "intro": {
     "title": "安排任务",
-    "text": "到点时由这台电脑上的客户端向会话发送一条带“定时任务”标签的消息，让 Claude Code 替你处理重复的事。",
+    "text": "到点时由这台电脑上的客户端向会话发送一条带“定时任务”标签的消息，让 Codex 替你处理重复的事。",
     "when": "只在客户端运行并已连接时触发；晚于计划 10 分钟仍发不出的那一次会跳过。",
     "approval": "无人值守时请让目标会话使用自动审批，否则会停在审批处。",
     "policy": "任务由程序自动发送。用订阅账号登录时，官方的额度按普通的个人使用设定，自动发送是否合适请对照<link>官方的使用说明</link>自行判断。",
-    "file": "配置文件 <code>{{path}}</code>：可以直接编辑，也可以让 Claude 代为设置，几秒内生效。"
+    "file": "配置文件 <code>{{path}}</code>：可以直接编辑，也可以让 Codex 代为设置，几秒内生效。"
   }
 }

@@ -76,6 +76,7 @@ export default function Composer({
   chooseProject,
   elsewhere,
   drafts,
+  codex,
   native,
   connected,
   busy,
@@ -129,6 +130,7 @@ export default function Composer({
   // Messages sent while Claude works wait for it to take them; ↑ in an empty box takes them back to be changed.
   pending?: boolean;
   takeBack?: () => void;
+  codex?: boolean;
   native: boolean;
   connected: boolean;
   busy: boolean;
@@ -420,9 +422,12 @@ export default function Composer({
         )}
         {native &&
           (terminalControl || (
-            <span className="chip surface-chip sdk" title={t('session:composer.surfaceSdk')}>
+            <span
+              className="chip surface-chip sdk"
+              title={codex ? 'Codex App Server' : t('session:composer.surfaceSdk')}
+            >
               <AppWindow />
-              <span>SDK</span>
+              <span>{codex ? 'Codex' : 'SDK'}</span>
             </span>
           ))}
         {runningBg && runningBg.length > 0 && onOpenBg && (
@@ -561,6 +566,7 @@ export default function Composer({
             </label>
           ) : (
             <PermissionMenu
+              codex={codex}
               mode={session.permissionMode}
               disabled={controlsDisabled}
               change={(permissionMode) => void configure({ permissionMode })}

@@ -647,20 +647,24 @@ function General({
         </>
       )}
       <HistoryCacheCard client={client} />
-      <h2 className="page-heading">{t('settings:approval.heading')}</h2>
-      <div className="card">
-        <Row
-          title={t('settings:approval.bypass')}
-          detail={t('settings:approval.bypassDetail')}
-          help="permissions#bypass"
-        >
-          <Switch
-            label={t('settings:approval.bypass')}
-            checked={bypassPermissions}
-            onChange={(value) => setPrefs((prefs) => ({ ...prefs, bypassPermissions: value }))}
-          />
-        </Row>
-      </div>
+      {client.state.adapter !== 'codex' && (
+        <>
+          <h2 className="page-heading">{t('settings:approval.heading')}</h2>
+          <div className="card">
+            <Row
+              title={t('settings:approval.bypass')}
+              detail={t('settings:approval.bypassDetail')}
+              help="permissions#bypass"
+            >
+              <Switch
+                label={t('settings:approval.bypass')}
+                checked={bypassPermissions}
+                onChange={(value) => setPrefs((prefs) => ({ ...prefs, bypassPermissions: value }))}
+              />
+            </Row>
+          </div>
+        </>
+      )}
     </Page>
   );
 }
@@ -1220,6 +1224,8 @@ export default function SettingsPage({
     })
     .filter(
       (item) =>
+        (client.state.adapter !== 'codex' ||
+          !['context', 'claude', 'mcp', 'shell'].includes(item.id)) &&
         (!back || item.group === 'local') &&
         (item.id !== 'connection' || window.desktop) &&
         (item.id !== 'forwards' || (!!window.desktop?.forwards && native && !back)) &&
@@ -1307,7 +1313,10 @@ export default function SettingsPage({
             )
           ) : section === 'instructions' ? (
             native ? (
-              <GlobalInstructions client={client} sync={syncInstructions} />
+              <GlobalInstructions
+                client={client}
+                sync={client.state.adapter === 'codex' ? undefined : syncInstructions}
+              />
             ) : (
               <Page
                 title={sectionName(t, 'instructions')}

@@ -12,7 +12,7 @@ const terminal = pathToFileURL(join(import.meta.dirname, '../src/terminal.mjs'))
 const secret = pathToFileURL(join(import.meta.dirname, '../src/secret.mjs')).href;
 
 // What only a real terminal shows, on Linux and macOS: keys arrive as they are typed, Ctrl+C among them as a key for
-// Claude Code rather than a signal that ends ccdt, and a change of the window's size is passed on. The terminal shown
+// Claude Code rather than a signal that ends cxdt, and a change of the window's size is passed on. The terminal shown
 // is a stand-in service's. Windows' console was checked end to end instead.
 test(
   'in a real terminal, keys go through raw and a resize is passed on',
@@ -70,7 +70,7 @@ process.stdout.write('DONE ' + result.how + '\\r\\n');
         await new Promise((r) => setTimeout(r, 100));
       assert.match(screen, pattern);
     };
-    // READY is on the screen before ccdt has sent anything: until it does, there is no file of what it sent.
+    // READY is on the screen before cxdt has sent anything: until it does, there is no file of what it sent.
     const sentOf = () => {
       let text;
       try {
@@ -104,10 +104,10 @@ process.stdout.write('DONE ' + result.how + '\\r\\n');
   },
 );
 
-// `ccdt config` in a terminal, without a service to reach: this computer's settings are gone through with the arrow
+// `cxdt config` in a terminal, without a service to reach: this computer's settings are gone through with the arrow
 // keys, a wait typed in and kept.
 test(
-  'in a real terminal, ccdt config changes a setting typed in',
+  'in a real terminal, cxdt config changes a setting typed in',
   { skip: process.platform === 'win32' },
   async (t) => {
     const pty = require('node-pty');
@@ -120,7 +120,7 @@ test(
         cols: 110,
         rows: 20,
         cwd: directory,
-        env: { ...process.env, CCDT_CONFIG_DIR: directory, CCDT_TOKEN: '' },
+        env: { ...process.env, CXDT_CONFIG_DIR: directory, CXDT_TOKEN: '' },
         name: 'xterm-256color',
       },
     );
@@ -134,9 +134,9 @@ test(
         await new Promise((r) => setTimeout(r, 100));
       assert.match(screen, pattern);
     };
-    await until(/ccdt 设置/);
+    await until(/cxdt 设置/);
     assert.match(screen, /只能改本机的设置/);
-    // Down past ccdt's language, the compose box's two settings and the wait for the server, to the wait for this
+    // Down past cxdt's language, the compose box's two settings and the wait for the server, to the wait for this
     // computer's SSH service.
     for (let i = 0; i < 4; i++) {
       child.write('\x1b[B');

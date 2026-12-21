@@ -36,7 +36,7 @@ test('Windows and Mac select their own release assets and share the same verifie
   const bridge = { release: () => winOffer };
   assert.equal(windows.releaseOptions(undefined, { bridge }), null);
   assert.deepEqual(windows.releaseOptions(version, { bridge }), {
-    name: 'CC-Desk-Tunnel-Setup-9.8.7-x64.exe',
+    name: 'Codex-Desk-Tunnel-Setup-9.8.7-x64.exe',
     announced: winOffer,
   });
   assert.throws(() => mac.releaseOptions('9.8.6', {}), {
@@ -47,8 +47,8 @@ test('Windows and Mac select their own release assets and share the same verifie
   });
 
   for (const [platform, name] of [
-    [windows, 'CC-Desk-Tunnel-Setup-9.8.7-x64.exe'],
-    [mac, `CC-Desk-Tunnel-9.8.7-mac-${process.arch}.dmg`],
+    [windows, 'Codex-Desk-Tunnel-Setup-9.8.7-x64.exe'],
+    [mac, `Codex-Desk-Tunnel-9.8.7-mac-${process.arch}.dmg`],
   ]) {
     const steps = [];
     let otherOpen = true;

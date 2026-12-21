@@ -49,7 +49,7 @@ async function run(fake, args, { input = noTerminal, json = false, secret = '' }
   return { code, said: said.join('\n'), printed };
 }
 
-test('ccdt account shows both credentials and which is used, the key by its last characters', async () => {
+test('cxdt account shows both credentials and which is used, the key by its last characters', async () => {
   const fake = service({
     loggedIn: true,
     authMethod: 'claude.ai',
@@ -77,7 +77,7 @@ test('ccdt account shows both credentials and which is used, the key by its last
   });
 });
 
-test('ccdt account saves a key read without echo, switches, and removes it', async () => {
+test('cxdt account saves a key read without echo, switches, and removes it', async () => {
   const fake = service({ loggedIn: false, authMethod: 'none', login: null });
   const saved = await run(fake, ['api-key'], { secret: `${KEY}\n` });
   assert.equal(saved.code, 0);
@@ -95,7 +95,7 @@ test('ccdt account saves a key read without echo, switches, and removes it', asy
   assert.equal(fake.account.apiKey, undefined);
 });
 
-test('in a terminal, ccdt account offers what can be done, and asks before removing', async () => {
+test('in a terminal, cxdt account offers what can be done, and asks before removing', async () => {
   const fake = service({
     loggedIn: true,
     authMethod: 'oauth_token',

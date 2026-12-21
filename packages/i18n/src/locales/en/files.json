@@ -106,8 +106,8 @@
   },
   "folders": {
     "work": "The session’s working directory on the server",
-    "records": "What Claude keeps on the server: memory, conversation records",
-    "noRecords": "Claude hasn’t kept anything for this session yet",
+    "records": "What Codex keeps on the server: memory, conversation records",
+    "noRecords": "Codex hasn’t kept anything for this session yet",
     "none": "This folder doesn’t exist"
   },
   "landlock": {

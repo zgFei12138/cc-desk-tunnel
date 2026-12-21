@@ -166,7 +166,7 @@ export type ClientState = {
   history: Record<string, HistoryState>;
   selectedId: string | null;
   error: string | null;
-  adapter: 'simulation' | 'claude-code';
+  adapter: 'simulation' | 'claude-code' | 'codex';
   // The Windows installer version the service offers, if any.
   release: string | null;
   // The service's version and where it stands against the published releases, if it follows them.
@@ -555,7 +555,7 @@ export class ProxyClient {
         }
       }
       if (message.type === 'ready') {
-        if (message.adapter === 'claude-code' && !credentials.bridge && !credentials.browser)
+        if (message.adapter !== 'simulation' && !credentials.bridge && !credentials.browser)
           credentials.reconnect = false;
         this.established = true;
         clearTimeout(timeout);
@@ -721,6 +721,10 @@ export class ProxyClient {
         const selectedId =
           this.state.selectedId === message.sessionId ? null : this.state.selectedId;
         this.update({ sessions, events, live, history, queues, selectedId });
+      } else if (message.type === 'session.detached') {
+        this.cancelHistory();
+        if (this.state.selectedId === message.sessionId)
+          this.update({ selectedId: null, error: t('session:takenOver') });
       } else if (message.type === 'session.snapshot') {
         this.flushStream();
         const request = this.pending.get(message.requestId);
@@ -982,7 +986,7 @@ export class ProxyClient {
       ? [...recorded, { ...unfinished, sequence: (recorded.at(-1)?.sequence ?? 0) + 1 }]
       : recorded;
   }
-  private load(sessionId: string) {
+  private load(sessionId: string, takeover = false) {
     const previous = this.state.history[sessionId];
     const afterSequence = previous?.needsReload ? 0 : (previous?.lastSequence ?? 0);
     this.update({
@@ -1003,6 +1007,7 @@ export class ProxyClient {
     const last = this.state.events[sessionId]?.at(-1);
     void this.request({
       type: 'session.subscribe',
+      ...(takeover ? { takeover } : {}),
       sessionId,
       afterSequence,
       ...(afterSequence && last?.sequence === afterSequence
@@ -1010,6 +1015,11 @@ export class ProxyClient {
         : {}),
     }).catch((error: Error) => {
       if (error.name === 'AbortError' || this.state.selectedId !== sessionId) return;
+      if ((error as Error & { code?: string }).code === 'session_occupied') {
+        if (window.confirm(t('session:takeOver'))) return this.load(sessionId, true);
+        this.update({ selectedId: null, error: error.message });
+        return;
+      }
       const history = this.state.history[sessionId];
       if (history)
         this.update({

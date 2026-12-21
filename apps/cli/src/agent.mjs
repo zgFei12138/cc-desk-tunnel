@@ -39,7 +39,7 @@ export function findSession(sessions, ref) {
 
 // The latest page of the session's history, which also subscribes this connection to what follows. A page too long
 // for one frame comes in parts, each asked for in turn.
-export function subscribe(service, sessionId) {
+export function subscribe(service, sessionId, takeover = false) {
   const requestId = randomUUID();
   return new Promise((resolve, reject) => {
     let parts = '';
@@ -47,7 +47,10 @@ export function subscribe(service, sessionId) {
       service.off('message', listen);
       service.off('end', ended);
       if (error) reject(error);
-      else resolve(snapshot);
+      else {
+        service.currentSession = sessionId;
+        resolve(snapshot);
+      }
     };
     const ended = () => finish(said(t('cli:connection.closed'), EXIT.connection));
     const listen = (message) => {
@@ -73,7 +76,12 @@ export function subscribe(service, sessionId) {
     };
     service.on('message', listen);
     service.once('end', ended);
-    service.send({ type: 'session.subscribe', requestId, sessionId });
+    service.send({
+      type: 'session.subscribe',
+      requestId,
+      sessionId,
+      ...(takeover ? { takeover } : {}),
+    });
   });
 }
 

@@ -68,9 +68,9 @@
     },
     "picture": "图片 {{n}}",
     "exitCode": "退出码 {{code}}",
-    "backgroundHint": "命令接着运行，Claude 不再等它，先做别的；命令结束后 Claude 会收到结果",
+    "backgroundHint": "命令接着运行，Codex 不再等它，先做别的；命令结束后 Codex 会收到结果",
     "background": "转后台",
-    "endHint": "只结束这一条，这一轮不停止，Claude 会接着处理",
+    "endHint": "只结束这一条，这一轮不停止，Codex 会接着处理",
     "end": "终止",
     "hasPictures": "含图片",
     "copyInput": "复制工具输入",
@@ -98,30 +98,30 @@
     "didFailed_other": "{{what, commas}}，{{count}} 项未成功"
   },
   "note": {
-    "planMode": "Claude 进入了计划模式：先调研并写出计划，经你批准后才动手",
+    "planMode": "Codex 进入了计划模式：先调研并写出计划，经你批准后才动手",
     "modeChanged": "审批模式改为{{mode, quoted}}",
     "continued": "继续",
     "stopped": "已停止"
   },
   "mode": {
     "label": "审批模式",
-    "question": "Claude Code 操作前如何征求同意？",
+    "question": "Codex 操作前如何征求同意？",
     "help": "各模式怎么选",
     "auto": {
-      "name": "自动审批",
-      "detail": "由 Claude Code 判断风险，只在必要时询问"
+      "name": "安全默认",
+      "detail": "远程设备操作逐次确认，服务器使用只读沙箱"
     },
     "default": {
       "name": "手动审批",
-      "detail": "编辑文件和执行命令前都先询问"
+      "detail": "远程脚本和服务器写入需确认"
     },
     "acceptEdits": {
       "name": "接受编辑",
-      "detail": "文件编辑直接通过，执行命令仍先询问"
+      "detail": "仅允许服务器工作区编辑，远程脚本仍需确认"
     },
     "plan": {
       "name": "计划模式",
-      "detail": "只调研并写出计划，经你批准后才动手"
+      "detail": "只生成计划，停用命令和设备操作"
     },
     "bypassPermissions": {
       "name": "绕过权限",
@@ -130,18 +130,18 @@
     "bypass": {
       "label": "确认绕过权限",
       "question": "确认绕过权限？",
-      "warning": "这个会话里 Claude 做任何事都不再征求同意，包括删除文件和在你的电脑上执行任意命令，直到你换回别的审批模式。只在你能承担后果的环境里使用。"
+      "warning": "这个会话里 Codex 做任何事都不再征求同意，包括删除文件和在你的电脑上执行任意命令，直到你换回别的审批模式。只在你能承担后果的环境里使用。"
     }
   },
   "plan": {
-    "label": "Claude 的计划",
+    "label": "Codex 的计划",
     "title": "计划",
     "copy": "复制计划",
     "read": "全屏阅读",
     "edit": "修改计划",
     "whole": "展开全文",
     "feedbackLabel": "哪里要改",
-    "feedbackHint": "说说哪里要改，Claude 会按你的意见接着规划（可以不填）",
+    "feedbackHint": "说说哪里要改，Codex 会按你的意见接着规划（可以不填）",
     "sendBack": "退回，继续规划",
     "modeLabel": "执行时的审批模式",
     "modes": "执行时",
@@ -195,9 +195,9 @@
     "unconfirmed": "未确认"
   },
   "pending": {
-    "state": "待生效：Claude 下一步时读到",
+    "state": "待生效：Codex 下一步时读到",
     "now": "立即生效",
-    "nowHint": "立即生效：将支持后台运行的前台任务转到后台，让 Claude 继续处理消息",
+    "nowHint": "立即生效：将支持后台运行的前台任务转到后台，让 Codex 继续处理消息",
     "edit": "编辑",
     "editHint": "编辑：撤回到输入框修改（也可按 ↑）"
   },
@@ -216,16 +216,16 @@
     "notes_other": "{{count}} 条说明"
   },
   "background": {
-    "title": "后台任务 · Claude 已答完，任务结束后会接着处理",
-    "count_other": "后台任务 {{count}} 个 · Claude 已答完，任务结束后会接着处理",
+    "title": "后台任务 · Codex 已答完，任务结束后会接着处理",
+    "count_other": "后台任务 {{count}} 个 · Codex 已答完，任务结束后会接着处理",
     "locked": "任务结束前不能更改模型、思考强度和审批模式，也不能改名、分叉或编辑重发。",
     "lockedSend": "任务结束前不能更改模型、思考强度和审批模式，也不能改名、分叉或编辑重发；消息可以照常发送。",
     "end": "结束",
     "endAll": "全部结束"
   },
   "approval": {
-    "safetyHint": "Claude Code 自身的安全检查，任何审批模式都会询问",
-    "safety": "Claude Code 安全拦截",
+    "safetyHint": "Codex 自身的安全检查，任何审批模式都会询问",
+    "safety": "Codex 安全拦截",
     "evenBypassing": "绕过时也提醒",
     "deny": "拒绝",
     "allow": "允许",
@@ -263,7 +263,7 @@
     "scopeChanged": "搜索范围（已改）",
     "kind": {
       "user": "你的消息",
-      "assistant": "Claude 的回复",
+      "assistant": "Codex 的回复",
       "assistantDetail": "含计划和运行提示",
       "thinking": "思考",
       "toolInput": "工具输入",
@@ -319,8 +319,8 @@
     "plain": "普通会话",
     "branch": "项目当前所在的 git 分支",
     "surfaceSdk": "在应用里对话，经 Agent SDK",
-    "surfaceCli": "在终端里，经 Claude Code CLI",
-    "surfaceCliOn": "在电脑“{{holder}}”的终端里，经 Claude Code CLI",
+    "surfaceCli": "在终端里，经 Codex CLI",
+    "surfaceCliOn": "在电脑“{{holder}}”的终端里，经 Codex CLI",
     "toTerminal": "发到终端",
     "terminalWaiting": "终端在等确认",
     "placeholder": "随心输入…",
@@ -332,7 +332,7 @@
     "contextUsed": "已使用 {{percent}}%",
     "tooLong": "消息超过 {{limit}} 字，删减后再发送",
     "sync": "同步项目说明与技能",
-    "syncDetail": "让服务器上的 Claude Code 读到项目的 CLAUDE.md、skills",
+    "syncDetail": "让服务器上的 Codex 读到项目的 CLAUDE.md、skills",
     "bgRunning_other": "{{count}} 个后台任务运行中"
   },
   "picture": {
@@ -360,13 +360,13 @@
     "openFolder": "打开文件夹",
     "remove": "移除项目",
     "otherFolder": "其他文件夹…",
-    "moveHint": "下一条消息会告诉 Claude 换了项目或电脑；聊过的会话仍沿用原项目的记忆，新项目与别的项目共用记忆时改用共用的",
+    "moveHint": "下一条消息会告诉 Codex 换了项目或电脑；聊过的会话仍沿用原项目的记忆，新项目与别的项目共用记忆时改用共用的",
     "changeFolderTitle": "更改项目文件夹",
     "change": "更改"
   },
   "delete": {
     "title": "删除会话",
-    "native": "会话会从 Claude Code 和这里一起删除，电脑上的项目文件不受影响。",
+    "native": "会话会从 Codex 和这里一起删除，电脑上的项目文件不受影响。",
     "plain": "会话记录将被删除，项目文件保持不变。",
     "confirm": "删除",
     "question": "删除“{{title}}”？"
@@ -376,14 +376,14 @@
     "name": "名称"
   },
   "ccdt": {
-    "update": "更新 ccdt",
-    "install": "安装 ccdt",
-    "needed": "用 ccdt 打开需要先安装终端客户端 ccdt：在自己的终端里使用原版 Claude Code，与这里共用会话。",
+    "update": "更新 cxdt",
+    "install": "安装 cxdt",
+    "needed": "用 cxdt 打开需要先安装终端客户端 cxdt：在自己的终端里使用原版 Codex，与这里共用会话。",
     "copy": "复制命令",
     "guide": "安装说明",
-    "outdated": "这台电脑上的 ccdt 是 {{installed}}，要与服务端同为 {{version}} 才能连接。",
-    "runPowerShell": "在 PowerShell 里运行下面这行，装好后再选一次“在 ccdt 中打开”：",
-    "runTerminal": "在终端里运行下面这行，装好后再选一次“在 ccdt 中打开”："
+    "outdated": "这台电脑上的 cxdt 是 {{installed}}，要与服务端同为 {{version}} 才能连接。",
+    "runPowerShell": "在 PowerShell 里运行下面这行，装好后再选一次“在 cxdt 中打开”：",
+    "runTerminal": "在终端里运行下面这行，装好后再选一次“在 cxdt 中打开”："
   },
   "stats": {
     "session": "会话统计",
@@ -396,7 +396,7 @@
     "both": "{{lifetimes}}{{since}}"
   },
   "question": {
-    "label": "Claude 的提问",
+    "label": "Codex 的提问",
     "multiple": "可多选",
     "other": "其他（自己写）",
     "skip": "不回答",
@@ -414,11 +414,11 @@
     "content": "内容",
     "answers": {
       "label": "只有问答",
-      "detail": "你的问题和 Claude 的最终回答"
+      "detail": "你的问题和 Codex 的最终回答"
     },
     "said": {
       "label": "问答和中途插话",
-      "detail": "再加上 Claude 工作时你插进去的话"
+      "detail": "再加上 Codex 工作时你插进去的话"
     },
     "all": {
       "label": "全部步骤",
@@ -529,7 +529,7 @@
     "export": "导出 Markdown",
     "resync": "重新同步",
     "move": "移到项目…",
-    "ccdt": "用 ccdt 打开",
+    "ccdt": "用 cxdt 打开",
     "refresh": "刷新状态",
     "delete": "删除",
     "sync": "同步项目说明与技能…"
@@ -537,7 +537,7 @@
   "closeError": "关闭错误提示",
   "sync": {
     "title": "同步“{{name}}”的说明与技能",
-    "intro": "同步 CLAUDE.md、CLAUDE.local.md 和 .claude/ 下的 rules、skills、commands、agents。服务器上的 Claude Code 只读服务端这一份，下一条消息起生效。项目设置和 MCP 不同步，它们会在服务器上运行。",
+    "intro": "同步 CLAUDE.md、CLAUDE.local.md 和 .claude/ 下的 rules、skills、commands、agents。服务器上的 Codex 只读服务端这一份，下一条消息起生效。项目设置和 MCP 不同步，它们会在服务器上运行。",
     "direction": "方向",
     "up": "电脑 → 服务端",
     "down": "服务端 → 电脑",
@@ -550,8 +550,8 @@
     "more_other": "等 {{count}} 个",
     "replace_other": "也覆盖内容不同的 {{count}} 个",
     "merge": "复制合并提示词",
-    "copied": "已复制。粘贴到这个项目的会话里发给 Claude，它会对比两边并合并。",
-    "mergePrompt": "这个项目的说明和技能在电脑和服务端各有一份，下面这些文件两边内容不同：\n{{files}}\n\n电脑上：{{computer}}\n服务端：{{server}}\n\n请逐个对比两边的内容，合并成一份，写回两处。服务端那份是 Claude Code 加载的。",
+    "copied": "已复制。粘贴到这个项目的会话里发给 Codex，它会对比两边并合并。",
+    "mergePrompt": "这个项目的说明和技能在电脑和服务端各有一份，下面这些文件两边内容不同：\n{{files}}\n\n电脑上：{{computer}}\n服务端：{{server}}\n\n请逐个对比两边的内容，合并成一份，写回两处。服务端那份是 Codex 加载的。",
     "run_other": "同步 {{count}} 个文件",
     "copying": "正在同步…",
     "done_other": "已同步 {{count}} 个文件，下一条消息起生效。",
@@ -580,7 +580,7 @@
     "unlinkHint": "取消后这个项目改用自己的一份记忆，内容是此刻共用记忆的副本；以后不会再按仓库地址自动共用。",
     "full": {
       "title": "记忆索引太长了",
-      "text": "共用记忆的索引 MEMORY.md 超过了 200 行或 25 KB，新会话开头只读得到前面一部分。可以让 Claude 整理：",
+      "text": "共用记忆的索引 MEMORY.md 超过了 200 行或 25 KB，新会话开头只读得到前面一部分。可以让 Codex 整理：",
       "prompt": "请整理这个项目的自动记忆：索引 MEMORY.md 太长，会话开头读不全。合并重复和过时的条目，细节移进主题文件，让索引每条一行、写得简短，总共不超过 150 行。",
       "try": "新会话里试试"
     },
@@ -592,5 +592,17 @@
       "plain": "会话自己的记忆（默认）",
       "hint": "选了别的项目，这个会话读写的就是那个项目的记忆，从下一次运行起生效。"
     }
+  },
+  "takenOver": "会话已由另一端接管",
+  "takeOver": "该会话正由另一端使用，是否接管？",
+  "guide": {
+    "start": "连接与登录",
+    "intro": "先用服务地址和凭据连接 CXDT。在账号页登录 ChatGPT 或输入 OpenAI API 密钥。一个服务共用一份 Codex 登录。",
+    "devices": "在设备上执行",
+    "route": "在项目所在的电脑运行 cxdt online。批准前请核对设备、目录和完整脚本。脚本拥有该设备当前用户的权限。设备离线时不会改到服务器执行。",
+    "control": "换端继续",
+    "handoff": "同一会话一次只由一端控制。另一端打开时可以确认接管，原端随即退出会话。运行中的任务会继续，待审批的操作交给新端。",
+    "commands": "命令行",
+    "terminal": "在项目目录运行 cxdt 开始对话。用 /yes 或 /no 审批，用 /stop 中断任务，用 /exit 退出。用 cxdt sessions --all 查看会话。"
   }
 }

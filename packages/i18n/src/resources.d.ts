@@ -103,7 +103,7 @@ export type Resources = {
       measured: '更新于 {{time}}';
       help: '额度怎么算、怎么省';
       periodLog: '查看本周期的调用日志';
-      noWindows: 'Claude Code 没有返回额度。';
+      noWindows: 'Codex 没有返回额度。';
       notProvided: '当前账号未提供订阅额度';
       waiting: '正在读取额度';
       poll: '运行中每分钟读取一次额度';
@@ -137,7 +137,7 @@ export type Resources = {
       expiresLater_other: '约 {{count}} 天后到期，实际可能早几天';
       none: '未登录';
       tokenSet: 'Setup token 已配置';
-      noneDetail: '云端 Claude Code 还没有登录账号';
+      noneDetail: '云端 Codex 还没有登录账号';
       noneApiKey: '订阅未登录，正在使用 API key';
       tokenDetail: '令牌是否有效，以实际请求结果为准';
       notRead: '账号信息尚未读取';
@@ -147,7 +147,7 @@ export type Resources = {
       signOut: '退出登录';
       tokenLimits: 'Setup token 可能不提供账号资料、完整订阅额度和到期信息；失效后需要重新生成或更换。';
       confirmSignOut: '确认退出登录';
-      signOutToken: '退出会移除服务端保存的 setup token，并清除 Claude Code 的登录凭据；会话记录保留。这不会撤销令牌在其他地方的使用。';
+      signOutToken: '退出会移除服务端保存的 setup token，并清除 Codex 的登录凭据；会话记录保留。这不会撤销令牌在其他地方的使用。';
       signOutBrowser: '退出后云端的登录凭据会被官方 CLI 清除，会话记录保留；再次使用需要重新登录。';
       useToken: '使用 setup token';
       noToken: '还没有令牌？由服务端运行官方 setup-token，完成浏览器授权后自动保存并使用。';
@@ -156,7 +156,7 @@ export type Resources = {
       tokenKept: '令牌只保存在服务端。账号资料和完整订阅额度可能无法读取；令牌到期或撤销后，需要退出并重新配置。';
       saving: '保存中…';
       saveUse: '保存并使用';
-      title: '登录 Claude 账号';
+      title: '登录 Codex 账号';
       generating: '正在通过服务端生成 setup token；完成授权后自动保存，并显示一次供你复制。';
       openStep: '在浏览器打开官方授权页并登录。';
       openFailed: '无法打开浏览器，请复制链接。';
@@ -172,7 +172,7 @@ export type Resources = {
     usageTitle: '订阅用量';
     title: '账号与额度';
     infoTitle: '账号信息';
-    intro: '云端 Claude Code 用的凭据（订阅账号或 API key），与官方读取的订阅额度。';
+    intro: '云端 Codex 用的凭据（订阅账号或 API key），与官方读取的订阅额度。';
     credential: {
       use: '当前使用';
       useDetail: '不用退出任何一方。切换对之后开始的对话和终端生效，正在运行的那一次继续用原来的。';
@@ -182,7 +182,7 @@ export type Resources = {
       billed: '按量计费';
     };
     apiKey: {
-      intro: '用 Claude Console 的 API key 按用量付费。可以和上面的订阅登录同时保存，随时切换。';
+      intro: '用 Codex Console 的 API key 按用量付费。可以和上面的订阅登录同时保存，随时切换。';
       add: '添加 API key';
       replace: '更换';
       remove: '删除';
@@ -190,17 +190,17 @@ export type Resources = {
       saved: '已保存，当前未使用';
       kept: '只保存在服务端，界面上只显示末 4 位。';
       confirmRemove: '确认删除 API key';
-      removeUsed: '删除后改用订阅登录（还没登录时要先登录）；正在运行的不受影响。这不会在 Claude Console 里吊销这个 key。';
-      removeKept: '删除服务端保存的 API key。这不会在 Claude Console 里吊销它。';
+      removeUsed: '删除后改用订阅登录（还没登录时要先登录）；正在运行的不受影响。这不会在 Codex Console 里吊销这个 key。';
+      removeKept: '删除服务端保存的 API key。这不会在 Codex Console 里吊销它。';
       formTitle: '使用 API key';
-      where: '在 Claude Console 的 API Keys 页面创建，以 sk-ant-api 开头。保存后改用它，订阅登录保留。';
+      where: '在 Codex Console 的 API Keys 页面创建，以 sk-ant-api 开头。保存后改用它，订阅登录保留。';
     };
     billing: {
       title: '费用';
       noQuota: '正在使用 API key：按用量计费，订阅额度不适用。';
       today: '今天';
       week: '最近 7 天';
-      estimate: 'Claude Code 按 API 价格估算的费用，以 Claude Console 的账单为准。调用日志不区分凭据，切换前用订阅的请求也算在内。';
+      estimate: 'Codex 按 API 价格估算的费用，以 Codex Console 的账单为准。调用日志不区分凭据，切换前用订阅的请求也算在内。';
     };
     refreshUsage: '刷新订阅用量';
     refreshInfo: '刷新账号信息';
@@ -224,6 +224,13 @@ export type Resources = {
       copy: '复制 token';
       close: '关闭';
     };
+    codex: {
+      intro: '使用服务器上的 Codex 登录，设备端无需保存账号。';
+      chatgpt: '登录 ChatGPT';
+      device: '在 OpenAI 验证页面输入此设备码。请勿将设备码发给他人。';
+      key: '使用 API 密钥';
+      billing: '按用量计费';
+    };
   };
   browser: {
     title: '浏览器';
@@ -234,8 +241,8 @@ export type Resources = {
       mine: '你的标签页';
       new: '新标签页';
       close: '关闭标签页';
-      claude: 'Claude 正在操作';
-      claudeGroup: 'Claude 的标签页';
+      claude: 'Codex 正在操作';
+      claudeGroup: 'Codex 的标签页';
     };
     nav: {
       back: '后退';
@@ -244,10 +251,10 @@ export type Resources = {
       stop: '停止';
     };
     access: {
-      title: 'Claude 能否使用这个站点';
-      allow: '允许 Claude 使用';
+      title: 'Codex 能否使用这个站点';
+      allow: '允许 Codex 使用';
       ask: '使用前询问';
-      block: '不让 Claude 使用';
+      block: '不让 Codex 使用';
       short: {
         allow: '允许';
         ask: '询问';
@@ -280,7 +287,7 @@ export type Resources = {
       back: '后退';
       forward: '前进';
       reload: '刷新';
-      pick: '指给 Claude 看';
+      pick: '指给 Codex 看';
     };
     dialog: {
       ok: '确定';
@@ -299,31 +306,31 @@ export type Resources = {
       next: '下一个';
     };
     pick: {
-      start: '指给 Claude 看';
+      start: '指给 Codex 看';
       cancel: '取消选取';
       reference: '[网页元素] {{tag}}「{{label}}」\n页面：{{url}}\n选择器：{{selector}}\n';
     };
     takeover: {
       take: '接管';
-      give: '交还 Claude';
-      mine: '你在操作，Claude 在等';
+      give: '交还 Codex';
+      mine: '你在操作，Codex 在等';
     };
     status: {
-      navigate: 'Claude 正在打开 {{host}}';
-      point: 'Claude 正在移动指针';
-      click: 'Claude 正在点击';
-      type: 'Claude 正在输入';
-      read: 'Claude 正在读页面';
-      look: 'Claude 正在看页面';
-      run: 'Claude 正在操作';
+      navigate: 'Codex 正在打开 {{host}}';
+      point: 'Codex 正在移动指针';
+      click: 'Codex 正在点击';
+      type: 'Codex 正在输入';
+      read: 'Codex 正在读页面';
+      look: 'Codex 正在看页面';
+      run: 'Codex 正在操作';
     };
     prompt: {
-      ask: 'Claude 想使用';
+      ask: 'Codex 想使用';
       once: '仅这次';
       always: '始终允许';
       deny: '这次不允许';
-      download: 'Claude 想下载';
-      upload: 'Claude 想上传';
+      download: 'Codex 想下载';
+      upload: 'Codex 想上传';
       allow: '允许';
     };
     handoff: {
@@ -335,7 +342,7 @@ export type Resources = {
       crashed: '这个网页崩溃了';
     };
     start: {
-      try: '试试对 Claude 说';
+      try: '试试对 Codex 说';
       prompt: {
         read: '用浏览器打开 news.ycombinator.com，告诉我排在最前的五条是什么';
         test: '用浏览器打开我本地正在开发的页面，把主要功能点一遍，告诉我哪里有问题';
@@ -372,7 +379,7 @@ export type Resources = {
       };
     };
     sites: {
-      agent: '允许 Claude 使用浏览器';
+      agent: '允许 Codex 使用浏览器';
       default: '新站点';
       filter: '筛选站点';
       empty: '还没有站点';
@@ -380,7 +387,7 @@ export type Resources = {
       clearAll: '清除全部数据';
       clearAllConfirm: '清除全部';
       imported: '从 {{from}} 导入';
-      usedAt: 'Claude 上次使用';
+      usedAt: 'Codex 上次使用';
     };
     settings: {
       scope: '这台电脑上，这个服务端连接的浏览器';
@@ -389,7 +396,7 @@ export type Resources = {
         general: '常规';
         data: '数据';
         downloads: '下载';
-        claude: 'Claude 的权限';
+        claude: 'Codex 的权限';
         advanced: '开发者';
       };
       search: '搜索引擎';
@@ -406,11 +413,11 @@ export type Resources = {
         system: '系统浏览器';
         inside: '内置浏览器';
       };
-      pickPicture: '指给 Claude 看时附带截图';
-      pickPictureDetail: '截图让 Claude 看得更准，也更费用量';
+      pickPicture: '指给 Codex 看时附带截图';
+      pickPictureDetail: '截图让 Codex 看得更准，也更费用量';
       import: '导入';
       importDetail: '从 Chrome 按站点带过来';
-      sitesDetail_other: '{{count}} 个站点：各自存了什么、Claude 能否使用';
+      sitesDetail_other: '{{count}} 个站点：各自存了什么、Codex 能否使用';
       manage: '管理';
       clear: '清除浏览数据';
       clearDetail: '历史、站点数据、缓存、HTTP 认证的登录和下载记录';
@@ -419,7 +426,7 @@ export type Resources = {
       change: '更改';
       downloadAsk: '下载前询问保存位置';
       newSites: '新站点';
-      newSitesDetail: 'Claude 第一次用到一个网站时';
+      newSitesDetail: 'Codex 第一次用到一个网站时';
       local: '本机地址直接允许';
       localDetail: 'localhost、127.0.0.1 上的页面不用问';
       agentDownloads: '下载文件';
@@ -428,7 +435,7 @@ export type Resources = {
       pagePermissions: '网页要摄像头、麦克风、位置、通知';
       pagePermissionsValue: '一律拒绝';
       fullProtocol: '完整调试协议';
-      fullProtocolDetail: '让 Claude 的代码读写所有站点的 Cookie、改浏览器的安全开关';
+      fullProtocolDetail: '让 Codex 的代码读写所有站点的 Cookie、改浏览器的安全开关';
       risk: '风险升高';
     };
     security: {
@@ -469,8 +476,8 @@ export type Resources = {
   };
   cli: {
     help: {
-      main: 'ccdt：在自己的终端里使用 CC Desk Tunnel 服务端上的原版 Claude Code，与图形客户端共用会话。\n\n用法：\n  ccdt                   接着当前目录这个项目最近的会话；没有就新建\n  ccdt -r                从当前项目的会话里选一个打开（加 --all 从全部会话里选）\n  ccdt new [标题]        在当前目录新建会话\n  ccdt sessions [--all]  列出当前项目的会话；--all 列出全部；--json 输出 JSON\n  ccdt online            不开终端，让这台电脑保持在线，Claude 可以在这里执行命令、留后台服务；\n                         断线自动重连，Ctrl+C 结束。无图形界面的服务器上可放到后台运行\n  ccdt forward           端口转发：列出；add <端口> <地址> [名称] 添加，remove 删除，on|off 开关；\n                         添加和打开须在终端里确认\n  ccdt mcp               本机 MCP：list 列出，get 查看，add|add-json 添加，remove 删除，enable|disable 开关；\n                         写法同 claude mcp，修改后即时生效\n  ccdt memory            当前项目的记忆：单独一份还是和哪些项目共用；--json 输出 JSON。\n                         link <项目> 关联到另一个项目的记忆，unlink 取消关联，\n                         use <项目|default> --session <会话> 让一个会话用别的项目的记忆\n  ccdt devices           你的各台电脑：名字、主机名、是否在线、Claude 连接用的主机名；--json 输出 JSON。\n                         rename <电脑> <名字> 起名，rename <电脑> 不写名字时恢复为主机名\n  ccdt usage [--here]    订阅额度与调用统计；--here 只统计这台电脑\n  ccdt account           Claude 账号：当前用订阅还是 API key；api-key 添加或更换 API key，\n                         api-key remove 删除，use subscription|api-key 切换；--json 输出 JSON\n  ccdt config            查看和修改设置：在终端里用方向键逐项选择\n  ccdt config 名称 [值]  查看或修改一项，供脚本使用；值写 default 恢复默认\n  ccdt server            已登录的服务端：选一个作为默认连接的，或登录新的\n  ccdt login [wss 地址]  登录服务端；不写地址时从图形客户端保存的里选。--fingerprint 证书指纹，\n                         --token-stdin 从标准输入读凭据，--no-save 不保存\n  ccdt logout            退出一个服务端（登录了几个时先选），其他的不受影响\n  ccdt open <会话 ID>    按 ID 打开（ID 可只写开头几位），供脚本使用\n  ccdt upgrade [--yes]   升级服务端（升级前会问；--yes 不问），再把 ccdt 换成与服务端相同的版本；\n                         有会话正在运行时会说明，可以选择强行升级（--force 不问）\n  ccdt upgrade --check   只检查有没有新版本\n  ccdt --version         版本，须与服务端相同\n\n供程序和其他 agent 使用（写法同 claude -p；详见 ccdt help agents）：\n  ccdt -p "任务"         在当前目录的项目里新建会话、发出任务，这一轮结束后输出 Claude 的回复\n                         -c 接最近的会话，-r <会话> 接指定的会话，--bg 发出后立即返回，\n                         --queue 排进队列，等前面的做完再作为新的一轮发出\n  ccdt status <会话>     在做什么、在等什么、任务清单做到哪\n  ccdt tell <会话> "…"   追加指示，运行中就加进这一轮。可通过管道传入内容，加 --queue 改为排队\n  ccdt wait <会话>       等到这一轮结束，或 Claude 等人批准、回答\n  ccdt approve|deny <会话>  批准或拒绝 Claude 等待的请求，再等到它下次停下；ccdt answer <会话> "答案" 回答提问\n  ccdt logs <会话>       最近的对话和工具调用\n  ccdt stop <会话>       停止正在进行的这一轮；会话开在 ccdt 终端里时关闭终端\n  ccdt mute|unmute <会话>  免打扰：各窗口不提醒、插件不推送这个会话；unmute 恢复\n  ccdt acp               作为 ACP（Agent Client Protocol）agent 运行，供 Zed、JetBrains、acpx 等接入\n\n选项：\n  -s                     先选服务端，再做后面的事，如 ccdt -s -r\n  --server <名称>        直接指定服务端：图形客户端里的连接名、主机名或地址，写出能区分的一段即可\n  --compose              本次一开始就打开本地输入框；一直如此：ccdt config ccdt.composeOpen on\n  --no-compose           本次不用本地输入框，打开键照常交给 Claude Code；一直不用：ccdt config ccdt.compose off\n不指定服务端时连接上一次连接的服务端。\n\n终端里：\n  Ctrl+]                 在底部打开本地输入框：在本机写好整条消息，打字不用等网络，上方 Claude Code 照常显示；\n                         Enter 发出，再按一次收起。换成 F2：ccdt config ccdt.compose f2\n\n用法和本地的 claude 一样：窗口开着它就一直运行，断网会自动接回；退出 Claude Code 或关掉窗口就结束。';
-      agents: 'ccdt 供程序和其他 agent 使用：把任务交给服务端上的 Claude Code，跟进到它完成。\n会话和图形客户端里的是同一个：窗口里能看到它在做什么，也能插话、批准。\n\n派发（写法同 claude -p）：\n  ccdt -p "任务" [选项]\n    默认在当前目录的项目里新建会话；-c 接这个项目最近的会话；-r <会话> 接指定会话\n    --bg                    发出后立即返回会话 ID，不等结果\n    --queue                 排进会话的队列：前面的这一轮（和排着的）做完后作为新的一轮发出，\n                            等的就是它那一轮；会话空闲、队列为空时立即发出\n    --output-format text|json|stream-json   默认 text：只输出 Claude 最后的回复；\n                            stream-json 逐行输出文字、思考、工具调用与结果、状态\n    --permission-mode auto|default|plan|acceptEdits|bypassPermissions\n    --model <模型>  --effort low|medium|high|xhigh|max  --title <标题>\n    --timeout <秒>          最多等这么久；到时仍在运行就返回（退出码 6）\n  任务也可以从标准输入传入：echo "任务" | ccdt -p\n\n跟进（<会话> 写会话 ID，可只写开头几位）：\n  ccdt status <会话> [--json]     在做什么、在等什么、任务清单做到哪\n  ccdt wait <会话> [--timeout 秒] [--output-format …]   等到这一轮结束或需要人处理\n  ccdt tell <会话> "补充"          追加指示；Claude 正在做时加进这一轮，用来中途纠偏；\n                                  加 --queue 改为排队，等这一轮做完再发。\n                                  多行内容请通过标准输入传入，例如 cat notes.txt | ccdt tell ab12cd34\n  ccdt approve <会话> [--mode auto|acceptEdits|default]   批准请求；--mode 只用于计划\n  ccdt deny <会话> ["意见"]        拒绝；对计划，意见是让它怎么改\n  ccdt answer <会话> "答案1" ["答案2" …]   按顺序回答 Claude 的提问；多选用逗号隔开\n  ccdt logs <会话> [--last N] [--json]   最近 N 条（默认 20）对话和工具调用\n  ccdt stop <会话>                停止这一轮；会话开在 ccdt 终端里时关闭终端\n  ccdt mute|unmute <会话>         免打扰或恢复：派发的会话不想打扰人时用\n  ccdt sessions [--all] --json    列出会话\n\n本机 MCP（写法同 claude mcp，非交互即可执行，改完即时生效）：\n  ccdt mcp list [--json] [--server <名称>]        列出这台电脑配置的 MCP（密钥已打码）\n  ccdt mcp get <名称> [--json] [--server <名称>]  查看一项配置（密钥已打码）\n  ccdt mcp add [选项] <名称> <命令|URL> [-- 参数…]  添加：-t stdio|http|sse、-e KEY=VAL、-H "K: V"、--cwd、--server、--all-services\n  ccdt mcp add-json [--server <名称>|--all-services] <名称> <JSON|->  用 JSON 添加（- 表示从标准输入读）\n  ccdt mcp remove <名称>                          删除\n  ccdt mcp enable|disable [--server <名称>|--all-services] <名称>     开关\n  新加的默认只给当前服务端用，enable/disable 默认只改当前服务端；--server 指定服务端，--all-services 给所有服务端。\n\nACP：会说 Agent Client Protocol 的编辑器和 agent（Zed、JetBrains、acpx 等）把 ccdt acp 配成 agent 命令即可，\n会话就在启动它的目录对应的项目里。\n\n退出码：0 完成（或 --bg 已发出）；2 在等批准、回答或终端里的确认；3 失败；4 已停止（排着的消息因队列暂停或被撤回而没发出也是 4）；5 连不上或未登录；\n6 到 --timeout 时仍在运行；1 其他错误。结果在标准输出，说明和下一步该怎么做在标准错误。\n\njson 结果：{"session_id","state","result","is_error","approval"?,"queued"?}。state 为 completed、background（这一轮\n结束，后台任务还在运行，完成后 Claude 会自动接着做）、awaiting_approval、awaiting_answer、awaiting_terminal（ccdt 终端在等确认）、\nfailed、cancelled、running，以及 --queue 时的 queue_paused（队列暂停，这条还排着）、withdrawn（被撤回）。\nqueued 是会话队列里还排着的：{"count","paused"}，ccdt status --json 里也有。\napproval 说明在等什么：{"kind":"tool","tool","input","reason"?}、{"kind":"plan","plan"}\n或 {"kind":"question","questions":[{"question","options","multiSelect"}]}。\n\n审批：Claude 请求批准或提问时，ccdt -p 和 ccdt wait 停下来，交给调用方用 approve、deny、answer 处理。\n这三个命令回复后像 ccdt -p 一样接着等、输出结果、退出码相同，等待期间提供这台电脑的执行通道；\n加 --bg 只回复不等（之后命令要在这台电脑上运行时，需图形客户端或 ccdt online 开着）。\n图形客户端里同时也能处理，谁先回答算谁的。要少被问，派发时带 --permission-mode。\n\n会话开在 ccdt 终端里时：tell、-p -r 和 acp 像在终端里输入一样发进去（Claude 正在做时加进这一轮），\nwait 等到 Claude 说完；终端在等确认时返回 awaiting_terminal，要在终端里处理。\n\n用法提示：\n- 任务长时，把 ccdt -p 放进你自己的后台任务里跑，它结束时你就会得知；或用 --bg 发出，之后 ccdt wait。\n- Claude 在哪台电脑上执行命令：会话所在的那台，新建的会话就是运行 ccdt 的这台。\n  ccdt -p 等待期间自己提供这台电脑的执行通道；用 --bg 发出后，要有图形客户端或 ccdt online 开着。\n- 从服务端发到这台电脑的命令里，ccdt 默认用那个服务端（不改用户的默认服务端）；没有登录那个服务端时会报错，用 --server 指定。';
+      main: 'CXDT · Codex Desk Tunnel\n\n  cxdt login <wss 地址> [--fingerprint 指纹]   连接服务，按提示输入服务凭据\n  cxdt account login | api-key | logout       登录 ChatGPT、设置密钥或退出\n  cxdt online                                  让当前设备保持在线\n  cxdt                                         继续当前目录的会话\n  cxdt new [标题]                              在当前目录新建会话\n  cxdt sessions --all                         查看全部会话\n  cxdt open <ID>                              打开会话并接管\n  cxdt -p "任务"                               发送任务并等待回复\n  cxdt status <ID> | stop <ID>                查看或中断任务\n  cxdt config web.enabled on                   启用网页入口\n  cxdt mcp                                     管理本地配置，暂未接入 Codex\n\n审批用 /yes 或 /no，中断用 /stop，退出用 /exit。同一会话仅允许一端控制。';
+      agents: 'cxdt 供程序和其他 agent 使用：把任务交给服务端上的 Codex，跟进到它完成。\n会话和图形客户端里的是同一个：窗口里能看到它在做什么，也能插话、批准。\n\n派发（写法同 claude -p）：\n  cxdt -p "任务" [选项]\n    默认在当前目录的项目里新建会话；-c 接这个项目最近的会话；-r <会话> 接指定会话\n    --bg                    发出后立即返回会话 ID，不等结果\n    --queue                 排进会话的队列：前面的这一轮（和排着的）做完后作为新的一轮发出，\n                            等的就是它那一轮；会话空闲、队列为空时立即发出\n    --output-format text|json|stream-json   默认 text：只输出 Codex 最后的回复；\n                            stream-json 逐行输出文字、思考、工具调用与结果、状态\n    --permission-mode auto|default|plan|acceptEdits|bypassPermissions\n    --model <模型>  --effort low|medium|high|xhigh|max  --title <标题>\n    --timeout <秒>          最多等这么久；到时仍在运行就返回（退出码 6）\n  任务也可以从标准输入传入：echo "任务" | cxdt -p\n\n跟进（<会话> 写会话 ID，可只写开头几位）：\n  cxdt status <会话> [--json]     在做什么、在等什么、任务清单做到哪\n  cxdt wait <会话> [--timeout 秒] [--output-format …]   等到这一轮结束或需要人处理\n  cxdt tell <会话> "补充"          追加指示；Codex 正在做时加进这一轮，用来中途纠偏；\n                                  加 --queue 改为排队，等这一轮做完再发。\n                                  多行内容请通过标准输入传入，例如 cat notes.txt | cxdt tell ab12cd34\n  cxdt approve <会话> [--mode auto|acceptEdits|default]   批准请求；--mode 只用于计划\n  cxdt deny <会话> ["意见"]        拒绝；对计划，意见是让它怎么改\n  cxdt answer <会话> "答案1" ["答案2" …]   按顺序回答 Codex 的提问；多选用逗号隔开\n  cxdt logs <会话> [--last N] [--json]   最近 N 条（默认 20）对话和工具调用\n  cxdt stop <会话>                停止这一轮；会话开在 cxdt 终端里时关闭终端\n  cxdt mute|unmute <会话>         免打扰或恢复：派发的会话不想打扰人时用\n  cxdt sessions [--all] --json    列出会话\n\n本机 MCP（写法同 claude mcp，非交互即可执行，改完即时生效）：\n  cxdt mcp list [--json] [--server <名称>]        列出这台电脑配置的 MCP（密钥已打码）\n  cxdt mcp get <名称> [--json] [--server <名称>]  查看一项配置（密钥已打码）\n  cxdt mcp add [选项] <名称> <命令|URL> [-- 参数…]  添加：-t stdio|http|sse、-e KEY=VAL、-H "K: V"、--cwd、--server、--all-services\n  cxdt mcp add-json [--server <名称>|--all-services] <名称> <JSON|->  用 JSON 添加（- 表示从标准输入读）\n  cxdt mcp remove <名称>                          删除\n  cxdt mcp enable|disable [--server <名称>|--all-services] <名称>     开关\n  新加的默认只给当前服务端用，enable/disable 默认只改当前服务端；--server 指定服务端，--all-services 给所有服务端。\n\nACP：会说 Agent Client Protocol 的编辑器和 agent（Zed、JetBrains、acpx 等）把 cxdt acp 配成 agent 命令即可，\n会话就在启动它的目录对应的项目里。\n\n退出码：0 完成（或 --bg 已发出）；2 在等批准、回答或终端里的确认；3 失败；4 已停止（排着的消息因队列暂停或被撤回而没发出也是 4）；5 连不上或未登录；\n6 到 --timeout 时仍在运行；1 其他错误。结果在标准输出，说明和下一步该怎么做在标准错误。\n\njson 结果：{"session_id","state","result","is_error","approval"?,"queued"?}。state 为 completed、background（这一轮\n结束，后台任务还在运行，完成后 Codex 会自动接着做）、awaiting_approval、awaiting_answer、awaiting_terminal（cxdt 终端在等确认）、\nfailed、cancelled、running，以及 --queue 时的 queue_paused（队列暂停，这条还排着）、withdrawn（被撤回）。\nqueued 是会话队列里还排着的：{"count","paused"}，cxdt status --json 里也有。\napproval 说明在等什么：{"kind":"tool","tool","input","reason"?}、{"kind":"plan","plan"}\n或 {"kind":"question","questions":[{"question","options","multiSelect"}]}。\n\n审批：Codex 请求批准或提问时，cxdt -p 和 cxdt wait 停下来，交给调用方用 approve、deny、answer 处理。\n这三个命令回复后像 cxdt -p 一样接着等、输出结果、退出码相同，等待期间提供这台电脑的执行通道；\n加 --bg 只回复不等（之后命令要在这台电脑上运行时，需图形客户端或 cxdt online 开着）。\n图形客户端里同时也能处理，谁先回答算谁的。要少被问，派发时带 --permission-mode。\n\n会话开在 cxdt 终端里时：tell、-p -r 和 acp 像在终端里输入一样发进去（Codex 正在做时加进这一轮），\nwait 等到 Codex 说完；终端在等确认时返回 awaiting_terminal，要在终端里处理。\n\n用法提示：\n- 任务长时，把 cxdt -p 放进你自己的后台任务里跑，它结束时你就会得知；或用 --bg 发出，之后 cxdt wait。\n- Codex 在哪台电脑上执行命令：会话所在的那台，新建的会话就是运行 cxdt 的这台。\n  cxdt -p 等待期间自己提供这台电脑的执行通道；用 --bg 发出后，要有图形客户端或 cxdt online 开着。\n- 从服务端发到这台电脑的命令里，cxdt 默认用那个服务端（不改用户的默认服务端）；没有登录那个服务端时会报错，用 --server 指定。';
     };
     cancelled: '已取消。';
     unknownCommand: '没有这个命令：{{command}}';
@@ -479,13 +486,13 @@ export type Resources = {
       channelNotReady: '本机的执行通道没有就绪。';
     };
     session: {
-      idNeeded: '要写会话 ID（可只写开头几位）：ccdt sessions --json 列出这个目录的会话。';
+      idNeeded: '要写会话 ID（可只写开头几位）：cxdt sessions --json 列出这个目录的会话。';
       ambiguous_other: '有 {{count}} 个会话以 {{ref}} 开头，请多写几位。';
-      none: '没有会话 {{ref}}：ccdt sessions --all --json 列出全部会话。';
+      none: '没有会话 {{ref}}：cxdt sessions --all --json 列出全部会话。';
       readFailed: '读取会话失败。';
     };
     online: {
-      online: '已在线：Claude 可以在这台电脑（{{host}}）上执行命令。';
+      online: '已在线：Codex 可以在这台电脑（{{host}}）上执行命令。';
       reconnecting: '连接断开，正在重连……';
       byDesktop: '已在线（{{host}}）：命令经桌面客户端执行，它断开后由这里接管。';
       takingOver: '桌面客户端已断开，正在接管执行通道……';
@@ -496,25 +503,25 @@ export type Resources = {
       off: '端口转发已关闭。';
       ssh: '执行通道，始终开启';
       route: '服务器 127.0.0.1:{{port}} → {{target}}';
-      usage: '用法：ccdt forward [list]\n      ccdt forward add <服务器端口> <主机:端口> [名称]\n      ccdt forward remove <名称|端口>\n      ccdt forward on|off';
-      needsTerminal: '这一步须在终端里由人确认，不能由程序代办。Claude 要转发时，请在服务器上运行 forward，由用户在桌面客户端同意。';
+      usage: '用法：cxdt forward [list]\n      cxdt forward add <服务器端口> <主机:端口> [名称]\n      cxdt forward remove <名称|端口>\n      cxdt forward on|off';
+      needsTerminal: '这一步须在终端里由人确认，不能由程序代办。Codex 要转发时，请在服务器上运行 forward，由用户在桌面客户端同意。';
       cancel: '取消';
       add: '添加';
       addQuestion: '添加转发：服务器上的程序经 127.0.0.1:{{port}} 访问这台电脑能到达的 {{target}}？';
-      added: '已添加：服务器 127.0.0.1:{{port}}。持有执行通道的程序（桌面客户端或 ccdt online）会立即登记。';
-      addedOff: '已添加；端口转发打开后生效（ccdt forward on）。';
+      added: '已添加：服务器 127.0.0.1:{{port}}。持有执行通道的程序（桌面客户端或 cxdt online）会立即登记。';
+      addedOff: '已添加；端口转发打开后生效（cxdt forward on）。';
       unknown: '没有名为 {{name}} 的转发。';
       removed: '已删除 {{name}}。';
       onQuestion: '打开端口转发？服务器上的程序将能经已添加的端口访问对应地址。';
       turnOn: '打开';
     };
     mcp: {
-      usage: '用法：ccdt mcp [list] [--json] [--server <名称>]\n      ccdt mcp get <名称> [--json] [--server <名称>]\n      ccdt mcp add [-t stdio|http|sse] [-e KEY=VALUE]... [-H "Name: Value"]... [--cwd <目录>] [--server <名称>|--all-services] <名称> <命令|URL> [-- 参数…]\n      ccdt mcp add-json [--server <名称>|--all-services] <名称> <JSON|->\n      ccdt mcp remove <名称>\n      ccdt mcp enable|disable [--server <名称>|--all-services] <名称>\n新加的只给当前服务端用；enable、disable 只改当前服务端。--server 指定服务端；--all-services 对所有服务端。';
-      none: '尚未配置本机 MCP 服务。运行 ccdt mcp add 添加。';
+      usage: '用法：cxdt mcp [list] [--json] [--server <名称>]\n      cxdt mcp get <名称> [--json] [--server <名称>]\n      cxdt mcp add [-t stdio|http|sse] [-e KEY=VALUE]... [-H "Name: Value"]... [--cwd <目录>] [--server <名称>|--all-services] <名称> <命令|URL> [-- 参数…]\n      cxdt mcp add-json [--server <名称>|--all-services] <名称> <JSON|->\n      cxdt mcp remove <名称>\n      cxdt mcp enable|disable [--server <名称>|--all-services] <名称>\n新加的只给当前服务端用；enable、disable 只改当前服务端。--server 指定服务端；--all-services 对所有服务端。';
+      none: '尚未配置本机 MCP 服务。运行 cxdt mcp add 添加。';
       disabled: '已停用';
       enabledState: '已启用';
-      added: '已添加 {{name}}。{{scope}}运行中的桌面客户端或 ccdt online 会立即生效。';
-      updated: '已更新 {{name}}。{{scope}}运行中的桌面客户端或 ccdt online 会立即生效。';
+      added: '已添加 {{name}}。{{scope}}运行中的桌面客户端或 cxdt online 会立即生效。';
+      updated: '已更新 {{name}}。{{scope}}运行中的桌面客户端或 cxdt online 会立即生效。';
       removed: '已删除 {{name}}。';
       enabled: '已启用 {{name}}。';
       disabledDone: '已停用 {{name}}。';
@@ -524,7 +531,7 @@ export type Resources = {
       scopeHere: '只给 {{service}} 用。';
       scopeHereAndOthers_other: '{{service}} 和另外 {{count}} 个服务端可用。';
       scopeElsewhere: '当前服务端不可用。';
-      unknown: '没有名为 {{name}} 的 MCP 服务。运行 ccdt mcp list 查看已有服务。';
+      unknown: '没有名为 {{name}} 的 MCP 服务。运行 cxdt mcp list 查看已有服务。';
       fieldType: '类型';
       fieldStatus: '状态';
       fieldCommand: '命令';
@@ -534,7 +541,7 @@ export type Resources = {
       fieldHeaders: '请求头';
       fieldFile: '配置文件';
       fieldError: '错误';
-      fieldClaudeName: '在 Claude 里';
+      fieldClaudeName: '在 Codex 里';
       fieldServices: '服务端';
       noServices: '无';
       invalidName: '服务名 {{name}} 无效：只能用 ASCII 字母、数字、- 和单个 _，以字母或数字开头，最长 48 个字符且不能含 __。';
@@ -556,19 +563,19 @@ export type Resources = {
     };
     picker: {
       hint: '↑↓ 选择 · Enter 打开 · Esc 取消';
-      notTty: '选择会话需要在终端里运行；也可以用 ccdt open <会话 ID>。';
+      notTty: '选择会话需要在终端里运行；也可以用 cxdt open <会话 ID>。';
     };
     upgrade: {
-      noPackage: '没有这个系统（{{system}}）的 ccdt 包。';
+      noPackage: '没有这个系统（{{system}}）的 cxdt 包。';
       downloadFailed: '下载 {{file}} 失败：{{reason}}。需要代理时，设置 HTTPS_PROXY 和 NODE_USE_ENV_PROXY=1 再试。';
       httpFailed: '下载 {{file}} 失败（HTTP {{status}}）。';
       notListed: '{{release}} 的校验清单里没有 {{name}}。';
       badHash: '下载的 {{name}} 校验不符，没有安装。';
       installFailed: '新版本没有装上：{{reason}}';
-      withWindow: '这个 ccdt 随图形客户端安装，跟着它更新：打开图形客户端，按提示升级到 {{version}} 即可。';
-      withWindowPage: '这个 ccdt 随图形客户端安装，跟着它更新：到 {{page}} 下载图形客户端 {{version}} 重新安装即可。';
+      withWindow: '这个 cxdt 随图形客户端安装，跟着它更新：打开图形客户端，按提示升级到 {{version}} 即可。';
+      withWindowPage: '这个 cxdt 随图形客户端安装，跟着它更新：到 {{page}} 下载图形客户端 {{version}} 重新安装即可。';
       checking: '服务端是 {{version}}，正在检查新版本……';
-      confirmFirst: '升级服务端要先确认：在终端里运行 ccdt upgrade，或加 --yes。';
+      confirmFirst: '升级服务端要先确认：在终端里运行 cxdt upgrade，或加 --yes。';
       question: '服务端有新版本 {{latest}}（现在是 {{current}}）。升级时服务端会重启，正在运行的会话要先结束。';
       yes: '升级服务端';
       no: '不升级';
@@ -578,21 +585,21 @@ export type Resources = {
       declined: '没有升级服务端。';
       restarting: '服务端已升级到 {{version}}，正在重启，约一分钟后可以连接。';
       current: '服务端已是最新的正式版本 {{version}}。';
-      same: 'ccdt 是 {{version}}，与服务端相同。';
-      tooOld: 'ccdt 不能自己换成 {{first}} 以前的版本：到 {{page}} 下载 ccdt {{version}}，运行其中的安装脚本。';
-      fromSource: '从源码运行的 ccdt 不自行更新：服务端是 {{version}}，请换到这个版本的源码。';
-      downloading: '正在下载 ccdt {{version}}……';
-      done: 'ccdt 已换成 {{version}}。';
-      othersOld: '其他已打开的 ccdt 窗口仍是原来的版本，关掉重开即可。';
+      same: 'cxdt 是 {{version}}，与服务端相同。';
+      tooOld: 'cxdt 不能自己换成 {{first}} 以前的版本：到 {{page}} 下载 cxdt {{version}}，运行其中的安装脚本。';
+      fromSource: '从源码运行的 cxdt 不自行更新：服务端是 {{version}}，请换到这个版本的源码。';
+      downloading: '正在下载 cxdt {{version}}……';
+      done: 'cxdt 已换成 {{version}}。';
+      othersOld: '其他已打开的 cxdt 窗口仍是原来的版本，关掉重开即可。';
     };
     check: {
       failed: '检查新版本失败：{{reason}}';
       unknown: '原因不明';
-      now: '服务端和 ccdt 现在是 {{version}}。';
-      latest: '服务端和 ccdt 都是 {{version}}，已是最新的正式版本。';
+      now: '服务端和 cxdt 现在是 {{version}}。';
+      latest: '服务端和 cxdt 都是 {{version}}，已是最新的正式版本。';
     };
     update: {
-      available: '服务端有新版本 {{version}}：运行 ccdt upgrade 升级服务端和 ccdt。';
+      available: '服务端有新版本 {{version}}：运行 cxdt upgrade 升级服务端和 cxdt。';
       manual: '服务端有新版本 {{version}}，要在服务器上重新运行安装命令升级。';
     };
     when: {
@@ -606,14 +613,14 @@ export type Resources = {
     };
     server: {
       current: '（当前）';
-      noneLogin: '还没有登录服务端：先运行 ccdt login。';
+      noneLogin: '还没有登录服务端：先运行 cxdt login。';
       noneFirst: '还没有登录服务端，先登录一个。';
       ambiguous: '有几个服务端都符合 {{name}}：{{found, series}}，请写得更具体。';
-      unknown: '没有登录过 {{name}}：运行 ccdt server 查看已登录的服务端，或运行 ccdt login 登录。';
+      unknown: '没有登录过 {{name}}：运行 cxdt server 查看已登录的服务端，或运行 cxdt login 登录。';
       pickNotTty: '选服务端需要在终端里运行；也可以用 --server 指定。';
       pick: '连接哪个服务端：';
       pickHint: '↑↓ 选择 · Enter 连接 · Esc 取消';
-      noToken: '没有保存这个服务端的凭据：运行 ccdt login 重新登录，或设置 CCDT_TOKEN。';
+      noToken: '没有保存这个服务端的凭据：运行 cxdt login 重新登录，或设置 CXDT_TOKEN。';
       connecting: '正在连接 {{name}} ……';
       none: '还没有登录服务端。';
       list: '已登录的服务端：';
@@ -622,37 +629,37 @@ export type Resources = {
       chosen: '之后默认连接 {{name}}。';
       noneAtAll: '没有登录任何服务端。';
       loggedOut: '已退出 {{name}}。';
-      callerNotSignedIn: 'ccdt 没有登录 {{caller}}：用 --server 指定要用的服务端。';
+      callerNotSignedIn: 'cxdt 没有登录 {{caller}}：用 --server 指定要用的服务端。';
     };
     login: {
       pick: '登录哪个服务端：';
       signedIn: '（已登录）';
       other: '输入其他地址…';
       pickHint: '↑↓ 选择 · Enter 登录 · Esc 取消';
-      usage: '用法：ccdt login <wss 地址> [--fingerprint 证书指纹]';
+      usage: '用法：cxdt login <wss 地址> [--fingerprint 证书指纹]';
       fromWindow: '服务端：{{name}}（{{url}}，取自图形客户端）';
       address: '服务端地址（wss://…）：';
       token: '服务凭据（与图形客户端填的相同，输入时不显示）：';
       done: '已登录 {{url}}。';
       verifying: '正在验证……';
       doneVersion: '已登录 {{url}}（服务端版本 {{version}}）。';
-      onlineTip: '不开终端、让这台电脑一直在线：ccdt online';
-      notSaved: '凭据没有保存；之后用 CCDT_TOKEN 环境变量提供。';
+      onlineTip: '不开终端、让这台电脑一直在线：cxdt online';
+      notSaved: '凭据没有保存；之后用 CXDT_TOKEN 环境变量提供。';
       savedInFile: '系统没有可用的密钥服务，凭据存在只有本账号可读的 {{path}}。';
     };
     config: {
       notSignedIn: '还没有登录服务端';
       localOnly: '连不上服务端，只能改本机的设置：{{reason}}';
-      unknown: '没有这个设置：{{name}}。运行 ccdt config 查看全部。';
+      unknown: '没有这个设置：{{name}}。运行 cxdt config 查看全部。';
       value: '{{title}}：{{value}}';
-      title: 'ccdt 设置';
+      title: 'cxdt 设置';
       hint: '↑↓ 选择 · Enter 修改 · Esc 退出';
       choiceHint: '↑↓ 选择 · Enter 确定 · Esc 返回';
       type: '{{title}}（写 default 恢复默认，Esc 返回）：';
       notSaved: '没有保存：{{reason}}';
       options: '可选：{{options}}';
       option: '{{value}}（{{words}}）';
-      howTo: '改一项：ccdt config <名称> <值>；值写 default 恢复默认。';
+      howTo: '改一项：cxdt config <名称> <值>；值写 default 恢复默认。';
     };
     settings: {
       on: '开启';
@@ -673,16 +680,16 @@ export type Resources = {
       };
       instructions: {
         title: '全局说明（CLAUDE.md）';
-        where: '在 Claude Code 里用 /memory 编辑，或在图形客户端的“设置 → 全局说明”里编辑。';
+        where: '在 Codex 里用 /memory 编辑，或在图形客户端的“设置 → 全局说明”里编辑。';
       };
       account: {
-        title: 'Claude 账号';
-        where: '订阅在 Claude Code 里用 /login、/logout，或在图形客户端的“设置 → 账号与额度”里；API key 用 ccdt account。';
+        title: 'Codex 账号';
+        where: '订阅在 Codex 里用 /login、/logout，或在图形客户端的“设置 → 账号与额度”里；API key 用 cxdt account。';
       };
       pending: '暂不支持';
       secondsDefault: '{{seconds}} 秒（默认）';
       seconds: '{{seconds}} 秒';
-      notHere: '{{title}}暂不支持在 ccdt 里设置：{{where}}';
+      notHere: '{{title}}暂不支持在 cxdt 里设置：{{where}}';
       onOff: '{{title}}只能是 on 或 off。';
       onOffDefault: '{{title}}只能是 on 或 off，或 default。';
       secondsRange: '{{title}}要填 {{min}}–{{max}} 之间的整数秒，或 default。';
@@ -690,31 +697,31 @@ export type Resources = {
       connectFirst: '改服务端的设置要先连上服务端。';
       compose: {
         title: '本地输入框的打开键';
-        detail: '按这个键在终端底部打开输入框，再按一次收起：在本机写好整条消息，Enter 发出，上方 Claude Code 照常显示。选中的键由 ccdt 留用，不再交给 Claude Code（Ctrl+] 在 Claude Code 里是“重新打开最近的 artifact”，F2 它没有用到）；选“关”则不用输入框，按键全部交给 Claude Code';
+        detail: '按这个键在终端底部打开输入框，再按一次收起：在本机写好整条消息，Enter 发出，上方 Codex 照常显示。选中的键由 cxdt 留用，不再交给 Codex（Ctrl+] 在 Codex 里是“重新打开最近的 artifact”，F2 它没有用到）；选“关”则不用输入框，按键全部交给 Codex';
       };
       composeOpen: {
         title: '启动时打开输入框';
-        detail: 'ccdt 打开会话的终端时就带着底部的输入框，不用先按打开键；之后仍用打开键收起和再打开。输入框打开时按键都进输入框，要操作 Claude Code 自己的界面（确认审批、打断、菜单）先收起。打开键选“关”时不起作用';
+        detail: 'cxdt 打开会话的终端时就带着底部的输入框，不用先按打开键；之后仍用打开键收起和再打开。输入框打开时按键都进输入框，要操作 Codex 自己的界面（确认审批、打断、菜单）先收起。打开键选“关”时不起作用';
       };
       language: {
-        title: 'ccdt 的语言';
-        detail: 'ccdt 输出的语言；跟随系统时按 LANG 等环境变量';
+        title: 'cxdt 的语言';
+        detail: 'cxdt 输出的语言；跟随系统时按 LANG 等环境变量';
       };
       claude: {
         group: '版本';
         detail: '自带 {{bundled}}，npm 最新 {{latest}}。填版本号或 latest 安装，none 卸载';
         words: '{{title}}：填版本号（如 2.1.337）、latest 或 none';
         installing: '正在安装，需要几分钟…';
-        notDone: '安装还没结束，稍后用 ccdt config 查看';
+        notDone: '安装还没结束，稍后用 cxdt config 查看';
       };
     };
     sessions: {
       device: '（{{name}}）';
       none: '还没有会话。';
-      noneHere: '这个目录还没有会话：运行 ccdt 新建一个，或用 ccdt sessions --all 看全部。';
+      noneHere: '这个目录还没有会话：运行 cxdt 新建一个，或用 cxdt sessions --all 看全部。';
       ambiguous: '有几个会话以此开头，请多写几位。';
       unknown: '没有这个会话。';
-      noneToPick: '这个目录还没有会话：运行 ccdt 新建一个，或用 ccdt -r --all 从全部会话里选。';
+      noneToPick: '这个目录还没有会话：运行 cxdt 新建一个，或用 cxdt -r --all 从全部会话里选。';
       pick: '选择会话：';
       pickHere: '选择 {{here}} 的会话：';
       muted: '免打扰';
@@ -733,12 +740,12 @@ export type Resources = {
       session: '会话';
       new: '（新建）';
       busy: '这个会话正在图形客户端里运行，这一轮结束后再打开。';
-      ended: '已退出。对话记录在这个会话里，在这个目录运行 ccdt 可以接着聊。';
-      reconnectingTitle: 'ccdt：连接断开，正在重连';
-      reconnecting: '连接断开，正在重连……Claude Code 在服务端继续运行。';
+      ended: '已退出。对话记录在这个会话里，在这个目录运行 cxdt 可以接着聊。';
+      reconnectingTitle: 'cxdt：连接断开，正在重连';
+      reconnecting: '连接断开，正在重连……Codex 在服务端继续运行。';
     };
     compose: {
-      hint: 'ccdt 输入框 · Enter 发送 · {{key}} 收起 · Alt+Enter 或 Ctrl+J 换行 · Esc 清空';
+      hint: 'cxdt 输入框 · Enter 发送 · {{key}} 收起 · Alt+Enter 或 Ctrl+J 换行 · Esc 清空';
       sending: '正在发送…';
       refused: '未发出：{{reason}}';
     };
@@ -751,62 +758,62 @@ export type Resources = {
       reconnecting: '连接断开，正在重连……';
     };
     mismatch: {
-      question: '这个 ccdt 是 {{version}}，服务端是 {{service}}，两边要同一版本才能连接。';
-      switch: '把 ccdt 换成 {{version}}';
-      upgrade: '升级服务端，再把 ccdt 换成同一版本';
+      question: '这个 cxdt 是 {{version}}，服务端是 {{service}}，两边要同一版本才能连接。';
+      switch: '把 cxdt 换成 {{version}}';
+      upgrade: '升级服务端，再把 cxdt 换成同一版本';
       later: '暂不升级';
-      again: '重新运行 ccdt 即可接着用。';
-      howTo: '这个 ccdt 是 {{version}}，服务端是 {{service}}：运行 ccdt upgrade 升级，或安装与服务端相同版本的 ccdt：{{page}}';
+      again: '重新运行 cxdt 即可接着用。';
+      howTo: '这个 cxdt 是 {{version}}，服务端是 {{service}}：运行 cxdt upgrade 升级，或安装与服务端相同版本的 cxdt：{{page}}';
     };
     next: {
-      plan: 'Claude 写好了计划，等待批准：\n{{plan}}';
-      approval: 'Claude 请求批准：{{tool}} {{input}}';
-      approvalSafety: 'Claude 请求批准（Claude Code 安全检查）：{{tool}} {{input}}';
+      plan: 'Codex 写好了计划，等待批准：\n{{plan}}';
+      approval: 'Codex 请求批准：{{tool}} {{input}}';
+      approvalSafety: 'Codex 请求批准（Codex 安全检查）：{{tool}} {{input}}';
       reason: '原因：{{reason}}';
       deadline: '约 {{seconds}} 秒内没人回答就会自动拒绝。';
-      approvePlan: '批准：ccdt approve {{id}} [--mode auto|acceptEdits|default]；要它改计划：ccdt deny {{id}} "意见"';
-      approveTool: '批准：ccdt approve {{id}}；拒绝：ccdt deny {{id}}';
-      afterReplyOrWindow: '回复后 ccdt 接着等到它再停下。也可以在图形客户端里处理。';
-      asking: 'Claude 在提问：';
+      approvePlan: '批准：cxdt approve {{id}} [--mode auto|acceptEdits|default]；要它改计划：cxdt deny {{id}} "意见"';
+      approveTool: '批准：cxdt approve {{id}}；拒绝：cxdt deny {{id}}';
+      afterReplyOrWindow: '回复后 cxdt 接着等到它再停下。也可以在图形客户端里处理。';
+      asking: 'Codex 在提问：';
       options: '（可选：{{options}}）';
       optionsMulti: '（可选：{{options}}，可多选，用逗号隔开）';
-      answer: '回答：ccdt answer {{id}} "第 1 题的答案" ["第 2 题的答案" …]；不答：ccdt deny {{id}}';
-      afterReply: '回复后 ccdt 接着等到它再停下。';
-      background: '这一轮已结束，Claude 启动的后台任务还在运行，结束后它会自动接着做：ccdt wait {{id}} 等到那时。';
-      running: '还在运行：ccdt wait {{id}} 接着等，ccdt status {{id}} 看进度，ccdt tell {{id}} "补充" 追加指示。';
+      answer: '回答：cxdt answer {{id}} "第 1 题的答案" ["第 2 题的答案" …]；不答：cxdt deny {{id}}';
+      afterReply: '回复后 cxdt 接着等到它再停下。';
+      background: '这一轮已结束，Codex 启动的后台任务还在运行，结束后它会自动接着做：cxdt wait {{id}} 等到那时。';
+      running: '还在运行：cxdt wait {{id}} 接着等，cxdt status {{id}} 看进度，cxdt tell {{id}} "补充" 追加指示。';
       failedWith: '运行失败：{{errors}}';
       errorSeparator: '；';
       failed: '运行失败。';
       cancelled: '运行已停止。';
-      terminalWaiting: '终端在等你确认，到终端里处理；之后 ccdt wait {{id}} 接着等。';
-      queuePaused: '队列已暂停（停止、出错或服务重启后），这条还排着没发：在图形客户端点「继续」接着发，之后 ccdt wait {{id}} 等结果。';
+      terminalWaiting: '终端在等你确认，到终端里处理；之后 cxdt wait {{id}} 接着等。';
+      queuePaused: '队列已暂停（停止、出错或服务重启后），这条还排着没发：在图形客户端点「继续」接着发，之后 cxdt wait {{id}} 等结果。';
       withdrawn: '这条排着的消息被撤回或删除了，没有发出。';
       queuedAfter_other: '队列里还有 {{count}} 条，接着会各作为新的一轮发出。';
     };
     task: {
-      uncarried: 'Claude 在这台电脑上执行命令要靠它的连接：保持图形客户端或 ccdt online 开着。';
-      reconnecting: '连接断开，正在重连……Claude 在服务端继续运行。';
+      uncarried: 'Codex 在这台电脑上执行命令要靠它的连接：保持图形客户端或 cxdt online 开着。';
+      reconnecting: '连接断开，正在重连……Codex 在服务端继续运行。';
       badFormat: '--output-format 只能是 text、json 或 stream-json。';
       badTimeout: '--timeout 写秒数，如 --timeout 600。';
-      noText: '要写任务内容：ccdt -p "任务"，或从标准输入传入。';
+      noText: '要写任务内容：cxdt -p "任务"，或从标准输入传入。';
       noSession: '这个目录还没有会话：去掉 -c 新建一个。';
-      sent: '已发出。ccdt wait {{id}} 等结果，ccdt status {{id}} 看进度。';
-      noTell: '要写追加的内容：ccdt tell <会话> "内容"，或从标准输入传入。';
+      sent: '已发出。cxdt wait {{id}} 等结果，cxdt status {{id}} 看进度。';
+      noTell: '要写追加的内容：cxdt tell <会话> "内容"，或从标准输入传入。';
       pipeTooLong: '标准输入过长，请分条发送，每条最多 {{limit}} 字。';
-      added: '已追加到正在进行的这一轮。ccdt wait {{id}} 等结果。';
-      told: '已发出。ccdt wait {{id}} 等结果。';
-      toTerminal: '已发到终端，和在那里输入一样。ccdt wait {{id}} 等结果。';
+      added: '已追加到正在进行的这一轮。cxdt wait {{id}} 等结果。';
+      told: '已发出。cxdt wait {{id}} 等结果。';
+      toTerminal: '已发到终端，和在那里输入一样。cxdt wait {{id}} 等结果。';
       notRunning: '这个会话没有在运行。';
       stopped: '已停止。';
-      nothingWaiting: '这个会话现在没有等待批准或回答的请求：ccdt status 看它在做什么。';
-      replied: '已回复。ccdt wait {{id}} 等它接着做。';
-      askingNotApproval: 'Claude 在提问，不是请求批准：用 ccdt answer {{id}} "答案"。';
+      nothingWaiting: '这个会话现在没有等待批准或回答的请求：cxdt status 看它在做什么。';
+      replied: '已回复。cxdt wait {{id}} 等它接着做。';
+      askingNotApproval: 'Codex 在提问，不是请求批准：用 cxdt answer {{id}} "答案"。';
       badMode: '--mode 只能是 auto、acceptEdits 或 default。';
-      approvalNotAsking: 'Claude 在请求批准，不是提问：用 ccdt approve {{id}} 或 ccdt deny。';
-      answerCount_other: 'Claude 问了 {{count}} 个问题，要按顺序给 {{count}} 个答案：';
+      approvalNotAsking: 'Codex 在请求批准，不是提问：用 cxdt approve {{id}} 或 cxdt deny。';
+      answerCount_other: 'Codex 问了 {{count}} 个问题，要按顺序给 {{count}} 个答案：';
       muted: '已设免打扰：各窗口不再提醒，插件不再推送。';
       unmuted: '已取消免打扰。';
-      queued_other: '已排进队列，排在第 {{count}} 条，前面的做完后作为新的一轮发出。要等它的结果，用 ccdt -p -r {{id}} --queue "…" 排。';
+      queued_other: '已排进队列，排在第 {{count}} 条，前面的做完后作为新的一轮发出。要等它的结果，用 cxdt -p -r {{id}} --queue "…" 排。';
       queuedPaused_other: '已排进队列，排在第 {{count}} 条，但队列已暂停：在图形客户端点「继续」接着发。';
     };
     status: {
@@ -817,10 +824,10 @@ export type Resources = {
         background: '这一轮已结束，后台任务还在运行';
         awaiting_approval: '等待批准';
         awaiting_answer: '等待回答';
-        terminal: '在 ccdt 终端里打开着';
+        terminal: '在 cxdt 终端里打开着';
       };
       latest: '最近：{{tool}} {{input}}';
-      reply: 'Claude 最后说：{{reply}}';
+      reply: 'Codex 最后说：{{reply}}';
       tasks: '任务清单：完成 {{done}}/{{count}}';
       tasksNow: '任务清单：完成 {{done}}/{{count}}，正在做：{{now}}';
       queued_other: '排队：{{count}} 条，前面的做完后逐条发出';
@@ -834,7 +841,7 @@ export type Resources = {
         title: '审批模式';
         auto: {
           name: '自动';
-          detail: '由 Claude Code 判断哪些操作需要询问';
+          detail: '由 Codex 判断哪些操作需要询问';
         };
         default: {
           name: '每次询问';
@@ -866,7 +873,7 @@ export type Resources = {
       options: '（{{options}}）';
       replyToAnswer: '（直接回复即可回答。）';
       question: '问题 {{number}}';
-      questions: 'Claude 有 {{number}} 个问题';
+      questions: 'Codex 有 {{number}} 个问题';
       plan: {
         auto: '批准，自动执行';
         acceptEdits: '批准，自动接受编辑';
@@ -896,45 +903,45 @@ export type Resources = {
       inputEnded: '输入已结束。';
     };
     memory: {
-      usage: '用法：\n  ccdt memory                      当前项目的记忆：仓库地址、单独一份还是和哪些项目共用、索引是否过长；--json 输出 JSON\n  ccdt memory link [项目]          把当前项目关联到另一个项目的记忆；不写项目时从列表里选\n  ccdt memory unlink               取消关联：改用自己的一份（当时共用记忆的副本），以后不再按仓库地址自动共用\n  ccdt memory use <项目> --session <会话>     让一个会话用别的项目的记忆；项目写 default 恢复默认\n\n项目可以写路径（本机的可写相对路径）、项目名，或“电脑名:路径”；对得上不止一个时会列出来，不会猜。\n改动从下一次运行起生效。';
+      usage: '用法：\n  cxdt memory                      当前项目的记忆：仓库地址、单独一份还是和哪些项目共用、索引是否过长；--json 输出 JSON\n  cxdt memory link [项目]          把当前项目关联到另一个项目的记忆；不写项目时从列表里选\n  cxdt memory unlink               取消关联：改用自己的一份（当时共用记忆的副本），以后不再按仓库地址自动共用\n  cxdt memory use <项目> --session <会话>     让一个会话用别的项目的记忆；项目写 default 恢复默认\n\n项目可以写路径（本机的可写相对路径）、项目名，或“电脑名:路径”；对得上不止一个时会列出来，不会猜。\n改动从下一次运行起生效。';
       unknown: '没有 memory {{action}} 这个子命令。';
       project: '项目：{{name}}';
       remote: '仓库地址：{{remote}}';
       noRemote: '仓库地址：还没有（不是 Git 仓库，或这台电脑还没报上去）';
       alone: '记忆：单独一份，只给这个项目的会话用。';
       shared_other: '记忆：和下面 {{count}} 个项目共用一份，在哪个项目里记下的，别的项目的会话都知道：';
-      hintShared: '取消关联：ccdt memory unlink　改关联到别的项目：ccdt memory link <项目>';
-      hintAlone: '关联到另一个项目的记忆：ccdt memory link <项目>';
-      notProject: '当前文件夹 {{here}} 不在已登记的项目里：这里的会话用 Claude Code 自己按文件夹记的记忆。在图形客户端里把它添加为项目后，才能共用或关联记忆。';
+      hintShared: '取消关联：cxdt memory unlink　改关联到别的项目：cxdt memory link <项目>';
+      hintAlone: '关联到另一个项目的记忆：cxdt memory link <项目>';
+      notProject: '当前文件夹 {{here}} 不在已登记的项目里：这里的会话用 Codex 自己按文件夹记的记忆。在图形客户端里把它添加为项目后，才能共用或关联记忆。';
       noMatch: '没有找到项目“{{ref}}”。可以写路径、项目名，或“电脑名:路径”，比如：';
       ambiguous: '“{{ref}}”对得上不止一个项目，请写成“电脑名:路径”：';
       noOthers: '没有别的项目可以关联。';
-      targetNeeded: '要写关联到哪个项目：ccdt memory link <路径 | 项目名 | 电脑名:路径>。可以选的有：';
+      targetNeeded: '要写关联到哪个项目：cxdt memory link <路径 | 项目名 | 电脑名:路径>。可以选的有：';
       pick: '把「{{name}}」关联到哪个项目的记忆';
       self: '不能关联到它自己。';
       linked: '「{{name}}」现在和 {{project}} 共用记忆（手动关联），原有的记忆已并进去，原来那份不删。从下一次运行起生效。';
       notShared: '「{{name}}」没有和别的项目共用记忆，不用取消。';
       unlinked: '「{{name}}」改用自己的一份记忆，内容是刚才共用记忆的副本；以后不会再按仓库地址自动共用。从下一次运行起生效。';
-      sessionNeeded: '要用 --session <会话 ID> 指明是哪个会话（ccdt sessions 可以看 ID）。';
-      useNeeded: '要写用哪个项目的记忆，或写 default 恢复默认：ccdt memory use <项目|default> --session <会话 ID>';
+      sessionNeeded: '要用 --session <会话 ID> 指明是哪个会话（cxdt sessions 可以看 ID）。';
+      useNeeded: '要写用哪个项目的记忆，或写 default 恢复默认：cxdt memory use <项目|default> --session <会话 ID>';
       used: '会话「{{title}}」改用 {{project}} 的记忆，从下一次运行起生效。';
       usedDefault: '会话「{{title}}」恢复用默认的记忆，从下一次运行起生效。';
-      sessionShared: '记忆和 {{projects}} 共用 · ccdt memory 查看或取消';
-      sessionChosen: '记忆用的是 {{project}} 的（为这个会话选的）· ccdt memory use default --session {{id}} 恢复';
+      sessionShared: '记忆和 {{projects}} 共用 · cxdt memory 查看或取消';
+      sessionChosen: '记忆用的是 {{project}} 的（为这个会话选的）· cxdt memory use default --session {{id}} 恢复';
       separator: '、';
     };
     devices: {
-      usage: '用法：\n  ccdt devices                     你的各台电脑：名字、主机名、是否在线、Claude 连接用的主机名；--json 输出 JSON\n  ccdt devices rename <电脑> <名字>   给电脑起名，各个窗口、ccdt 和 Claude 都用它\n  ccdt devices rename <电脑>          不写名字：恢复为它的主机名\n\n电脑可以写它现在的名字、主机名、Claude 连接用的主机名（如 device-laptop），或 ID 的开头几位。\nClaude 连接它用的主机名不随名字改变。';
+      usage: '用法：\n  cxdt devices                     你的各台电脑：名字、主机名、是否在线、Codex 连接用的主机名；--json 输出 JSON\n  cxdt devices rename <电脑> <名字>   给电脑起名，各个窗口、cxdt 和 Codex 都用它\n  cxdt devices rename <电脑>          不写名字：恢复为它的主机名\n\n电脑可以写它现在的名字、主机名、Codex 连接用的主机名（如 device-laptop），或 ID 的开头几位。\nCodex 连接它用的主机名不随名字改变。';
       unknown: '没有 devices {{action}} 这个子命令。';
       none: '服务端还不知道你的任何电脑。';
       here: '{{name}}（这台电脑）';
       hostname: '主机名 {{name}}';
       online: '在线';
       offline: '离线';
-      renameNeeded: '要写给哪台电脑起名：ccdt devices rename <电脑> <名字>。你的电脑有：';
+      renameNeeded: '要写给哪台电脑起名：cxdt devices rename <电脑> <名字>。你的电脑有：';
       noMatch: '没有找到电脑“{{ref}}”。你的电脑有：';
       ambiguous: '“{{ref}}”对得上不止一台电脑，请写得更具体：';
-      renamed: '这台电脑现在叫“{{name}}”（主机名 {{hostname}}）。各个窗口、ccdt 和 Claude 都用这个名字。';
+      renamed: '这台电脑现在叫“{{name}}”（主机名 {{hostname}}）。各个窗口、cxdt 和 Codex 都用这个名字。';
       reset: '这台电脑恢复为主机名 {{hostname}}。';
     };
     account: {
@@ -943,7 +950,7 @@ export type Resources = {
       apiKeyBilled: 'API key（按量计费）';
       subscriptionLine: '订阅：{{what}}';
       apiKeyLine: 'API key：{{what}}';
-      signedOut: '未登录（在图形客户端的“设置 → 账号与额度”里登录，或在 ccdt 终端里用 /login）';
+      signedOut: '未登录（在图形客户端的“设置 → 账号与额度”里登录，或在 cxdt 终端里用 /login）';
       signedIn: '已登录';
       setupToken: 'Setup token 已配置';
       none: '未保存';
@@ -957,9 +964,9 @@ export type Resources = {
       keyPrompt: 'API key（sk-ant-api 开头，输入时不显示）：';
       switched: '切换对之后开始的对话和终端生效；正在运行的那一次继续用原来的。';
       noKey: '没有保存 API key。';
-      removeUsed: '删除服务端保存的 API key，改用订阅登录？正在运行的不受影响；这不会在 Claude Console 里吊销它。';
-      removeKept: '删除服务端保存的 API key？这不会在 Claude Console 里吊销它。';
-      usage: '用法：ccdt account [--json]｜ccdt account api-key [remove]｜ccdt account use subscription|api-key';
+      removeUsed: '删除服务端保存的 API key，改用订阅登录？正在运行的不受影响；这不会在 Codex Console 里吊销它。';
+      removeKept: '删除服务端保存的 API key？这不会在 Codex Console 里吊销它。';
+      usage: '用法：cxdt account [--json]｜cxdt account api-key [remove]｜cxdt account use subscription|api-key';
     };
   };
   common: {
@@ -1146,7 +1153,7 @@ export type Resources = {
       githubWorking_other: '从 GitHub 下载并升级到 {{version}}（{{count}} 个会话正在运行）';
       notes: '查看 {{version}} 的更新内容';
       clientAvailable: '客户端可升级到 {{version}}';
-      confirmInstall: '安装 {{version}} 会退出这份应用的所有连接，其他连接上正在运行的任务可能中断；终端里打开的 ccdt 也请先退出。安装后客户端会自动重启。继续升级？';
+      confirmInstall: '安装 {{version}} 会退出这份应用的所有连接，其他连接上正在运行的任务可能中断；终端里打开的 cxdt 也请先退出。安装后客户端会自动重启。继续升级？';
     };
     reconnect: {
       body: '与服务端的连接断开了，正在重新连接。服务端上的任务照常运行，连上后补上期间的内容。';
@@ -1206,7 +1213,7 @@ export type Resources = {
       already: '客户端已经在升级了。';
       connectFirst: '请先连接服务。';
       othersOpen: '其他连接的窗口没有退出，请先退出它们再升级。';
-      title: '正在升级 CC Desk Tunnel';
+      title: '正在升级 Codex Desk Tunnel';
       body: '安装完成后会自动重新打开。';
       macPrepareFailed: '准备 macOS 更新失败（{{reason}}）。当前应用仍可使用，请重试。';
       macInstallLocation: '应用所在位置无法自动更新。请将应用安装到你有写入权限的“应用程序”目录后重试。';
@@ -1221,11 +1228,11 @@ export type Resources = {
       copy: '复制';
       paste: '粘贴';
       selectAll: '全选';
-      about: '关于 CC Desk Tunnel';
-      hide: '隐藏 CC Desk Tunnel';
+      about: '关于 Codex Desk Tunnel';
+      hide: '隐藏 Codex Desk Tunnel';
       hideOthers: '隐藏其他';
       unhide: '全部显示';
-      quit: '退出 CC Desk Tunnel';
+      quit: '退出 Codex Desk Tunnel';
       edit: '编辑';
       window: '窗口';
       develop: '开发';
@@ -1235,7 +1242,7 @@ export type Resources = {
       newLogin: '新的登录窗口';
       stayInBackground: '关闭窗口时留在后台';
       quit: '退出';
-      backgroundTitle: 'CC Desk Tunnel 仍在后台运行';
+      backgroundTitle: 'Codex Desk Tunnel 仍在后台运行';
       backgroundBody: '点击托盘图标恢复窗口；右键图标选择“退出”才会结束连接。';
     };
     bridge: {
@@ -1358,8 +1365,8 @@ export type Resources = {
       blocked: '{{name}} 被 Windows 或安全软件拦截，无法启动（系统错误 {{code}}）。\n{{hint}}';
       cannotStart: '{{name}} 无法启动（系统错误 {{code}}）。\n请重新安装本应用；仍然出现时检查安全软件的拦截记录。';
       exitCode: '（退出代码 {{code}}）';
-      sshdSaid: '内置的 OpenSSH 服务（ccdt-sshd.exe）已退出{{code}}。\n它的输出：{{said}}';
-      sshdExited: '内置的 OpenSSH 服务（ccdt-sshd.exe）已退出{{code}}。\n请重新连接；反复出现时重新安装本应用。';
+      sshdSaid: '内置的 OpenSSH 服务（cxdt-sshd.exe）已退出{{code}}。\n它的输出：{{said}}';
+      sshdExited: '内置的 OpenSSH 服务（cxdt-sshd.exe）已退出{{code}}。\n请重新连接；反复出现时重新安装本应用。';
       notStartedSaid: '本机的 SSH 服务没能启动。\n它的输出：{{said}}';
       exitedSaid: '本机的 SSH 服务已退出。\n它的输出：{{said}}';
       notStarted: '本机的 SSH 服务没能启动。\n常见原因是内置的 PowerShell 或 OpenSSH 被安全软件拦截。{{hint}}';
@@ -1436,11 +1443,11 @@ export type Resources = {
       unreachable: '这台电脑现在连不上：它可能不在线，或执行通道尚未就绪。';
     };
     ccdt: {
-      said: 'ccdt：{{said}}';
-      failed: 'ccdt 没有运行成功：{{reason}}';
-      noTerminal: '没有找到可以打开的终端程序：请在终端里运行 ccdt open。';
+      said: 'cxdt：{{said}}';
+      failed: 'cxdt 没有运行成功：{{reason}}';
+      noTerminal: '没有找到可以打开的终端程序：请在终端里运行 cxdt open。';
       terminalFailed: '打开终端失败：{{reason}}';
-      badAddress: '这个连接的地址不能交给 ccdt。';
+      badAddress: '这个连接的地址不能交给 cxdt。';
     };
     connections: {
       nameTooLong: '名称最多 {{max}} 个字。';
@@ -1449,11 +1456,11 @@ export type Resources = {
       stillOpen: '这个连接的窗口还开着，请先退出它。';
     };
     macos: {
-      desktop: '访问你选择的桌面项目，让 Claude 经执行通道读取和修改其中的文件。';
-      documents: '访问你选择的文稿项目，让 Claude 经执行通道读取和修改其中的文件。';
-      downloads: '访问你选择的下载项目，让 Claude 经执行通道读取和修改其中的文件。';
-      removable: '访问你选择的外接磁盘项目，让 Claude 经执行通道读取和修改其中的文件。';
-      network: '访问你选择的网络磁盘项目，让 Claude 经执行通道读取和修改其中的文件。';
+      desktop: '访问你选择的桌面项目，让 Codex 经执行通道读取和修改其中的文件。';
+      documents: '访问你选择的文稿项目，让 Codex 经执行通道读取和修改其中的文件。';
+      downloads: '访问你选择的下载项目，让 Codex 经执行通道读取和修改其中的文件。';
+      removable: '访问你选择的外接磁盘项目，让 Codex 经执行通道读取和修改其中的文件。';
+      network: '访问你选择的网络磁盘项目，让 Codex 经执行通道读取和修改其中的文件。';
     };
   };
   files: {
@@ -1563,8 +1570,8 @@ export type Resources = {
     };
     folders: {
       work: '会话在服务端的工作目录';
-      records: 'Claude 在服务端记下的：记忆、对话记录';
-      noRecords: 'Claude 还没为这个会话记下东西';
+      records: 'Codex 在服务端记下的：记忆、对话记录';
+      noRecords: 'Codex 还没为这个会话记下东西';
       none: '这个文件夹不存在';
     };
     landlock: {
@@ -3510,7 +3517,7 @@ export type Resources = {
       clear: '清空';
       none: '暂无通知';
       taskDone: '任务完成';
-      question: 'Claude 有问题要问你';
+      question: 'Codex 有问题要问你';
       approval: '等待审批';
       terminalWaiting: '终端等你确认';
       taskFailed: '任务失败';
@@ -3529,7 +3536,7 @@ export type Resources = {
     };
     bar: {
       account: '账号 · {{name}}';
-      signIn: '点击登录 Claude 账号';
+      signIn: '点击登录 Codex 账号';
       accountQuota: '账号与额度';
       settings: '设置';
       signOut: '退出登录';
@@ -3554,7 +3561,7 @@ export type Resources = {
     };
     sessionActionsOf: '会话操作 · {{title}}';
     quota: {
-      signedOut: '尚未登录 Claude';
+      signedOut: '尚未登录 Codex';
       afterSession: '开始会话后可读取额度';
     };
     title: {
@@ -3584,7 +3591,7 @@ export type Resources = {
     file: {
       key: '说明';
       guide: {
-        intro: 'CC Desk Tunnel 客户端的定时任务。到点时客户端向会话发送一条带“定时任务”标签的消息，内容为 prompt。';
+        intro: 'Codex Desk Tunnel 客户端的定时任务。到点时客户端向会话发送一条带“定时任务”标签的消息，内容为 prompt。';
         reload: '修改本文件后几秒内生效，无需重启；格式不对的任务不会运行，并在客户端“定时任务”面板里提示原因。';
         fields: '任务字段：id（任意不重复字符串）、name、enabled（true/false）、prompt（不超过 15000 字）、schedule、target、model、effort。';
         schedule: 'schedule 四选一，时间均为本机时间：{"type":"once","at":"2026-01-31T09:00"}、{"type":"daily","time":"09:00"}、';
@@ -3697,11 +3704,11 @@ export type Resources = {
     };
     intro: {
       title: '安排任务';
-      text: '到点时由这台电脑上的客户端向会话发送一条带“定时任务”标签的消息，让 Claude Code 替你处理重复的事。';
+      text: '到点时由这台电脑上的客户端向会话发送一条带“定时任务”标签的消息，让 Codex 替你处理重复的事。';
       when: '只在客户端运行并已连接时触发；晚于计划 10 分钟仍发不出的那一次会跳过。';
       approval: '无人值守时请让目标会话使用自动审批，否则会停在审批处。';
       policy: '任务由程序自动发送。用订阅账号登录时，官方的额度按普通的个人使用设定，自动发送是否合适请对照<link>官方的使用说明</link>自行判断。';
-      file: '配置文件 <code>{{path}}</code>：可以直接编辑，也可以让 Claude 代为设置，几秒内生效。';
+      file: '配置文件 <code>{{path}}</code>：可以直接编辑，也可以让 Codex 代为设置，几秒内生效。';
     };
   };
   service: {
@@ -3800,6 +3807,8 @@ export type Resources = {
       modeRunActive: '请先结束当前运行再修改审批模式。';
       projectRunActive: '请先结束当前运行再更换项目。';
       renameRunActive: '请先结束当前运行再改名。';
+      occupied: '该会话正由另一端使用。';
+      detached: '请重新打开会话。';
     };
     run: {
       active: '当前会话正在运行。';
@@ -4050,9 +4059,9 @@ export type Resources = {
       };
       picture: '图片 {{n}}';
       exitCode: '退出码 {{code}}';
-      backgroundHint: '命令接着运行，Claude 不再等它，先做别的；命令结束后 Claude 会收到结果';
+      backgroundHint: '命令接着运行，Codex 不再等它，先做别的；命令结束后 Codex 会收到结果';
       background: '转后台';
-      endHint: '只结束这一条，这一轮不停止，Claude 会接着处理';
+      endHint: '只结束这一条，这一轮不停止，Codex 会接着处理';
       end: '终止';
       hasPictures: '含图片';
       copyInput: '复制工具输入';
@@ -4080,30 +4089,30 @@ export type Resources = {
       didFailed_other: '{{what, commas}}，{{count}} 项未成功';
     };
     note: {
-      planMode: 'Claude 进入了计划模式：先调研并写出计划，经你批准后才动手';
+      planMode: 'Codex 进入了计划模式：先调研并写出计划，经你批准后才动手';
       modeChanged: '审批模式改为{{mode, quoted}}';
       continued: '继续';
       stopped: '已停止';
     };
     mode: {
       label: '审批模式';
-      question: 'Claude Code 操作前如何征求同意？';
+      question: 'Codex 操作前如何征求同意？';
       help: '各模式怎么选';
       auto: {
-        name: '自动审批';
-        detail: '由 Claude Code 判断风险，只在必要时询问';
+        name: '安全默认';
+        detail: '远程设备操作逐次确认，服务器使用只读沙箱';
       };
       default: {
         name: '手动审批';
-        detail: '编辑文件和执行命令前都先询问';
+        detail: '远程脚本和服务器写入需确认';
       };
       acceptEdits: {
         name: '接受编辑';
-        detail: '文件编辑直接通过，执行命令仍先询问';
+        detail: '仅允许服务器工作区编辑，远程脚本仍需确认';
       };
       plan: {
         name: '计划模式';
-        detail: '只调研并写出计划，经你批准后才动手';
+        detail: '只生成计划，停用命令和设备操作';
       };
       bypassPermissions: {
         name: '绕过权限';
@@ -4112,18 +4121,18 @@ export type Resources = {
       bypass: {
         label: '确认绕过权限';
         question: '确认绕过权限？';
-        warning: '这个会话里 Claude 做任何事都不再征求同意，包括删除文件和在你的电脑上执行任意命令，直到你换回别的审批模式。只在你能承担后果的环境里使用。';
+        warning: '这个会话里 Codex 做任何事都不再征求同意，包括删除文件和在你的电脑上执行任意命令，直到你换回别的审批模式。只在你能承担后果的环境里使用。';
       };
     };
     plan: {
-      label: 'Claude 的计划';
+      label: 'Codex 的计划';
       title: '计划';
       copy: '复制计划';
       read: '全屏阅读';
       edit: '修改计划';
       whole: '展开全文';
       feedbackLabel: '哪里要改';
-      feedbackHint: '说说哪里要改，Claude 会按你的意见接着规划（可以不填）';
+      feedbackHint: '说说哪里要改，Codex 会按你的意见接着规划（可以不填）';
       sendBack: '退回，继续规划';
       modeLabel: '执行时的审批模式';
       modes: '执行时';
@@ -4177,9 +4186,9 @@ export type Resources = {
       unconfirmed: '未确认';
     };
     pending: {
-      state: '待生效：Claude 下一步时读到';
+      state: '待生效：Codex 下一步时读到';
       now: '立即生效';
-      nowHint: '立即生效：将支持后台运行的前台任务转到后台，让 Claude 继续处理消息';
+      nowHint: '立即生效：将支持后台运行的前台任务转到后台，让 Codex 继续处理消息';
       edit: '编辑';
       editHint: '编辑：撤回到输入框修改（也可按 ↑）';
     };
@@ -4198,16 +4207,16 @@ export type Resources = {
       notes_other: '{{count}} 条说明';
     };
     background: {
-      title: '后台任务 · Claude 已答完，任务结束后会接着处理';
-      count_other: '后台任务 {{count}} 个 · Claude 已答完，任务结束后会接着处理';
+      title: '后台任务 · Codex 已答完，任务结束后会接着处理';
+      count_other: '后台任务 {{count}} 个 · Codex 已答完，任务结束后会接着处理';
       locked: '任务结束前不能更改模型、思考强度和审批模式，也不能改名、分叉或编辑重发。';
       lockedSend: '任务结束前不能更改模型、思考强度和审批模式，也不能改名、分叉或编辑重发；消息可以照常发送。';
       end: '结束';
       endAll: '全部结束';
     };
     approval: {
-      safetyHint: 'Claude Code 自身的安全检查，任何审批模式都会询问';
-      safety: 'Claude Code 安全拦截';
+      safetyHint: 'Codex 自身的安全检查，任何审批模式都会询问';
+      safety: 'Codex 安全拦截';
       evenBypassing: '绕过时也提醒';
       deny: '拒绝';
       allow: '允许';
@@ -4245,7 +4254,7 @@ export type Resources = {
       scopeChanged: '搜索范围（已改）';
       kind: {
         user: '你的消息';
-        assistant: 'Claude 的回复';
+        assistant: 'Codex 的回复';
         assistantDetail: '含计划和运行提示';
         thinking: '思考';
         toolInput: '工具输入';
@@ -4301,8 +4310,8 @@ export type Resources = {
       plain: '普通会话';
       branch: '项目当前所在的 git 分支';
       surfaceSdk: '在应用里对话，经 Agent SDK';
-      surfaceCli: '在终端里，经 Claude Code CLI';
-      surfaceCliOn: '在电脑“{{holder}}”的终端里，经 Claude Code CLI';
+      surfaceCli: '在终端里，经 Codex CLI';
+      surfaceCliOn: '在电脑“{{holder}}”的终端里，经 Codex CLI';
       toTerminal: '发到终端';
       terminalWaiting: '终端在等确认';
       placeholder: '随心输入…';
@@ -4314,7 +4323,7 @@ export type Resources = {
       contextUsed: '已使用 {{percent}}%';
       tooLong: '消息超过 {{limit}} 字，删减后再发送';
       sync: '同步项目说明与技能';
-      syncDetail: '让服务器上的 Claude Code 读到项目的 CLAUDE.md、skills';
+      syncDetail: '让服务器上的 Codex 读到项目的 CLAUDE.md、skills';
       bgRunning_other: '{{count}} 个后台任务运行中';
     };
     picture: {
@@ -4342,13 +4351,13 @@ export type Resources = {
       openFolder: '打开文件夹';
       remove: '移除项目';
       otherFolder: '其他文件夹…';
-      moveHint: '下一条消息会告诉 Claude 换了项目或电脑；聊过的会话仍沿用原项目的记忆，新项目与别的项目共用记忆时改用共用的';
+      moveHint: '下一条消息会告诉 Codex 换了项目或电脑；聊过的会话仍沿用原项目的记忆，新项目与别的项目共用记忆时改用共用的';
       changeFolderTitle: '更改项目文件夹';
       change: '更改';
     };
     delete: {
       title: '删除会话';
-      native: '会话会从 Claude Code 和这里一起删除，电脑上的项目文件不受影响。';
+      native: '会话会从 Codex 和这里一起删除，电脑上的项目文件不受影响。';
       plain: '会话记录将被删除，项目文件保持不变。';
       confirm: '删除';
       question: '删除“{{title}}”？';
@@ -4358,14 +4367,14 @@ export type Resources = {
       name: '名称';
     };
     ccdt: {
-      update: '更新 ccdt';
-      install: '安装 ccdt';
-      needed: '用 ccdt 打开需要先安装终端客户端 ccdt：在自己的终端里使用原版 Claude Code，与这里共用会话。';
+      update: '更新 cxdt';
+      install: '安装 cxdt';
+      needed: '用 cxdt 打开需要先安装终端客户端 cxdt：在自己的终端里使用原版 Codex，与这里共用会话。';
       copy: '复制命令';
       guide: '安装说明';
-      outdated: '这台电脑上的 ccdt 是 {{installed}}，要与服务端同为 {{version}} 才能连接。';
-      runPowerShell: '在 PowerShell 里运行下面这行，装好后再选一次“在 ccdt 中打开”：';
-      runTerminal: '在终端里运行下面这行，装好后再选一次“在 ccdt 中打开”：';
+      outdated: '这台电脑上的 cxdt 是 {{installed}}，要与服务端同为 {{version}} 才能连接。';
+      runPowerShell: '在 PowerShell 里运行下面这行，装好后再选一次“在 cxdt 中打开”：';
+      runTerminal: '在终端里运行下面这行，装好后再选一次“在 cxdt 中打开”：';
     };
     stats: {
       session: '会话统计';
@@ -4378,7 +4387,7 @@ export type Resources = {
       both: '{{lifetimes}}{{since}}';
     };
     question: {
-      label: 'Claude 的提问';
+      label: 'Codex 的提问';
       multiple: '可多选';
       other: '其他（自己写）';
       skip: '不回答';
@@ -4396,11 +4405,11 @@ export type Resources = {
       content: '内容';
       answers: {
         label: '只有问答';
-        detail: '你的问题和 Claude 的最终回答';
+        detail: '你的问题和 Codex 的最终回答';
       };
       said: {
         label: '问答和中途插话';
-        detail: '再加上 Claude 工作时你插进去的话';
+        detail: '再加上 Codex 工作时你插进去的话';
       };
       all: {
         label: '全部步骤';
@@ -4511,7 +4520,7 @@ export type Resources = {
       export: '导出 Markdown';
       resync: '重新同步';
       move: '移到项目…';
-      ccdt: '用 ccdt 打开';
+      ccdt: '用 cxdt 打开';
       refresh: '刷新状态';
       delete: '删除';
       sync: '同步项目说明与技能…';
@@ -4519,7 +4528,7 @@ export type Resources = {
     closeError: '关闭错误提示';
     sync: {
       title: '同步“{{name}}”的说明与技能';
-      intro: '同步 CLAUDE.md、CLAUDE.local.md 和 .claude/ 下的 rules、skills、commands、agents。服务器上的 Claude Code 只读服务端这一份，下一条消息起生效。项目设置和 MCP 不同步，它们会在服务器上运行。';
+      intro: '同步 CLAUDE.md、CLAUDE.local.md 和 .claude/ 下的 rules、skills、commands、agents。服务器上的 Codex 只读服务端这一份，下一条消息起生效。项目设置和 MCP 不同步，它们会在服务器上运行。';
       direction: '方向';
       up: '电脑 → 服务端';
       down: '服务端 → 电脑';
@@ -4532,8 +4541,8 @@ export type Resources = {
       more_other: '等 {{count}} 个';
       replace_other: '也覆盖内容不同的 {{count}} 个';
       merge: '复制合并提示词';
-      copied: '已复制。粘贴到这个项目的会话里发给 Claude，它会对比两边并合并。';
-      mergePrompt: '这个项目的说明和技能在电脑和服务端各有一份，下面这些文件两边内容不同：\n{{files}}\n\n电脑上：{{computer}}\n服务端：{{server}}\n\n请逐个对比两边的内容，合并成一份，写回两处。服务端那份是 Claude Code 加载的。';
+      copied: '已复制。粘贴到这个项目的会话里发给 Codex，它会对比两边并合并。';
+      mergePrompt: '这个项目的说明和技能在电脑和服务端各有一份，下面这些文件两边内容不同：\n{{files}}\n\n电脑上：{{computer}}\n服务端：{{server}}\n\n请逐个对比两边的内容，合并成一份，写回两处。服务端那份是 Codex 加载的。';
       run_other: '同步 {{count}} 个文件';
       copying: '正在同步…';
       done_other: '已同步 {{count}} 个文件，下一条消息起生效。';
@@ -4562,7 +4571,7 @@ export type Resources = {
       unlinkHint: '取消后这个项目改用自己的一份记忆，内容是此刻共用记忆的副本；以后不会再按仓库地址自动共用。';
       full: {
         title: '记忆索引太长了';
-        text: '共用记忆的索引 MEMORY.md 超过了 200 行或 25 KB，新会话开头只读得到前面一部分。可以让 Claude 整理：';
+        text: '共用记忆的索引 MEMORY.md 超过了 200 行或 25 KB，新会话开头只读得到前面一部分。可以让 Codex 整理：';
         prompt: '请整理这个项目的自动记忆：索引 MEMORY.md 太长，会话开头读不全。合并重复和过时的条目，细节移进主题文件，让索引每条一行、写得简短，总共不超过 150 行。';
         try: '新会话里试试';
       };
@@ -4574,6 +4583,18 @@ export type Resources = {
         plain: '会话自己的记忆（默认）';
         hint: '选了别的项目，这个会话读写的就是那个项目的记忆，从下一次运行起生效。';
       };
+    };
+    takenOver: '会话已由另一端接管';
+    takeOver: '该会话正由另一端使用，是否接管？';
+    guide: {
+      start: '连接与登录';
+      intro: '先用服务地址和凭据连接 CXDT。在账号页登录 ChatGPT 或输入 OpenAI API 密钥。一个服务共用一份 Codex 登录。';
+      devices: '在设备上执行';
+      route: '在项目所在的电脑运行 cxdt online。批准前请核对设备、目录和完整脚本。脚本拥有该设备当前用户的权限。设备离线时不会改到服务器执行。';
+      control: '换端继续';
+      handoff: '同一会话一次只由一端控制。另一端打开时可以确认接管，原端随即退出会话。运行中的任务会继续，待审批的操作交给新端。';
+      commands: '命令行';
+      terminal: '在项目目录运行 cxdt 开始对话。用 /yes 或 /no 审批，用 /stop 中断任务，用 /exit 退出。用 cxdt sessions --all 查看会话。';
     };
   };
   settings: {
@@ -4595,7 +4616,7 @@ export type Resources = {
       resetDetail: '下次连接时生效；连接正常时不需要改';
     };
     claudeVersions: {
-      heading: 'Claude Code 版本';
+      heading: 'Codex 版本';
       intro: '可在自带版本之外再装一个自定义版本，分别选择对话和终端用哪个。改动对之后启动的会话生效。';
       unavailable: '这种安装方式只能使用自带版本。';
       bundled: '自带版本';
@@ -4618,7 +4639,7 @@ export type Resources = {
       chat: '对话使用';
       chatDetail: '客户端和浏览器里的会话';
       terminal: '终端使用';
-      terminalDetail: 'ccdt 打开的终端会话';
+      terminalDetail: 'cxdt 打开的终端会话';
       bundledOption: '自带 {{version}}';
       customOption: '自定义 {{version}}';
       installed: '已安装 {{version}}';
@@ -4644,7 +4665,7 @@ export type Resources = {
     };
     shell: {
       title: '偏好的 Shell';
-      detail: '不指定时由 Claude 按任务选；选了也只是优先';
+      detail: '不指定时由 Codex 按任务选；选了也只是优先';
       unset: '不指定';
       missing: '没有检测到 Git Bash：安装 Git for Windows（https://git-scm.com/download/win）后重新连接，就可以选择它。';
       notFound: '{{name}}（未检测到）';
@@ -4670,7 +4691,7 @@ export type Resources = {
       };
       autoMemoryEnabled: {
         title: '自动记忆';
-        detail: 'Claude 自己记笔记，下次会话还记得';
+        detail: 'Codex 自己记笔记，下次会话还记得';
       };
       autoDreamEnabled: {
         title: '后台整理记忆';
@@ -4678,7 +4699,7 @@ export type Resources = {
       };
       fileCheckpointingEnabled: {
         title: '文件检查点';
-        detail: '编辑前留快照，供 /rewind 撤回；只在 ccdt 里有用';
+        detail: '编辑前留快照，供 /rewind 撤回；只在 cxdt 里有用';
       };
       alwaysThinkingEnabled: {
         title: '思考';
@@ -4699,7 +4720,7 @@ export type Resources = {
       };
       autoContinueAtUsageLimit: {
         title: '额度用尽后自动继续';
-        detail: '等额度重置后接着做；只在 ccdt 里有用';
+        detail: '等额度重置后接着做；只在 cxdt 里有用';
       };
       switchModelsOnFlag: {
         title: '触发安全拦截时换模型';
@@ -4719,7 +4740,7 @@ export type Resources = {
       };
       askUserQuestionTimeout: {
         title: '提问无人回答时';
-        detail: '提问等多久后自己继续；只在 ccdt 里有用';
+        detail: '提问等多久后自己继续；只在 cxdt 里有用';
         '60s': '60 秒后继续';
         '5m': '5 分钟后继续';
         '10m': '10 分钟后继续';
@@ -4727,7 +4748,7 @@ export type Resources = {
       };
       bashOutputMaxChars: {
         title: '命令输出上限';
-        detail: '超出的部分存成文件，Claude 只看到开头';
+        detail: '超出的部分存成文件，Codex 只看到开头';
         chars: '{{n}}K 字符';
       };
       toolSearch: {
@@ -4736,11 +4757,11 @@ export type Resources = {
       };
       todoTools: {
         title: '任务清单';
-        detail: '多步工作时 Claude 列出步骤，显示在输入框上方';
+        detail: '多步工作时 Codex 列出步骤，显示在输入框上方';
       };
       enableArtifact: {
         title: 'Artifact 网页';
-        detail: 'Claude 可以把文档、图表发布成 claude.ai 上的网页';
+        detail: 'Codex 可以把文档、图表发布成 claude.ai 上的网页';
       };
       denyInsteadOfPrompting: {
         title: '不等审批，直接拒绝';
@@ -4752,7 +4773,7 @@ export type Resources = {
       };
       attribution: {
         title: '提交与 PR 的署名';
-        detail: '默认在提交信息和 PR 描述里加上 Claude 的署名';
+        detail: '默认在提交信息和 PR 描述里加上 Codex 的署名';
         false: '不加署名';
       };
       includeGitInstructions: {
@@ -4765,12 +4786,12 @@ export type Resources = {
         behavior: '行为';
         permissions: '权限';
       };
-      intro: '服务器上 Claude Code 自己的设置，所有会话和 ccdt 共用，从下一次运行起生效。“默认”即不写入，由 CLI 决定。';
+      intro: '服务器上 Codex 自己的设置，所有会话和 cxdt 共用，从下一次运行起生效。“默认”即不写入，由 CLI 决定。';
     };
     group: {
       local: '本机';
       server: '服务端';
-      claude: 'Claude Code';
+      claude: 'Codex';
       other: '其他';
     };
     default: {
@@ -4829,19 +4850,19 @@ export type Resources = {
       };
       forwards: {
         name: '端口转发';
-        words: '转发 端口 隧道 本机服务 开发服务器 数据库 SSH Claude 访问 回环';
+        words: '转发 端口 隧道 本机服务 开发服务器 数据库 SSH Codex 访问 回环';
       };
       mcp: {
         name: 'MCP（这台电脑）';
-        words: 'MCP 工具 stdio Streamable HTTP SSE 本地 Playwright 浏览器 服务器 ccdt';
+        words: 'MCP 工具 stdio Streamable HTTP SSE 本地 Playwright 浏览器 服务器 cxdt';
       };
       browser: {
         name: '内置浏览器';
-        words: '浏览器 网页 搜索引擎 链接 下载 上传 Cookie 登录 导入 Chrome 站点 权限 历史 清除 调试协议 CDP Claude';
+        words: '浏览器 网页 搜索引擎 链接 下载 上传 Cookie 登录 导入 Chrome 站点 权限 历史 清除 调试协议 CDP Codex';
       };
       mcpBrowser: {
         name: '各电脑 MCP';
-        words: 'MCP 工具 各台电脑 状态 本地 只读 ccdt';
+        words: 'MCP 工具 各台电脑 状态 本地 只读 cxdt';
       };
       notifications: {
         name: '通知';
@@ -4893,7 +4914,7 @@ export type Resources = {
       };
       identity: {
         name: '设备名称';
-        words: '服务端标识 名称 颜色 图标 头像 标识 区分 多个服务端 多开 容器 窗口 标题 ccdt 终端 标签页 设备名称 电脑 名字 别名 重命名 改名 主机名 Claude ssh';
+        words: '服务端标识 名称 颜色 图标 头像 标识 区分 多个服务端 多开 容器 窗口 标题 cxdt 终端 标签页 设备名称 电脑 名字 别名 重命名 改名 主机名 Codex ssh';
       };
     };
     scope: {
@@ -4903,8 +4924,8 @@ export type Resources = {
       thisDevice: '保存在服务端，只对这台电脑生效。';
     };
     forwards: {
-      scope: '保存在这台电脑，桌面客户端与 ccdt 共用；每个服务端各有一套。';
-      intro: '让服务器上的程序（包括 Claude）经服务器的回环端口，访问这台电脑能到达的地址。';
+      scope: '保存在这台电脑，桌面客户端与 cxdt 共用；每个服务端各有一套。';
+      intro: '让服务器上的程序（包括 Codex）经服务器的回环端口，访问这台电脑能到达的地址。';
       switch: '端口转发';
       switchDetail: '默认关闭；关闭时只保留执行通道。';
       list: '此服务端的转发';
@@ -4928,7 +4949,7 @@ export type Resources = {
       whenOn: '打开端口转发后生效。';
       remove: '删除 {{name}}';
       request: {
-        title: 'Claude 请求端口转发';
+        title: 'Codex 请求端口转发';
         from: '来自会话「{{title}}」';
         note: '同意后，服务器上的程序都能经此端口访问该地址。';
         turnsOn: '端口转发会随之打开。';
@@ -4937,14 +4958,14 @@ export type Resources = {
       };
     };
     mcp: {
-      scope: '保存在这台电脑，桌面客户端与 ccdt 共用。新加的只给这个服务端用。';
-      intro: '改动立即生效。也可以用 ccdt mcp 管理，或让 Claude 代为添加。';
+      scope: '保存在这台电脑，桌面客户端与 cxdt 共用。新加的只给这个服务端用。';
+      intro: '改动立即生效。也可以用 cxdt mcp 管理，或让 Codex 代为添加。';
       list: '已配置的 MCP';
       empty: '还没有配置 MCP。';
       configFile: '配置文件';
       envKeys: '环境变量：{{keys}}';
       headerKeys: '请求头：{{keys}}';
-      inClaude: '在 Claude 里：{{name}}';
+      inClaude: '在 Codex 里：{{name}}';
       allServices: '所有服务端';
       otherServices_other: '另有 {{count}} 个服务端';
       state: {
@@ -4986,14 +5007,14 @@ export type Resources = {
       badEnvLine: '环境变量第 {{line}} 行格式有误，请按 KEY=VALUE 填写。';
       badHeaderLine: '请求头第 {{line}} 行格式有误，请按“名称: 值”填写。';
       readonlyScope: '各在线电脑上报的本地 MCP（只读）。';
-      readonlyIntro: '在对应电脑的桌面客户端或用 ccdt mcp 管理，也可以让 Claude 代为添加。';
+      readonlyIntro: '在对应电脑的桌面客户端或用 cxdt mcp 管理，也可以让 Codex 代为添加。';
       noComputers: '当前没有在线的电脑。';
       deviceEmpty: '未配置 MCP。';
     };
     notify: {
       done: {
         title: '任务完成';
-        detail: 'Claude Code 做完了一轮任务';
+        detail: 'Codex 做完了一轮任务';
       };
       failed: {
         title: '任务失败';
@@ -5004,8 +5025,8 @@ export type Resources = {
         detail: '有操作需要你允许或拒绝';
       };
       question: {
-        title: 'Claude 提问';
-        detail: 'Claude 需要你回答问题才能继续';
+        title: 'Codex 提问';
+        detail: 'Codex 需要你回答问题才能继续';
       };
       schedule: {
         title: '定时任务未发出';
@@ -5053,7 +5074,7 @@ export type Resources = {
       };
     };
     simulation: {
-      cli: '离线模拟没有 Claude Code 设置；连接远程代理后在这里修改。';
+      cli: '离线模拟没有 Codex 设置；连接远程代理后在这里修改。';
       instructions: '离线模拟没有全局说明；连接远程代理后在这里修改。';
     };
     theme: {
@@ -5114,7 +5135,7 @@ export type Resources = {
     };
     bg: {
       heading: '后台服务';
-      allow: '允许 Claude 启动后台服务';
+      allow: '允许 Codex 启动后台服务';
     };
     sessions: {
       heading: '会话';
@@ -5182,12 +5203,12 @@ export type Resources = {
     instructions: {
       readFailed: '读取失败。';
       saved: '已保存，从下一次运行起生效';
-      intro: '云端 Claude Code 的用户级 CLAUDE.md，这个服务上的每个会话都会读取，下一次运行起生效。用户级不读 AGENTS.md；你电脑上项目里的 CLAUDE.md、AGENTS.md 也不会自动读取，需要时让 Claude 去读。';
+      intro: '这里修改服务端 Codex 的 AGENTS.md。修改会影响该服务上的所有会话，从下一轮生效。';
       placeholder: '例如：回复用中文；提交信息用中文。';
       reload: '重新载入';
       project: {
         title: '项目的说明与技能';
-        detail: '项目文件夹里的 CLAUDE.md、skills 等在你的电脑上，服务器上的 Claude Code 不会自动加载。同步到服务端后，下一条消息起生效。';
+        detail: '项目文件夹里的 CLAUDE.md、skills 等在你的电脑上，服务器上的 Codex 不会自动加载。同步到服务端后，下一条消息起生效。';
         run: '同步“{{name}}”…';
       };
     };
@@ -5306,7 +5327,7 @@ export type Resources = {
       };
       event: {
         ApprovalRequested: '等待审批';
-        QuestionAsked: 'Claude 提问';
+        QuestionAsked: 'Codex 提问';
         TerminalWaiting: '终端等待确认';
         TerminalTurnEnded: '终端回答完';
         WaitResolved: '等待已解除';
@@ -5362,7 +5383,7 @@ export type Resources = {
     };
     identity: {
       heading: '服务端';
-      intro: '同时用着几个服务端时，用名称、颜色和图标区分它们：窗口左上角、顶部色条、窗口标题和 ccdt 终端的标签页都会显示。';
+      intro: '同时用着几个服务端时，用名称、颜色和图标区分它们：窗口左上角、顶部色条、窗口标题和 cxdt 终端的标签页都会显示。';
       name: '名称';
       namePlaceholder: '如：M2-开发';
       color: '颜色';
@@ -5386,15 +5407,15 @@ export type Resources = {
     };
     devices: {
       heading: '电脑';
-      intro: '给电脑起个好认的名字，各个窗口、ccdt 和 Claude 都用它。主机名照旧显示在旁边，Claude 连接它用的主机名不变。';
+      intro: '给电脑起个好认的名字，各个窗口、cxdt 和 Codex 都用它。主机名照旧显示在旁边，Codex 连接它用的主机名不变。';
       thisComputer: '{{name}}（这台电脑）';
       hostname: '主机名 {{name}}';
-      host: 'Claude 用 {{host}} 连接';
+      host: 'Codex 用 {{host}} 连接';
       rename: '重命名';
       renameOf: '重命名“{{name}}”';
       renameTitle: '设备名称';
       name: '名字';
-      renameHint: '留空恢复为主机名 {{hostname}}。Claude 连接它用的主机名不变，以前对话里写的照样有效。';
+      renameHint: '留空恢复为主机名 {{hostname}}。Codex 连接它用的主机名不变，以前对话里写的照样有效。';
     };
   };
 };
@@ -5590,6 +5611,11 @@ export type Messages = {
   'account:token.label': Record<string, never>;
   'account:token.copy': Record<string, never>;
   'account:token.close': Record<string, never>;
+  'account:codex.intro': Record<string, never>;
+  'account:codex.chatgpt': Record<string, never>;
+  'account:codex.device': Record<string, never>;
+  'account:codex.key': Record<string, never>;
+  'account:codex.billing': Record<string, never>;
   'browser:title': Record<string, never>;
   'browser:help': Record<string, never>;
   'browser:address': Record<string, never>;
@@ -8049,6 +8075,8 @@ export type Messages = {
   'service:session.modeRunActive': Record<string, never>;
   'service:session.projectRunActive': Record<string, never>;
   'service:session.renameRunActive': Record<string, never>;
+  'service:session.occupied': Record<string, never>;
+  'service:session.detached': Record<string, never>;
   'service:run.active': Record<string, never>;
   'service:run.stopping': Record<string, never>;
   'service:run.statusReading': Record<string, never>;
@@ -8645,6 +8673,16 @@ export type Messages = {
   'session:memory.session.own': Record<string, never>;
   'session:memory.session.plain': Record<string, never>;
   'session:memory.session.hint': Record<string, never>;
+  'session:takenOver': Record<string, never>;
+  'session:takeOver': Record<string, never>;
+  'session:guide.start': Record<string, never>;
+  'session:guide.intro': Record<string, never>;
+  'session:guide.devices': Record<string, never>;
+  'session:guide.route': Record<string, never>;
+  'session:guide.control': Record<string, never>;
+  'session:guide.handoff': Record<string, never>;
+  'session:guide.commands': Record<string, never>;
+  'session:guide.terminal': Record<string, never>;
   'settings:wait.connect.title': Record<string, never>;
   'settings:wait.connect.detail': Record<string, never>;
   'settings:wait.ssh.title': Record<string, never>;

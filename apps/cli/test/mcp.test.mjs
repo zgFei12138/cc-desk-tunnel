@@ -57,7 +57,7 @@ async function waitUntil(predicate, label, timeoutMs = 8000) {
   assert.fail(`Timed out waiting for ${label}`);
 }
 
-test('ccdt mcp add, add-json, list, get, enable, disable, and remove work non-interactively and redact secrets', async (t_) => {
+test('cxdt mcp add, add-json, list, get, enable, disable, and remove work non-interactively and redact secrets', async (t_) => {
   const base = makeBase(t_);
 
   // Empty list returns cleanly with exit 0.
@@ -229,7 +229,7 @@ test('ccdt mcp add, add-json, list, get, enable, disable, and remove work non-in
   assert.equal(getMcpServer(base, 'from-stdin'), undefined);
 });
 
-test('ccdt mcp returns exit code 2 for invalid arguments/config and exit code 1 for missing servers or limit', async (t_) => {
+test('cxdt mcp returns exit code 2 for invalid arguments/config and exit code 1 for missing servers or limit', async (t_) => {
   const base = makeBase(t_);
 
   // Unknown subcommand & missing args -> 2.
@@ -290,7 +290,7 @@ test('ccdt mcp returns exit code 2 for invalid arguments/config and exit code 1 
   assert.equal(Object.keys(readMcpConfig(base).mcpServers).length, MAX_MCP_SERVERS);
 });
 
-test('ccdt bin runs mcp commands non-interactively without swallowing flags after --, and help mentions ccdt mcp', async (t_) => {
+test('cxdt bin runs mcp commands non-interactively without swallowing flags after --, and help mentions cxdt mcp', async (t_) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-mcp-bin-'));
   t_.after(() => rmSync(root, { recursive: true, force: true }));
   const env = {
@@ -299,24 +299,24 @@ test('ccdt bin runs mcp commands non-interactively without swallowing flags afte
     XDG_CONFIG_HOME: root,
     HOME: root,
     USERPROFILE: root,
-    CCDT_CONFIG_DIR: join(root, 'ccdt'),
-    // Run from a command of a service, ccdt would open what it adds to that service.
+    CXDT_CONFIG_DIR: join(root, 'cxdt'),
+    // Run from a command of a service, cxdt would open what it adds to that service.
     CC_DESK_TUNNEL_SERVICE: '',
   };
   const desktopBase = directories(env, process.platform, root).desktop;
   assert.ok(desktopBase.startsWith(root), `Expected desktopBase under ${root}, got ${desktopBase}`);
   assert.equal(
     directories({}, 'darwin', root).desktop,
-    join(root, 'Library', 'Application Support', 'CC Desk Tunnel'),
+    join(root, 'Library', 'Application Support', 'Codex Desk Tunnel'),
   );
   assert.equal(
     directories({}, 'darwin', root).cli,
-    join(root, 'Library', 'Application Support', 'ccdt'),
+    join(root, 'Library', 'Application Support', 'cxdt'),
   );
   const run = ccdtProcess(t_);
   const ccdt = (args, input = '') => run(args, { env, input });
 
-  // Top-level `parseArgs` must not intercept `-e`, `-y`, `-s`, `-r`, or `-h` inside `ccdt mcp add`.
+  // Top-level `parseArgs` must not intercept `-e`, `-y`, `-s`, `-r`, or `-h` inside `cxdt mcp add`.
   // Through the installed entry point once, which on Windows reads the command line again as it was written.
   const added = spawnSync(
     process.execPath,
@@ -369,14 +369,14 @@ test('ccdt bin runs mcp commands non-interactively without swallowing flags afte
   const bad = await ccdt(['mcp', 'add', 'bad__name', 'node', 'a.js']);
   assert.equal(bad.status, 2);
 
-  // `ccdt --help` and `ccdt help agents` both document `ccdt mcp`.
+  // `cxdt --help` and `cxdt help agents` both document `cxdt mcp`.
   const mainHelp = await ccdt(['--help']);
   assert.equal(mainHelp.status, 0);
-  assert.match(mainHelp.stderr, /ccdt mcp/);
+  assert.match(mainHelp.stderr, /cxdt mcp/);
 
   const agentsHelp = await ccdt(['help', 'agents']);
   assert.equal(agentsHelp.status, 0);
-  assert.match(agentsHelp.stderr, /ccdt mcp add/);
+  assert.match(agentsHelp.stderr, /cxdt mcp add/);
   assert.match(agentsHelp.stderr, /--all-services/);
   assert.match(agentsHelp.stderr, /--server/);
 
@@ -386,7 +386,7 @@ test('ccdt bin runs mcp commands non-interactively without swallowing flags afte
   assert.match(mcpHelp.stderr, /--all-services/);
 });
 
-test('edits made via ccdt mcp take effect immediately on a running McpHub via file watching', async (t_) => {
+test('edits made via cxdt mcp take effect immediately on a running McpHub via file watching', async (t_) => {
   const base = makeBase(t_);
   const fixtureServerPath = fileURLToPath(
     new URL('../../desktop/test-main/fixtures/mcp-test-server.mjs', import.meta.url),
@@ -395,10 +395,10 @@ test('edits made via ccdt mcp take effect immediately on a running McpHub via fi
   const hub = createMcpHub(base, { eager: true, watch: true, watchDebounceMs: 40 });
   t_.after(() => hub.close());
 
-  // Allow fs.watch to attach cleanly on Windows before writing via `ccdt mcp`.
+  // Allow fs.watch to attach cleanly on Windows before writing via `cxdt mcp`.
   await delay(60);
 
-  // Add a live stdio MCP server via `ccdt mcp add` -> running hub detects it and starts upstream.
+  // Add a live stdio MCP server via `cxdt mcp add` -> running hub detects it and starts upstream.
   const added = await run(base, [
     'add',
     'live-demo',
@@ -411,26 +411,26 @@ test('edits made via ccdt mcp take effect immediately on a running McpHub via fi
   assert.equal(added.code, 0, added.said.join('\n'));
   await waitUntil(
     () => hub.getOffer().some((item) => item.name === 'live-demo' && item.state === 'ready'),
-    'McpHub ready after ccdt mcp add',
+    'McpHub ready after cxdt mcp add',
   );
 
-  // Disable via `ccdt mcp disable` -> hub removes it from offer immediately.
+  // Disable via `cxdt mcp disable` -> hub removes it from offer immediately.
   assert.equal((await run(base, ['disable', 'live-demo'])).code, 0);
-  await waitUntil(() => hub.getOffer().length === 0, 'McpHub empty after ccdt mcp disable');
+  await waitUntil(() => hub.getOffer().length === 0, 'McpHub empty after cxdt mcp disable');
 
-  // Re-enable via `ccdt mcp enable` -> hub starts upstream again.
+  // Re-enable via `cxdt mcp enable` -> hub starts upstream again.
   assert.equal((await run(base, ['enable', 'live-demo'])).code, 0);
   await waitUntil(
     () => hub.getOffer().some((item) => item.name === 'live-demo' && item.state === 'ready'),
-    'McpHub ready after ccdt mcp enable',
+    'McpHub ready after cxdt mcp enable',
   );
 
-  // Remove via `ccdt mcp remove` -> hub stops upstream and clears offer.
+  // Remove via `cxdt mcp remove` -> hub stops upstream and clears offer.
   assert.equal((await run(base, ['remove', 'live-demo'])).code, 0);
-  await waitUntil(() => hub.getOffer().length === 0, 'McpHub empty after ccdt mcp remove');
+  await waitUntil(() => hub.getOffer().length === 0, 'McpHub empty after cxdt mcp remove');
 });
 
-test('ccdt mcp list and get display live status from a running shared hub holder and fall back when offline', async (t_) => {
+test('cxdt mcp list and get display live status from a running shared hub holder and fall back when offline', async (t_) => {
   const base = makeBase(t_);
   const fixtureServerPath = fileURLToPath(
     new URL('../../desktop/test-main/fixtures/mcp-test-server.mjs', import.meta.url),
@@ -456,7 +456,7 @@ test('ccdt mcp list and get display live status from a running shared hub holder
   const offlineJson = JSON.parse((await run(base, ['list', '--json'])).printed);
   assert.equal('state' in offlineJson[0], false);
 
-  // Start a shared hub holder (as Desktop or `ccdt online` does).
+  // Start a shared hub holder (as Desktop or `cxdt online` does).
   const lease = acquireMcpHub(base, {
     eager: true,
     watch: false,
@@ -476,7 +476,7 @@ test('ccdt mcp list and get display live status from a running shared hub holder
     'shared hub holder ready and bad server errored',
   );
 
-  // `ccdt mcp list` shows a live status column matching the desktop settings page labels.
+  // `cxdt mcp list` shows a live status column matching the desktop settings page labels.
   const liveList = await run(base, ['list']);
   assert.equal(liveList.code, 0);
   const goodOffer = lease.hub.getOffer().find((item) => item.name === 'good');
@@ -487,7 +487,7 @@ test('ccdt mcp list and get display live status from a running shared hub holder
   assert.ok(liveList.printed.includes(t('settings:mcp.state.error')));
   assert.ok(liveList.printed.includes(t('settings:mcp.state.disabled')));
 
-  // `ccdt mcp list --json` includes live state, tools, and sanitized error.
+  // `cxdt mcp list --json` includes live state, tools, and sanitized error.
   const liveJson = JSON.parse((await run(base, ['list', '--json'])).printed);
   const goodItem = liveJson.find((item) => item.name === 'good');
   const badItem = liveJson.find((item) => item.name === 'bad');
@@ -498,7 +498,7 @@ test('ccdt mcp list and get display live status from a running shared hub holder
   assert.ok(badItem.error.includes(missingBin));
   assert.equal(pausedItem.state, 'disabled');
 
-  // `ccdt mcp get` displays live status (and error line when failed).
+  // `cxdt mcp get` displays live status (and error line when failed).
   const getGood = await run(base, ['get', 'good']);
   assert.equal(getGood.code, 0);
   assert.ok(
@@ -534,7 +534,7 @@ test('ccdt mcp list and get display live status from a running shared hub holder
   assert.equal(goodOnB.tools, undefined);
 });
 
-test('ccdt mcp get displays the server-assigned Claude MCP name per service', async (t_) => {
+test('cxdt mcp get displays the server-assigned Claude MCP name per service', async (t_) => {
   const base = makeBase(t_);
   assert.equal((await run(base, ['add', 'e2e', 'http://127.0.0.1:4123/mcp'])).code, 0);
   assert.equal((await run(base, ['add', 'unannounced', 'http://127.0.0.1:4124/mcp'])).code, 0);
@@ -557,7 +557,7 @@ test('ccdt mcp get displays the server-assigned Claude MCP name per service', as
   assert.equal(getS1.code, 0);
   assert.ok(
     getS1.printed.includes(`${t('cli:mcp.fieldClaudeName')}: desktop-uud4btt-e2e`),
-    `Expected S1 Claude name in:\n${getS1.printed}`,
+    `Expected S1 Codex name in:\n${getS1.printed}`,
   );
 
   const getS2Json = JSON.parse(
@@ -581,7 +581,7 @@ test('ccdt mcp get displays the server-assigned Claude MCP name per service', as
   assert.equal(readMcpClaudeName(base, 'e2e'), 'pc-a1b2c3-e2e-9f1a');
 });
 
-test('ccdt mcp opens what it adds to the current service alone and enables or disables it there', async (t_) => {
+test('cxdt mcp opens what it adds to the current service alone and enables or disables it there', async (t_) => {
   const base = makeBase(t_);
   const here = 'wss://one.example.com';
   const other = 'wss://two.example.com/';
@@ -638,7 +638,7 @@ test('ccdt mcp opens what it adds to the current service alone and enables or di
   assert.deepEqual(getMcpServer(base, 'notes')?.services, ['wss://one.example.com/']);
 });
 
-test('extractMcp recognizes ccdt mcp and ccdt --server x mcp without stealing other commands', () => {
+test('extractMcp recognizes cxdt mcp and cxdt --server x mcp without stealing other commands', () => {
   assert.deepEqual(extractMcp(['mcp', 'list']), { server: undefined, args: ['list'] });
   assert.deepEqual(extractMcp(['--server', 'tokyo', 'mcp', 'add', 'a', '--', 'npx', '-y']), {
     server: 'tokyo',
@@ -654,7 +654,7 @@ test('extractMcp recognizes ccdt mcp and ccdt --server x mcp without stealing ot
   assert.equal(extractMcp(['sessions']), undefined);
 });
 
-test('ccdt mcp --server targets a named service for add/add-json/enable/disable/list/get, rejects --all-services, and matches top-level errors', async (t_) => {
+test('cxdt mcp --server targets a named service for add/add-json/enable/disable/list/get, rejects --all-services, and matches top-level errors', async (t_) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-mcp-server-'));
   t_.after(() => rmSync(root, { recursive: true, force: true }));
   const baseEnv = {
@@ -663,7 +663,7 @@ test('ccdt mcp --server targets a named service for add/add-json/enable/disable/
     XDG_CONFIG_HOME: root,
     HOME: root,
     USERPROFILE: root,
-    CCDT_CONFIG_DIR: join(root, 'ccdt'),
+    CXDT_CONFIG_DIR: join(root, 'cxdt'),
     CC_DESK_TUNNEL_SERVICE: '',
   };
   const paths = directories(baseEnv, process.platform, root);
@@ -725,7 +725,7 @@ test('ccdt mcp --server targets a named service for add/add-json/enable/disable/
     services: [workUrl],
   });
 
-  // 2. Top-level `ccdt --server x mcp add` matches `ccdt mcp add --server x` and preserves flags & `--`.
+  // 2. Top-level `cxdt --server x mcp add` matches `cxdt mcp add --server x` and preserves flags & `--`.
   const addTop = await ccdt([
     '--server',
     'tokyo-2',

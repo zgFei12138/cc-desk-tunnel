@@ -11,7 +11,7 @@ function windowsInstaller({ profile, otherConnections }) {
       return version === undefined
         ? null
         : {
-            name: `CC-Desk-Tunnel-Setup-${version}-x64.exe`,
+            name: `Codex-Desk-Tunnel-Setup-${version}-x64.exe`,
             announced: bridge?.release(),
           };
     },

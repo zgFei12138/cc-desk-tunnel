@@ -1,19 +1,15 @@
 import { randomUUID, createHash, timingSafeEqual } from 'node:crypto';
 import { createReadStream, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, RequestListener } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { createServer as createHttpsServer } from 'node:https';
 import { WebSocket, WebSocketServer, createWebSocketStream } from 'ws';
-import {
-  deleteSession,
-  forkSession,
-  getSessionInfo,
-  getSessionMessages,
-  renameSession,
-} from '@anthropic-ai/claude-agent-sdk';
+import { CodexRpc, withCodex } from './codex-rpc.ts';
+import { runCodex, accountState, capabilities, quotaOf, mutateThread, threadFor } from './codex.ts';
 import {
   authSchema,
   commandSchema,
@@ -368,7 +364,8 @@ export function createProxyServer(options: ServerOptions) {
       return null;
     }
   });
-  const usageReceiver = options.claude ? createUsageReceiver(usage) : undefined;
+  const codex = options.claude?.codex ? options.claude : undefined;
+  const usageReceiver = options.claude && !codex ? createUsageReceiver(usage) : undefined;
   const peers = new Set<Peer>();
   // An API key has no plan quota to read.
   quotas.wanted = () =>
@@ -430,7 +427,7 @@ export function createProxyServer(options: ServerOptions) {
   const tasks = new Set<Promise<unknown>>();
   const tunnelTasks = new Set<Promise<unknown>>();
   let closing = false;
-  const adapter = options.claude ? 'claude-code' : 'simulation';
+  const adapter = codex ? 'codex' : options.claude ? 'claude-code' : 'simulation';
   const origins = options.allowedOrigins ?? [
     'http://127.0.0.1:5173',
     'http://localhost:5173',
@@ -463,18 +460,19 @@ export function createProxyServer(options: ServerOptions) {
   const programDir = options.updates?.programDir;
   const confinement = options.claude?.confinement;
   // The Claude Code that conversations and terminals start; signing in and out stays with the bundled one.
-  const versions = options.claude
-    ? new ClaudeVersions({
-        root: options.claudeDir ?? (programDir ? join(programDir, 'claude') : undefined),
-        dataDir: options.dataDir,
-        bundled: options.claude.executable,
-        ...(confinement && {
-          launcher: (path: string) =>
-            confinedCli(options.dataDir, confinement, path, 'claude-custom'),
-        }),
-        publish: (state) => broadcast({ type: 'claude.versions', ...state }),
-      })
-    : undefined;
+  const versions =
+    options.claude && !codex
+      ? new ClaudeVersions({
+          root: options.claudeDir ?? (programDir ? join(programDir, 'claude') : undefined),
+          dataDir: options.dataDir,
+          bundled: options.claude.executable,
+          ...(confinement && {
+            launcher: (path: string) =>
+              confinedCli(options.dataDir, confinement, path, 'claude-custom'),
+          }),
+          publish: (state) => broadcast({ type: 'claude.versions', ...state }),
+        })
+      : undefined;
   // The options a CLI starts with now: with the credential in use, read anew for each start.
   const withCredential = (claude: ClaudeOptions): ClaudeOptions => {
     const launch = credentialLaunch(store.directory);
@@ -488,7 +486,7 @@ export function createProxyServer(options: ServerOptions) {
   };
   // The options a conversation's CLI starts with: the version chosen for conversations.
   const chatClaude = () =>
-    withCredential({ ...options.claude!, executable: versions!.executable('chat') });
+    codex ?? withCredential({ ...options.claude!, executable: versions!.executable('chat') });
   const throttle = new Throttle();
   const web = new WebAccess({
     database: store.database,
@@ -1129,12 +1127,24 @@ export function createProxyServer(options: ServerOptions) {
       };
       const said = store.promptValues(run.sessionId);
       const memory = store.memoryOf(session);
-      const status = await runClaude(chatClaude(), {
+      const status = await (codex ? runCodex : runClaude)(chatClaude(), {
+        deviceName: session.device?.name,
+        deviceReady: () =>
+          !!seats.get(run.device)?.door?.ready &&
+          seats.get(run.device)?.door?.ssh === door &&
+          store.get(session.id).session.device?.id === run.device,
+        quota: (value) => broadcast({ type: 'quota', ...value }),
         sessionId: run.sessionId,
         nativeRoot: session.nativeRoot ?? session.id,
-        projectPath: said.projectPath,
+        projectPath: codex ? session.projectPath : said.projectPath,
         ...(memory ? { memory } : {}),
-        ...(own ? { execution: said.execution } : {}),
+        ...(own
+          ? {
+              execution: codex
+                ? store.execution(session.device?.id, platformOf(session.device))
+                : said.execution,
+            }
+          : {}),
         ...(mcp
           ? {
               mcpServers: mcp.servers,
@@ -1167,7 +1177,7 @@ export function createProxyServer(options: ServerOptions) {
         resume: store.hasNativeContext(run.sessionId),
         title: givenTitle(store.get(run.sessionId).session),
         signal: run.controller.signal,
-        ssh,
+        ssh: codex ? door : ssh,
         emit: (event) => emit(run, event),
         approve: (toolId, waiting, why, timed) => {
           if (run.controller.signal.aborted) return Promise.resolve({ allowed: false });
@@ -1245,9 +1255,100 @@ export function createProxyServer(options: ServerOptions) {
     if (target) send(target, { type: 'account.state', ...state });
     else broadcast({ type: 'account.state', ...state });
   }
+  let deviceLogin: { client: CodexRpc; owner: Peer; state: AccountState } | undefined;
+  async function codexAccount(
+    peer: Peer,
+    command: CommandOf<`account.${string}` & Command['type']>,
+  ) {
+    const publish = (state: AccountState) => send(peer, { type: 'account.state', ...state });
+    if (command.type === 'account.status' && deviceLogin?.owner === peer)
+      return publish(deviceLogin.state);
+    if (command.type === 'account.cancel') {
+      if (deviceLogin?.owner === peer) deviceLogin.client.abort();
+      return;
+    }
+    if (command.type !== 'account.status' && (deviceLogin || runs.size || terminals.size))
+      throw new DomainError(
+        'native_busy',
+        'Finish active tasks and login before switching accounts.',
+      );
+    const client = new CodexRpc(codex!.executable, store.directory);
+    let handedOff = false;
+    try {
+      if (command.type === 'account.login')
+        deviceLogin = { client, owner: peer, state: { loggedIn: false, login: null } };
+      await client.init();
+      switch (command.type) {
+        case 'account.status':
+          break;
+        case 'account.login': {
+          const auth = await client.rpc('account/login/start', { type: 'chatgptDeviceCode' });
+          if (
+            auth.type !== 'chatgptDeviceCode' ||
+            new URL(auth.verificationUrl).protocol !== 'https:'
+          )
+            throw new Error('Invalid device login');
+          const state = {
+            loggedIn: false,
+            login: { url: auth.verificationUrl, userCode: auth.userCode },
+          };
+          deviceLogin = { client, owner: peer, state };
+          publish(state);
+          handedOff = true;
+          track(
+            (async () => {
+              const timeout = setTimeout(client.abort, 15 * 60000);
+              try {
+                while (true) {
+                  const msg = await client.next();
+                  if (
+                    msg.method !== 'account/login/completed' ||
+                    msg.params.loginId !== auth.loginId
+                  )
+                    continue;
+                  if (!msg.params.success) throw new Error('Login failed');
+                  broadcast({ type: 'account.state', ...(await accountState(client)) });
+                  break;
+                }
+              } catch {
+                publish({
+                  loggedIn: false,
+                  login: null,
+                  notice: 'Codex login cancelled or expired.',
+                });
+              } finally {
+                clearTimeout(timeout);
+                deviceLogin = undefined;
+                await client.close();
+              }
+            })(),
+          );
+          return;
+        }
+        case 'account.apiKey':
+          await client.rpc('account/login/start', { type: 'apiKey', apiKey: command.key });
+          break;
+        case 'account.apiKey.remove':
+        case 'account.logout':
+          await client.rpc('account/logout');
+          break;
+        default:
+          throw new DomainError('unsupported', 'Use Codex device login or an OpenAI API key.');
+      }
+      const state = await accountState(client);
+      if (command.type === 'account.status') publish(state);
+      else broadcast({ type: 'account.state', ...state });
+    } finally {
+      if (!handedOff) {
+        if (deviceLogin?.client === client) deviceLogin = undefined;
+        await client.close();
+      }
+    }
+  }
   async function account(peer: Peer, command: CommandOf<`account.${string}` & Command['type']>) {
     if (!options.claude)
       throw new DomainError('native_unavailable', phrase('service:simulation.noAccount'));
+    if (codex) return codexAccount(peer, command);
     if (command.type === 'account.status') {
       await publishAccount(peer);
       return;
@@ -1369,6 +1470,18 @@ export function createProxyServer(options: ServerOptions) {
   async function readStatus(peer: Peer, command: CommandOf<'session.status'>) {
     if (!options.claude)
       throw new DomainError('native_unavailable', phrase('service:simulation.noAccountState'));
+    if (codex) {
+      await withCodex(codex.executable, store.directory, async (client) => {
+        const data = await capabilities(client);
+        if (!peer.subscriptions.has(command.sessionId)) return;
+        record(command.sessionId, command.requestId, data, { untold: true });
+        if (command.quota) {
+          const snapshot = await client.rpc('account/rateLimits/read', {}, 7000).catch(() => null);
+          send(peer, { type: 'quota', ...quotaOf(snapshot?.rateLimits) });
+        }
+      });
+      return;
+    }
     // An API key has no plan quota to read.
     const quota = command.quota && readCredentials(store.directory).use !== 'api-key';
     // During a run its own CLI answers, so quota can be reread without waiting for the turn to end.
@@ -1461,8 +1574,8 @@ export function createProxyServer(options: ServerOptions) {
         follow: new TerminalFollow(
           command.sessionId,
           (payload, at) => terminalEvent(current, payload, at),
-          () =>
-            getSessionMessages(command.sessionId, {
+          async () =>
+            (await import('@anthropic-ai/claude-agent-sdk')).getSessionMessages(command.sessionId, {
               dir: nativeDirectory(store.directory, nativeRoot(command.sessionId)),
               includeSystemMessages: true,
             }),
@@ -1487,15 +1600,26 @@ export function createProxyServer(options: ServerOptions) {
       const { NativeTerminal, terminalArguments, terminalEnvironment } =
         await import('./native-terminal.ts');
       const cwd = prepareNativeDirectory(options.claude, store.directory, nativeRoot(session.id));
-      const resume = !!(await getSessionInfo(session.id, { dir: cwd }));
-      const messages = await getSessionMessages(session.id, {
-        dir: cwd,
-        includeSystemMessages: true,
-      }).catch(() => []);
+
+      const resume = !!(await (
+        await import('@anthropic-ai/claude-agent-sdk')
+      ).getSessionInfo(session.id, { dir: cwd }));
+      const messages = await (
+        await import('@anthropic-ai/claude-agent-sdk')
+      )
+        .getSessionMessages(session.id, {
+          dir: cwd,
+          includeSystemMessages: true,
+        })
+        .catch(() => []);
       // A record of the session with nothing in it, which a terminal that ended without a word left when it could
       // not clear it away (see the end below), makes the CLI refuse the session's ID as one in use.
       if (!resume && !messages.length)
-        await deleteSession(session.id, { dir: cwd }).catch(() => {});
+        await (
+          await import('@anthropic-ai/claude-agent-sdk')
+        )
+          .deleteSession(session.id, { dir: cwd })
+          .catch(() => {});
       current.continued.follow.start(messages);
       mkdirSync(directory, { recursive: true, mode: 0o700 });
       const execution =
@@ -1583,14 +1707,22 @@ export function createProxyServer(options: ServerOptions) {
           // A terminal that said nothing leaves no native session: its record, with nothing in it, would keep the
           // session's ID from a chat run or the next terminal, which the CLI refuses it to as one in use.
           if (current.continued.follow.empty)
-            await deleteSession(current.sessionId, { dir: cwd }).catch(() => {});
+            await (
+              await import('@anthropic-ai/claude-agent-sdk')
+            )
+              .deleteSession(current.sessionId, { dir: cwd })
+              .catch(() => {});
           else
             record(
               current.sessionId,
               current.id,
               nativeContext(
                 current.sessionId,
-                await getSessionInfo(current.sessionId, { dir: cwd }).catch(() => undefined),
+                await (
+                  await import('@anthropic-ai/claude-agent-sdk')
+                )
+                  .getSessionInfo(current.sessionId, { dir: cwd })
+                  .catch(() => undefined),
               ),
             );
           rmSync(settingsPath, { force: true });
@@ -1876,9 +2008,13 @@ export function createProxyServer(options: ServerOptions) {
   // ends (see `terminalTitle`). Without it a session used only in a terminal keeps its placeholder title.
   async function titleTerminal(terminal: Terminal) {
     const { sessionId } = terminal;
-    const info = await getSessionInfo(sessionId, {
-      dir: nativeDirectory(store.directory, nativeRoot(sessionId)),
-    }).catch(() => undefined);
+    const info = await (
+      await import('@anthropic-ai/claude-agent-sdk')
+    )
+      .getSessionInfo(sessionId, {
+        dir: nativeDirectory(store.directory, nativeRoot(sessionId)),
+      })
+      .catch(() => undefined);
     const { session } = store.get(sessionId);
     // A name given with /rename in the terminal is the user's, as one given in a window is.
     const renamed = renamedInCli(session, info);
@@ -1927,13 +2063,26 @@ export function createProxyServer(options: ServerOptions) {
       throw new DomainError('run_active', phrase('service:session.manageRunActive'));
     mutations.set(command.sessionId, 'session');
     try {
-      if (options.claude && store.hasNativeContext(command.sessionId)) {
+      if (codex && store.hasNativeContext(command.sessionId)) {
+        await mutateThread(
+          codex.executable,
+          store.directory,
+          command.sessionId,
+          command.type === 'session.delete' ? 'delete' : 'rename',
+          'title' in command ? command.title : undefined,
+        );
+      } else if (options.claude && store.hasNativeContext(command.sessionId)) {
         const nativeOptions = {
           dir: nativeDirectory(store.directory, nativeRoot(command.sessionId)),
         };
         if (command.type === 'session.delete')
-          await deleteSession(command.sessionId, nativeOptions);
-        else await renameSession(command.sessionId, command.title, nativeOptions);
+          await (
+            await import('@anthropic-ai/claude-agent-sdk')
+          ).deleteSession(command.sessionId, nativeOptions);
+        else
+          await (
+            await import('@anthropic-ai/claude-agent-sdk')
+          ).renameSession(command.sessionId, command.title, nativeOptions);
       }
       if (command.type === 'session.delete') {
         store.delete(command.sessionId);
@@ -1978,26 +2127,62 @@ export function createProxyServer(options: ServerOptions) {
     let resumable = false;
     mutations.set(command.sessionId, 'session');
     try {
-      if (options.claude && store.hasNativeContext(command.sessionId)) {
+      if (codex && store.hasNativeContext(command.sessionId)) {
+        const index =
+          before === undefined
+            ? undefined
+            : store
+                .get(command.sessionId)
+                .events.filter(
+                  (event) => event.sequence < before && event.payload.type === 'message.user',
+                ).length;
+        if (index !== 0) {
+          await mutateThread(
+            codex.executable,
+            store.directory,
+            command.sessionId,
+            'fork',
+            title,
+            id,
+            index,
+          );
+          resumable = true;
+        }
+      } else if (options.claude && store.hasNativeContext(command.sessionId)) {
         const dir = nativeDirectory(store.directory, nativeRoot(command.sessionId));
         if (!command.beforeMessageId) {
-          id = (await forkSession(command.sessionId, { dir, title })).sessionId;
+          id = (
+            await (
+              await import('@anthropic-ai/claude-agent-sdk')
+            ).forkSession(command.sessionId, { dir, title })
+          ).sessionId;
           resumable = true;
         } else {
-          const through = await forkSession(command.sessionId, {
+          const through = await (
+            await import('@anthropic-ai/claude-agent-sdk')
+          ).forkSession(command.sessionId, {
             dir,
             upToMessageId: command.beforeMessageId,
           });
           try {
-            const kept = (await getSessionMessages(through.sessionId, { dir })).at(-2);
+            const kept = (
+              await (
+                await import('@anthropic-ai/claude-agent-sdk')
+              ).getSessionMessages(through.sessionId, { dir })
+            ).at(-2);
             // Nothing before the message: the fork starts a native session of its own.
             if (kept) {
-              id = (await forkSession(through.sessionId, { dir, upToMessageId: kept.uuid, title }))
-                .sessionId;
+              id = (
+                await (
+                  await import('@anthropic-ai/claude-agent-sdk')
+                ).forkSession(through.sessionId, { dir, upToMessageId: kept.uuid, title })
+              ).sessionId;
               resumable = true;
             }
           } finally {
-            await deleteSession(through.sessionId, { dir });
+            await (
+              await import('@anthropic-ai/claude-agent-sdk')
+            ).deleteSession(through.sessionId, { dir });
           }
         }
       }
@@ -2110,7 +2295,7 @@ export function createProxyServer(options: ServerOptions) {
       emit(active, { type: 'message.user', messageId: command.requestId, text, scenario });
       active.input.submit(
         command.requestId,
-        store.nativePrompt(command.sessionId, serverDevice.id, text),
+        codex ? text : store.nativePrompt(command.sessionId, serverDevice.id, text),
       );
       // A message sent while Claude waits on its question is the user's answer in the chat instead.
       for (const approvalId of [...active.questions])
@@ -2152,7 +2337,7 @@ export function createProxyServer(options: ServerOptions) {
     // user's own text.
     run.input?.submit(
       command.requestId,
-      store.nativePrompt(command.sessionId, serverDevice.id, text),
+      codex ? text : store.nativePrompt(command.sessionId, serverDevice.id, text),
     );
     track(
       options.claude
@@ -2274,6 +2459,31 @@ export function createProxyServer(options: ServerOptions) {
 
   // Resolves to the session ID carried in the response frame; account and usage commands have none.
   async function execute(peer: Peer, command: Command): Promise<string | undefined> {
+    if (codex && command.type === 'terminal.open')
+      throw new DomainError('terminal_unavailable', 'Use cxdt to open a Codex session.');
+    if (
+      codex &&
+      'sessionId' in command &&
+      typeof command.sessionId === 'string' &&
+      !isWebCommand(command) &&
+      command.type !== 'presence'
+    ) {
+      const id = command.sessionId;
+      const holder = [...peers].find((other) => other !== peer && other.subscriptions.has(id));
+      if (holder) {
+        if (!(command.type === 'session.subscribe' && command.takeover))
+          throw new DomainError('session_occupied', phrase('service:session.occupied'));
+        if (terminals.has(id))
+          throw new DomainError('native_busy', 'Close the active terminal first.');
+        holder.history?.cancel();
+        holder.subscriptions.delete(id);
+        send(holder, { type: 'session.detached', sessionId: id });
+      }
+      if (command.type !== 'session.subscribe' && !peer.subscriptions.has(id))
+        throw new DomainError('session_detached', phrase('service:session.detached'));
+    }
+    if (codex && /^(settings\.|claude\.)/.test(command.type))
+      throw new DomainError('unsupported', 'Use Codex config.toml and AGENTS.md.');
     if (isWebCommand(command)) {
       send(
         peer,
@@ -2294,6 +2504,11 @@ export function createProxyServer(options: ServerOptions) {
           serverDevice,
           command.autoTitle,
         );
+        if (
+          codex &&
+          [...peers].some((other) => other !== peer && other.subscriptions.has(session.id))
+        )
+          throw new DomainError('session_occupied', phrase('service:session.occupied'));
         peer.subscriptions.clear();
         peer.subscriptions.add(session.id);
         broadcast({ type: 'session.updated', session });
@@ -2377,10 +2592,13 @@ export function createProxyServer(options: ServerOptions) {
         if (!options.claude)
           throw new DomainError('native_unavailable', phrase('service:simulation.noInstructions'));
         try {
+          const path = codex
+            ? join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'AGENTS.md')
+            : undefined;
           const state =
             command.type === 'instructions.get'
-              ? readInstructions()
-              : writeInstructions(command.text, command.version);
+              ? readInstructions(path)
+              : writeInstructions(command.text, command.version, path);
           send(peer, { type: 'instructions.state', requestId: command.requestId, ...state });
         } catch (error) {
           if (error instanceof DomainError) throw error;
@@ -2600,6 +2818,11 @@ export function createProxyServer(options: ServerOptions) {
           command.plain && device === peer.device,
           command.autoTitle,
         );
+        if (
+          codex &&
+          [...peers].some((other) => other !== peer && other.subscriptions.has(session.id))
+        )
+          throw new DomainError('session_occupied', phrase('service:session.occupied'));
         peer.subscriptions.clear();
         peer.subscriptions.add(session.id);
         broadcast({ type: 'session.updated', session });
@@ -2725,6 +2948,8 @@ export function createProxyServer(options: ServerOptions) {
       throw new DomainError('native_busy', phrase('service:session.inCcdt'));
     switch (command.type) {
       case 'session.configure':
+        if (codex && command.permissionMode === 'bypassPermissions')
+          throw new DomainError('unsupported', 'Codex requires approval.');
         broadcast({
           type: 'session.updated',
           session: store.configure(
@@ -2737,7 +2962,11 @@ export function createProxyServer(options: ServerOptions) {
         break;
       case 'session.move': {
         const device = destination(peer, command);
-        if (session.activeRun && session.device?.id !== device.id)
+        if (
+          session.activeRun &&
+          (session.device?.id !== device.id ||
+            (codex && command.projectPath !== session.projectPath))
+        )
           throw new DomainError('run_active', phrase('service:session.moveRunActive'));
         const moved = store.move(command.sessionId, command.projectPath, device);
         if (session.device?.id !== device.id) mcpFailureNotified.delete(command.sessionId);
@@ -3574,9 +3803,10 @@ export function createProxyServer(options: ServerOptions) {
   // A request ID is answered once: a resend gets the same response, never a second execution.
   function dispatch(peer: Peer, command: Command) {
     // Reauthentication proofs and imported private keys must not stay in the request cache.
-    const serialized = command.type.startsWith('web.')
-      ? createHash('sha256').update(JSON.stringify(command)).digest('hex')
-      : JSON.stringify(command);
+    const serialized =
+      command.type.startsWith('web.') || command.type.startsWith('account.')
+        ? createHash('sha256').update(JSON.stringify(command)).digest('hex')
+        : JSON.stringify(command);
     const previous = peer.responses.get(command.requestId);
     if (previous) {
       if (previous.command === serialized)
@@ -3701,6 +3931,7 @@ export function createProxyServer(options: ServerOptions) {
         if (task) track(task);
       }
     const seat = peer.device && seats.get(peer.device.id);
+    if (deviceLogin?.owner === peer) deviceLogin.client.abort();
     if (seat?.peers.delete(peer)) {
       if (peer.tunnel && seat.door?.uses(peer.tunnel)) {
         const hadSessionMcp = seat.door.sessionMcp;
@@ -4011,6 +4242,7 @@ export function createProxyServer(options: ServerOptions) {
     },
     async close() {
       closing = true;
+      deviceLogin?.client.abort();
       plugins.close();
       web.close();
       updates?.stop();

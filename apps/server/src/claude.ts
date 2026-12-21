@@ -1,6 +1,6 @@
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
-import { query, getSessionInfo } from '@anthropic-ai/claude-agent-sdk';
+
 import type {
   McpHttpServerConfig,
   Query,
@@ -99,6 +99,7 @@ function thinkingShown() {
 }
 
 export type ClaudeOptions = {
+  codex?: boolean;
   executable: string;
   model?: string;
   settingsPath?: string;
@@ -150,6 +151,9 @@ export function sdkMcpOptions(
     : {};
 }
 export type ClaudeRun = {
+  deviceName?: string;
+  deviceReady?: () => boolean;
+  quota?: (value: import('@cc-desk-tunnel/protocol').AccountQuota) => void;
   sessionId: string;
   // The session whose Linux directory holds this session's native history; itself unless it is a fork.
   nativeRoot: string;
@@ -357,6 +361,7 @@ export async function runClaude(
 ): Promise<'completed' | 'failed' | 'cancelled'> {
   if (process.platform === 'win32') throw new Error('Native adapter must run on Linux.');
   const mapper = new ClaudeStream(run.emit, run.permissionMode, run.effort);
+  const { query, getSessionInfo } = await import('@anthropic-ai/claude-agent-sdk');
   const cwd = prepareNativeDirectory(options, run.dataDir, run.nativeRoot);
   if (run.resume && !(await getSessionInfo(run.sessionId, { dir: cwd }))) {
     run.emit({
@@ -842,6 +847,7 @@ export async function readNativeStatus(
     resume = true,
   }: { asked?: boolean; previous?: NativeMetrics['usage']; resume?: boolean } = {},
 ) {
+  const { query, getSessionInfo } = await import('@anthropic-ai/claude-agent-sdk');
   const cwd = prepareNativeDirectory(options, dataDir, nativeRoot);
   const saved = resume && (await getSessionInfo(sessionId, { dir: cwd }));
   let release!: () => void;

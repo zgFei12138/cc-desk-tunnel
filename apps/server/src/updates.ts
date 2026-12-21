@@ -264,7 +264,7 @@ export class ServiceUpdates {
     await rename(partial, target);
   }
   private async installer(manifest: Manifest) {
-    const name = `CC-Desk-Tunnel-Setup-${manifest.version}-x64.exe`;
+    const name = `Codex-Desk-Tunnel-Setup-${manifest.version}-x64.exe`;
     const target = join(this.options.clientDir, name);
     if (existsSync(target)) return;
     mkdirSync(this.options.clientDir, { recursive: true });

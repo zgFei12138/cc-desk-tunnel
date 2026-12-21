@@ -140,7 +140,7 @@ import IdleReminder from './IdleReminder.tsx';
 import { CcdtDialog } from './CcdtDialog.tsx';
 import { SetupTokenDialog } from './SetupTokenDialog.tsx';
 import { ForwardRequestDialog } from './ForwardSettings.tsx';
-import { IconButton, Menu, Modal } from './ui.tsx';
+import { IconButton, Menu, Modal, Page as GuidePage, Row } from './ui.tsx';
 import type { MenuItem, MenuPosition } from './ui.tsx';
 import { hostTargets } from './links.ts';
 import type { FilesWhere } from './links.ts';
@@ -350,7 +350,7 @@ export function App({
   );
   const [memorySession, setMemorySession] = useState<string | null>(null);
 
-  const nativeMode = state.adapter === 'claude-code';
+  const nativeMode = state.adapter !== 'simulation';
   const connected = state.status === 'connected';
   const selfSigned = !!browser && (state.browser?.selfSigned ?? browser.selfSigned);
   const othersBusy = useShared('busy');
@@ -1882,7 +1882,11 @@ export function App({
               label: t('session:action.ccdt'),
               icon: <SquareTerminal />,
               // ccdt takes over a terminal of its own left on the session; a chat run has to end first.
-              disabled: !idle || (!!session.activeRun && session.activeRun.surface !== 'terminal'),
+              disabled:
+                !idle ||
+                (state.adapter !== 'codex' &&
+                  !!session.activeRun &&
+                  session.activeRun.surface !== 'terminal'),
               run: () => {
                 void openInCcdt(session);
               },
@@ -2161,7 +2165,8 @@ export function App({
       ],
     }));
   }
-  const adapterName = nativeMode ? 'Claude Code' : 'Simulation';
+  const adapterName =
+    state.adapter === 'codex' ? 'Codex' : nativeMode ? 'Claude Code' : 'Simulation';
   const accountName = signedOut
     ? t('nav:bar.signedOut')
     : (state.account?.email ??
@@ -2662,7 +2667,7 @@ export function App({
       <TitleBar
         title={
           place.page === 'chat'
-            ? (selected?.title ?? 'CC Desk Tunnel')
+            ? (selected?.title ?? 'Codex Desk Tunnel')
             : place.page === 'schedules'
               ? t('nav:page.schedules')
               : place.page === 'help'
@@ -2775,21 +2780,40 @@ export function App({
         />
       ) : place.page === 'help' ? (
         <Suspense fallback={null}>
-          <HelpCenter
-            article={place.article}
-            here={
-              state.devices.find((device) => device.id === state.device?.id)?.name ??
-              state.device?.name ??
-              t('common:device.here')
-            }
-            others={onlineOthers}
-            browser={!!browser}
-            version={version || state.service || ''}
-            go={showHelp}
-            run={runHelp}
-            unable={helpUnable}
-            tryPrompt={host.localProjects ? (text) => void startWith(text) : undefined}
-          />
+          {state.adapter === 'codex' ? (
+            <GuidePage title="CXDT · Codex Desk Tunnel">
+              <div className="card">
+                <Row title={t('session:guide.start')} detail={t('session:guide.intro')}>
+                  {null}
+                </Row>
+                <Row title={t('session:guide.devices')} detail={t('session:guide.route')}>
+                  {null}
+                </Row>
+                <Row title={t('session:guide.control')} detail={t('session:guide.handoff')}>
+                  {null}
+                </Row>
+                <Row title={t('session:guide.commands')} detail={t('session:guide.terminal')}>
+                  {null}
+                </Row>
+              </div>
+            </GuidePage>
+          ) : (
+            <HelpCenter
+              article={place.article}
+              here={
+                state.devices.find((device) => device.id === state.device?.id)?.name ??
+                state.device?.name ??
+                t('common:device.here')
+              }
+              others={onlineOthers}
+              browser={!!browser}
+              version={version || state.service || ''}
+              go={showHelp}
+              run={runHelp}
+              unable={helpUnable}
+              tryPrompt={host.localProjects ? (text) => void startWith(text) : undefined}
+            />
+          )}
         </Suspense>
       ) : place.page === 'schedules' ? (
         <SchedulePanel
@@ -3120,6 +3144,7 @@ export function App({
             )}
             {selected && (!away || remote) && (
               <Composer
+                codex={state.adapter === 'codex'}
                 here={
                   state.devices.find((device) => device.id === state.device?.id) ??
                   state.device ??

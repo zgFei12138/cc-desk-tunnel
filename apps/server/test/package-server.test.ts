@@ -29,6 +29,9 @@ test('server archives contain a fresh Web build without local data or desktop de
     'package.json',
     'package-lock.json',
     'CHANGELOG.md',
+    'README.md',
+    'NOTICE',
+    'LICENSE',
     'apps/server/package.json',
     'apps/desktop/package.json',
     'packages/i18n/package.json',
@@ -69,7 +72,15 @@ test('server archives contain a fresh Web build without local data or desktop de
   assert.ok(entries.includes('apps/server/web/index.html'));
   assert.ok(entries.includes('apps/server/web/assets/current.js'));
   assert.ok(entries.includes('CHANGELOG.md'));
-  assert.ok(entries.includes('deploy/install.sh'));
+  for (const name of [
+    'README.md',
+    'NOTICE',
+    'LICENSE',
+    'deploy/manage.sh',
+    'deploy/docker/Dockerfile',
+  ])
+    assert.ok(entries.includes(name));
+  assert.ok(!entries.includes('deploy/install.sh'));
   assert.ok(entries.includes('packages/i18n/src/index.ts'));
   assert.ok(!entries.some((entry) => /node_modules|\.env|private-test|desktop\/dist/.test(entry)));
   assert.equal(

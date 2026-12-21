@@ -62,7 +62,7 @@ async function fixture(t, stepMs = 2) {
     await server.close();
     rmSync(directory, { recursive: true, force: true });
   });
-  // A connection of this computer as ccdt makes it, straight to the service: no execution channel is needed for a
+  // A connection of this computer as cxdt makes it, straight to the service: no execution channel is needed for a
   // simulated run.
   async function connect() {
     const service = new Service();
@@ -116,7 +116,7 @@ test('a connection signs in with a token that comes later, and fails with one th
   await assert.rejects(unread.open(Promise.reject(new Error('读不到')), randomUUID()), /读不到/);
 });
 
-test('ccdt -p starts a session of this directory, waits for the turn and prints the reply', async (t) => {
+test('cxdt -p starts a session of this directory, waits for the turn and prints the reply', async (t) => {
   const f = await fixture(t);
   const a = f.run();
   assert.equal(await printTask(a.context, { 'output-format': 'json' }, '看一下项目'), EXIT.done);
@@ -153,7 +153,7 @@ test('ccdt -p starts a session of this directory, waits for the turn and prints 
   const d = f.run();
   assert.equal(await printTask(d.context, { bg: true }, '后台做'), EXIT.done);
   assert.match(d.out[0], /^[0-9a-f-]{36}$/);
-  assert.match(d.err.join('\n'), /ccdt wait/);
+  assert.match(d.err.join('\n'), /cxdt wait/);
 });
 
 test('a tool approval stops the wait for the caller, whose approval goes on to the next stop', async (t) => {
@@ -171,8 +171,8 @@ test('a tool approval stops the wait for the caller, whose approval goes on to t
     { kind: 'tool', tool: 'PowerShell', input: 'Get-Location' },
   );
   // What to do next is said in words.
-  assert.match(next(stopped), /批准：ccdt approve \S+；拒绝：ccdt deny/);
-  assert.match(next(stopped), /回复后 ccdt 接着等/);
+  assert.match(next(stopped), /批准：cxdt approve \S+；拒绝：cxdt deny/);
+  assert.match(next(stopped), /回复后 cxdt 接着等/);
   const seen = f.run();
   assert.equal(await status(seen.context, { json: true }, id), EXIT.needsYou);
   assert.equal(seen.json().state, 'awaiting_approval');
@@ -248,7 +248,7 @@ test('a turn is stopped, a wait gives up at its timeout, and logs tell what happ
   const timed = f.run();
   assert.equal(await wait(timed.context, { json: true, timeout: '0.2' }, id), EXIT.running);
   assert.equal(timed.json().state, 'running');
-  assert.match(next(timed.json()), /ccdt tell/);
+  assert.match(next(timed.json()), /cxdt tell/);
   assert.equal(await stop(f.run().context, {}, id), EXIT.done);
   const stopped = f.run();
   assert.equal(await wait(stopped.context, { json: true }, id), EXIT.cancelled);
@@ -536,12 +536,12 @@ test('a queued message is followed by the session as last said, not as an older 
   );
 });
 
-// An ACP client of ccdt acp over a pair of pipes: what it is sent, and its answers to requests for permission.
+// An ACP client of cxdt acp over a pair of pipes: what it is sent, and its answers to requests for permission.
 function acpClient(f, choose, { connect: suppliedConnect, ...extra } = {}) {
   const input = new PassThrough();
   const output = new PassThrough();
   const context = f?.run().context ?? {};
-  // The connections ccdt acp makes, to say to it what the service would.
+  // The connections cxdt acp makes, to say to it what the service would.
   const made = [];
   const serviceRequests = [];
   const { said, elicit, ...rest } = extra;
@@ -625,7 +625,7 @@ async function waitUntil(predicate, timeout = 2000) {
   }
 }
 
-test('ccdt acp: a session of this directory, its reply streamed, and a tool put to the client and allowed', async (t) => {
+test('cxdt acp: a session of this directory, its reply streamed, and a tool put to the client and allowed', async (t) => {
   const f = await fixture(t);
   const asked = [];
   const client = acpClient(f, (params) => {
@@ -692,7 +692,7 @@ test('ccdt acp: a session of this directory, its reply streamed, and a tool put 
   assert.equal(await client.served, 0);
 });
 
-test('ccdt acp: a loaded session replays the newest page of its history', async (t) => {
+test('cxdt acp: a loaded session replays the newest page of its history', async (t) => {
   const f = await fixture(t);
   const client = acpClient(f, () => ({ outcome: 'cancelled' }));
   await client.request('initialize', { protocolVersion: 1 });
@@ -720,7 +720,7 @@ test('ccdt acp: a loaded session replays the newest page of its history', async 
   );
   assert.equal(
     (await loader.request('session/load', { sessionId: 'nope', cwd: here })).error.message,
-    '没有会话 nope：ccdt sessions --all --json 列出全部会话。',
+    '没有会话 nope：cxdt sessions --all --json 列出全部会话。',
   );
   client.end();
   loader.end();
@@ -765,7 +765,7 @@ async function asking(t, elicit, { input, form = true, ...extra } = {}) {
   return { f, client, service, sessionId: result.sessionId, replies, said, forms };
 }
 
-test('ccdt acp: Claude’s questions are a form the client fills in, and the answers go back to Claude', async (t) => {
+test('cxdt acp: Claude’s questions are a form the client fills in, and the answers go back to Claude', async (t) => {
   const { said, forms, replies } = await asking(t, () => ({
     action: 'accept',
     content: { q0: ['界面', '文档'], q1: '现在' },
@@ -775,7 +775,7 @@ test('ccdt acp: Claude’s questions are a form the client fills in, and the ans
   const [{ params }] = forms();
   assert.equal(params.mode, 'form');
   assert.ok(params.toolCallId);
-  assert.equal(params.message, 'Claude 有 2 个问题');
+  assert.equal(params.message, 'Codex 有 2 个问题');
   assert.equal(params._meta['cognition.ai/allowOther'], true);
   assert.deepEqual(params.requestedSchema, {
     type: 'object',
@@ -811,7 +811,7 @@ test('ccdt acp: Claude’s questions are a form the client fills in, and the ans
   });
 });
 
-test('ccdt acp: one question with no options is asked as itself, for words of the user’s own', async (t) => {
+test('cxdt acp: one question with no options is asked as itself, for words of the user’s own', async (t) => {
   const { said, forms } = await asking(
     t,
     () => ({ action: 'accept', content: { q0: '下周再说' } }),
@@ -826,7 +826,7 @@ test('ccdt acp: one question with no options is asked as itself, for words of th
   });
 });
 
-test('ccdt acp: a form declined is a question not answered; one that can’t be used falls back to asking in text', async (t) => {
+test('cxdt acp: a form declined is a question not answered; one that can’t be used falls back to asking in text', async (t) => {
   const declined = await asking(t, () => ({ action: 'decline' }));
   await waitUntil(() => declined.said().includes('没有得到回答'));
   assert.equal(declined.replies()[0].allowed, false);
@@ -858,7 +858,7 @@ test('ccdt acp: a form declined is a question not answered; one that can’t be 
   }
 });
 
-test('ccdt acp: a form answered meanwhile in a window, or open when the turn is cancelled, sends nothing', async (t) => {
+test('cxdt acp: a form answered meanwhile in a window, or open when the turn is cancelled, sends nothing', async (t) => {
   let fill;
   const answered = await asking(t, () => new Promise((resolve) => (fill = resolve)));
   await waitUntil(() => answered.forms().length);
@@ -901,7 +901,7 @@ test('ccdt acp: a form answered meanwhile in a window, or open when the turn is 
   assert.equal(cancelled.replies().length, 0);
 });
 
-test('ccdt acp: editor MCP servers are registered locally per session, replaced on load, and removed on close and EOF', async (t) => {
+test('cxdt acp: editor MCP servers are registered locally per session, replaced on load, and removed on close and EOF', async (t) => {
   const commands = [];
   const errors = [];
   const registrations = [];
@@ -1031,7 +1031,7 @@ test('ccdt acp: editor MCP servers are registered locally per session, replaced 
   }
 });
 
-test('ccdt acp: a new session offers the models Claude Code last gave in any session, with no run of its own', async (t) => {
+test('cxdt acp: a new session offers the models Claude Code last gave in any session, with no run of its own', async (t) => {
   const f = await fixture(t);
   const earlier = await f.connect();
   const made = await earlier.request({ type: 'session.create', title: '先前', projectPath: here });
@@ -1055,7 +1055,7 @@ test('ccdt acp: a new session offers the models Claude Code last gave in any ses
   await client.served;
 });
 
-test('ccdt acp: the models Claude Code offers are chosen in the client, with how hard the one chosen reasons', async (t) => {
+test('cxdt acp: the models Claude Code offers are chosen in the client, with how hard the one chosen reasons', async (t) => {
   const f = await fixture(t);
   const client = acpClient(f, () => ({ outcome: 'cancelled' }));
   await client.request('initialize', { protocolVersion: 1, clientCapabilities: {} });
@@ -1256,7 +1256,7 @@ test('a prompt is the text of its blocks: files referred to by address, embedded
   );
 });
 
-test('ccdt acp: image prompts are saved locally as quoted paths, expired files are cleared, and image tool results pass back as ACP images', async (t) => {
+test('cxdt acp: image prompts are saved locally as quoted paths, expired files are cleared, and image tool results pass back as ACP images', async (t) => {
   const f = await fixture(t);
   const client = acpClient(f, () => ({ outcome: 'cancelled' }));
   await client.request('initialize', { protocolVersion: 1, clientCapabilities: {} });
@@ -1368,9 +1368,9 @@ test('ccdt acp: image prompts are saved locally as quoted paths, expired files a
   await Promise.all([client.served, loader.served]);
 });
 
-// A picture is a file on the computer ccdt acp runs on. For a session on another computer the message says which
+// A picture is a file on the computer cxdt acp runs on. For a session on another computer the message says which
 // computer it is on, and this one is brought online for Claude to reach it there; for one on this computer, nothing.
-test('ccdt acp: for a session on another computer, a picture says which computer it is on, and this one is reached', async (t) => {
+test('cxdt acp: for a session on another computer, a picture says which computer it is on, and this one is reached', async (t) => {
   const f = await fixture(t);
   const reached = [];
   const client = acpClient(f, () => ({ outcome: 'cancelled' }), {
@@ -1419,7 +1419,7 @@ test('ccdt acp: for a session on another computer, a picture says which computer
 
 // What a message has no room for becomes files as pictures do: the files the editor embedded first, each apart under
 // its own name, so that what the user wrote stays in the message; only what is still too long is written whole.
-test('ccdt acp: a prompt longer than a message writes the files the editor embedded apart, and the rest whole if still too long', async (t) => {
+test('cxdt acp: a prompt longer than a message writes the files the editor embedded apart, and the rest whole if still too long', async (t) => {
   const f = await fixture(t);
   const reached = [];
   const client = acpClient(f, () => ({ outcome: 'cancelled' }), {
@@ -1495,7 +1495,7 @@ test('with -p, -r takes the session it continues, as claude -p’s does; alone i
   assert.deepEqual(printing(['-r', '--all']), ['-r', '--all']);
 });
 
-test('ccdt acp: Claude Code’s task list is the session’s plan, given whole each time it changes; how full the context is, a usage update', async (t) => {
+test('cxdt acp: Claude Code’s task list is the session’s plan, given whole each time it changes; how full the context is, a usage update', async (t) => {
   const f = await fixture(t);
   const client = acpClient(f, () => ({ outcome: 'cancelled' }));
   await client.request('initialize', { protocolVersion: 1, clientCapabilities: {} });
@@ -1540,7 +1540,7 @@ test('ccdt acp: Claude Code’s task list is the session’s plan, given whole e
   await client.served;
 });
 
-// A service running Claude Code, as ccdt acp sees it: `count` says what the service counts once a prompt's turn ends.
+// A service running Claude Code, as cxdt acp sees it: `count` says what the service counts once a prompt's turn ends.
 function counting(f, count, extra = {}) {
   let client;
   let sessionId;
@@ -1601,7 +1601,7 @@ const stats = (messageId, figures) => ({
   ...figures,
 });
 
-test('ccdt acp: the tokens a prompt took come with its answer, and the session’s cost with how full the context is', async (t) => {
+test('cxdt acp: the tokens a prompt took come with its answer, and the session’s cost with how full the context is', async (t) => {
   const f = await fixture(t);
   const metrics = {
     type: 'native.metrics',
@@ -1655,7 +1655,7 @@ test('ccdt acp: the tokens a prompt took come with its answer, and the session�
   await client.served;
 });
 
-test('ccdt acp: a prompt whose figures do not come in time is answered without them', async (t) => {
+test('cxdt acp: a prompt whose figures do not come in time is answered without them', async (t) => {
   const f = await fixture(t);
   const { client, open } = counting(f, () => [], { statsWaitMs: 200 });
   const sessionId = await open();
@@ -1670,7 +1670,7 @@ test('ccdt acp: a prompt whose figures do not come in time is answered without t
   await client.served;
 });
 
-test('ccdt acp: a turn after which the session has cost no more, as after /cost, is answered at once', async (t) => {
+test('cxdt acp: a turn after which the session has cost no more, as after /cost, is answered at once', async (t) => {
   const f = await fixture(t);
   const spent = {
     type: 'native.metrics',
@@ -1708,7 +1708,7 @@ test('ccdt acp: a turn after which the session has cost no more, as after /cost,
   await client.served;
 });
 
-test('ccdt stop closes the terminal of ccdt a session is open in', async () => {
+test('cxdt stop closes the terminal of cxdt a session is open in', async () => {
   const sessionId = randomUUID();
   const terminalId = randomUUID();
   const requests = [];
@@ -1775,7 +1775,7 @@ test('a terminal is followed to where Claude has said what it had to, or it wait
   assert.equal(followed.reply(), '写好了。');
 });
 
-test('ccdt tell types into the terminal a session is open in, and at rest returns once its CLI took it up', async () => {
+test('cxdt tell types into the terminal a session is open in, and at rest returns once its CLI took it up', async () => {
   const sessionId = randomUUID();
   const terminalId = randomUUID();
   const requests = [];
@@ -1826,7 +1826,7 @@ test('ccdt tell types into the terminal a session is open in, and at rest return
   assert.match(err[0], /已追加到正在进行的这一轮/);
 });
 
-test('ccdt tell, tell --queue and -p accept multi-line UTF-8 split across pipe chunks', async () => {
+test('cxdt tell, tell --queue and -p accept multi-line UTF-8 split across pipe chunks', async () => {
   const sessionId = randomUUID();
   const ref = sessionId.slice(0, 8);
   const terminalId = randomUUID();
@@ -1871,7 +1871,7 @@ test('ccdt tell, tell --queue and -p accept multi-line UTF-8 split across pipe c
   assert.deepEqual(requests.pop(), { type: 'message.send', sessionId, text: '单行内容' });
 });
 
-test('ccdt tell rejects missing, empty or oversized input before connecting', async () => {
+test('cxdt tell rejects missing, empty or oversized input before connecting', async () => {
   const run = (input, args = ['abcd']) => commandFor({}, {}, 'tell', args, input);
   const tty = new PassThrough();
   tty.isTTY = true;

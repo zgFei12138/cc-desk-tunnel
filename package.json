@@ -4,7 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "远端原生 agent 与 Windows 本机执行的开发工作区",
+  "description": "CXDT · Codex Desk Tunnel",
   "engines": {
     "node": ">=24 <25"
   },
@@ -16,6 +16,8 @@
     "packages/protocol"
   ],
   "scripts": {
+    "cxdt": "node apps/cli/bin/ccdt.mjs",
+    "test:codex": "node --test scripts/cxdt-probe.mjs",
     "doctor": "node scripts/doctor.mjs",
     "check": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit",

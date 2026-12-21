@@ -7,8 +7,8 @@
     "mine": "Your tabs",
     "new": "New tab",
     "close": "Close tab",
-    "claude": "Claude is working here",
-    "claudeGroup": "Claude's tabs"
+    "claude": "Codex is working here",
+    "claudeGroup": "Codex's tabs"
   },
   "nav": {
     "back": "Back",
@@ -17,10 +17,10 @@
     "stop": "Stop"
   },
   "access": {
-    "title": "Whether Claude may use this site",
-    "allow": "Let Claude use it",
+    "title": "Whether Codex may use this site",
+    "allow": "Let Codex use it",
     "ask": "Ask before use",
-    "block": "Keep Claude out",
+    "block": "Keep Codex out",
     "short": {
       "allow": "Allow",
       "ask": "Ask",
@@ -54,7 +54,7 @@
     "back": "Back",
     "forward": "Forward",
     "reload": "Reload",
-    "pick": "Point it out to Claude"
+    "pick": "Point it out to Codex"
   },
   "dialog": {
     "ok": "OK",
@@ -73,31 +73,31 @@
     "next": "Next"
   },
   "pick": {
-    "start": "Point it out to Claude",
+    "start": "Point it out to Codex",
     "cancel": "Stop picking",
     "reference": "[Page element] {{tag}} \"{{label}}\"\nPage: {{url}}\nSelector: {{selector}}\n"
   },
   "takeover": {
     "take": "Take over",
-    "give": "Hand back to Claude",
-    "mine": "You are in control; Claude is waiting"
+    "give": "Hand back to Codex",
+    "mine": "You are in control; Codex is waiting"
   },
   "status": {
-    "navigate": "Claude is opening {{host}}",
-    "point": "Claude is moving its pointer",
-    "click": "Claude is clicking",
-    "type": "Claude is typing",
-    "read": "Claude is reading the page",
-    "look": "Claude is looking at the page",
-    "run": "Claude is working"
+    "navigate": "Codex is opening {{host}}",
+    "point": "Codex is moving its pointer",
+    "click": "Codex is clicking",
+    "type": "Codex is typing",
+    "read": "Codex is reading the page",
+    "look": "Codex is looking at the page",
+    "run": "Codex is working"
   },
   "prompt": {
-    "ask": "Claude wants to use",
+    "ask": "Codex wants to use",
     "once": "This time",
     "always": "Always allow",
     "deny": "Not this time",
-    "download": "Claude wants to download",
-    "upload": "Claude wants to upload",
+    "download": "Codex wants to download",
+    "upload": "Codex wants to upload",
     "allow": "Allow"
   },
   "handoff": {
@@ -109,7 +109,7 @@
     "crashed": "This page crashed"
   },
   "start": {
-    "try": "Try asking Claude",
+    "try": "Try asking Codex",
     "prompt": {
       "read": "Open news.ycombinator.com in the browser and tell me the top five stories",
       "test": "Open the page I am developing locally in the browser, try its main features and tell me what is broken"
@@ -147,7 +147,7 @@
     }
   },
   "sites": {
-    "agent": "Let Claude use the browser",
+    "agent": "Let Codex use the browser",
     "default": "New sites",
     "filter": "Filter sites",
     "empty": "No sites yet",
@@ -155,7 +155,7 @@
     "clearAll": "Clear all data",
     "clearAllConfirm": "Clear all",
     "imported": "Imported from {{from}}",
-    "usedAt": "Last used by Claude"
+    "usedAt": "Last used by Codex"
   },
   "settings": {
     "scope": "The browser of this service connection, on this computer",
@@ -164,7 +164,7 @@
       "general": "General",
       "data": "Data",
       "downloads": "Downloads",
-      "claude": "What Claude may do",
+      "claude": "What Codex may do",
       "advanced": "Developer"
     },
     "search": "Search engine",
@@ -181,12 +181,12 @@
       "system": "System browser",
       "inside": "Built-in browser"
     },
-    "pickPicture": "Attach a picture when pointing something out to Claude",
-    "pickPictureDetail": "A picture lets Claude see better, and uses more of your plan",
+    "pickPicture": "Attach a picture when pointing something out to Codex",
+    "pickPictureDetail": "A picture lets Codex see better, and uses more of your plan",
     "import": "Import",
     "importDetail": "Brought over from Chrome, site by site",
-    "sitesDetail_one": "{{count}} site: what it keeps here, and whether Claude may use it",
-    "sitesDetail_other": "{{count}} sites: what each keeps here, and whether Claude may use it",
+    "sitesDetail_one": "{{count}} site: what it keeps here, and whether Codex may use it",
+    "sitesDetail_other": "{{count}} sites: what each keeps here, and whether Codex may use it",
     "manage": "Manage",
     "clear": "Clear browsing data",
     "clearDetail": "History, site data, the cache, HTTP authentication sign-ins and the list of downloads",
@@ -195,7 +195,7 @@
     "change": "Change",
     "downloadAsk": "Ask where to save each download",
     "newSites": "New sites",
-    "newSitesDetail": "The first time Claude wants to use a site",
+    "newSitesDetail": "The first time Codex wants to use a site",
     "local": "Allow local addresses",
     "localDetail": "Pages on localhost and 127.0.0.1 are not asked about",
     "agentDownloads": "Downloading files",
@@ -204,7 +204,7 @@
     "pagePermissions": "Pages asking for the camera, microphone, location or notifications",
     "pagePermissionsValue": "Always refused",
     "fullProtocol": "Full debugging protocol",
-    "fullProtocolDetail": "Lets Claude’s code read and write every site’s cookies and change the browser’s security switches",
+    "fullProtocolDetail": "Lets Codex’s code read and write every site’s cookies and change the browser’s security switches",
     "risk": "Elevated risk"
   },
   "security": {

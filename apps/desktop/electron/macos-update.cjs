@@ -164,7 +164,7 @@ async function prepareMacUpdate({
       );
       attached = true;
       checkCancellation(signal);
-      const source = join(await realpath(mount), 'CC Desk Tunnel.app');
+      const source = join(await realpath(mount), 'Codex Desk Tunnel.app');
       if (!(await lstat(source)).isDirectory() || (await realpath(source)) !== source)
         throw invalid();
       await execute('/usr/bin/ditto', ['--rsrc', '--extattr', source, staged], { signal });
@@ -333,7 +333,7 @@ function macInstaller({ app, dialog, profile, otherConnections, programArguments
       )
         throw failure('desktop:download.badVersion');
       if (!['arm64', 'x64'].includes(process.arch)) throw failure('desktop:upgrade.unsupported');
-      return { name: `CC-Desk-Tunnel-${version}-mac-${process.arch}.dmg` };
+      return { name: `Codex-Desk-Tunnel-${version}-mac-${process.arch}.dmg` };
     },
     instances: () => applicationProcesses(application),
     async requestQuit(pid) {

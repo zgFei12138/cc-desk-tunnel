@@ -1,5 +1,5 @@
-# The ccdt the desktop client carries, put on the current user's PATH by the client's installer and taken off it by
-# its uninstaller (scripts/windows-installer.nsh). The client is the whole of what ccdt is part of, so its ccdt goes
+# The cxdt the desktop client carries, put on the current user's PATH by the client's installer and taken off it by
+# its uninstaller (scripts/windows-installer.nsh). The client is the whole of what cxdt is part of, so its cxdt goes
 # ahead of one installed on its own (apps/cli/install/install.ps1), which is left in place; elsewhere it goes last.
 # The PATH is edited as the registry holds it, with the variables it names left unexpanded, and the programs that
 # are running are told of the change. `Key`: where the PATH is, for a test.
@@ -7,7 +7,7 @@ param(
   [Parameter(Mandatory)][string]$Directory,
   [switch]$Remove,
   [string]$Key = 'HKCU:\Environment',
-  [string]$Alone = (Join-Path $env:LOCALAPPDATA 'Programs\ccdt')
+  [string]$Alone = (Join-Path $env:LOCALAPPDATA 'Programs\cxdt')
 )
 $ErrorActionPreference = 'Stop'
 $same = { param($entry, $folder) [Environment]::ExpandEnvironmentVariables($entry).TrimEnd('\') -eq $folder.TrimEnd('\') }

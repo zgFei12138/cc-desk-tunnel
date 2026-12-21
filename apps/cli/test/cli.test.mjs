@@ -32,20 +32,20 @@ import { ccdtProcess } from './fixtures/ccdt.mjs';
 
 test('settings live where each system keeps them, beside the desktop client’s', () => {
   assert.deepEqual(directories({ APPDATA: 'C:\\A' }, 'win32', 'C:\\H'), {
-    cli: join('C:\\A', 'ccdt'),
-    desktop: join('C:\\A', 'CC Desk Tunnel'),
+    cli: join('C:\\A', 'cxdt'),
+    desktop: join('C:\\A', 'Codex Desk Tunnel'),
   });
   assert.equal(
     directories({}, 'darwin', '/h').cli,
-    join('/h', 'Library', 'Application Support', 'ccdt'),
+    join('/h', 'Library', 'Application Support', 'cxdt'),
   );
-  assert.equal(directories({}, 'linux', '/h').desktop, join('/h', '.config', 'CC Desk Tunnel'));
-  assert.equal(directories({ CCDT_CONFIG_DIR: '/c' }, 'linux', '/h').cli, '/c');
+  assert.equal(directories({}, 'linux', '/h').desktop, join('/h', '.config', 'Codex Desk Tunnel'));
+  assert.equal(directories({ CXDT_CONFIG_DIR: '/c' }, 'linux', '/h').cli, '/c');
 });
 
-// Agents run several ccdt at once, and each one notes the service it used. On Windows, a file being replaced by one
+// Agents run several cxdt at once, and each one notes the service it used. On Windows, a file being replaced by one
 // process cannot be replaced by another in the same instant.
-test('several ccdt saving their settings at once all succeed and leave whole settings', async (t) => {
+test('several cxdt saving their settings at once all succeed and leave whole settings', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paths = { cli: join(root, 'cli'), desktop: join(root, 'desktop') };
@@ -71,7 +71,7 @@ for (let i = 0; i < 40; i++) new Config(${JSON.stringify(paths)}).use('wss://a/w
   assert.equal(new Config(paths).server().url, 'wss://a/ws');
 });
 
-test('the desktop client’s device ID is the computer’s; without one ccdt keeps its own', (t) => {
+test('the desktop client’s device ID is the computer’s; without one cxdt keeps its own', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-config-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paths = { cli: join(root, 'cli'), desktop: join(root, 'desktop') };
@@ -291,7 +291,7 @@ test('standing by, Enter opens the session again, s picks another, q quits, and 
   assert.equal(f.input.listenerCount('data'), 0);
 });
 
-test('ccdt login offers the services the desktop client signs in to, by their names or addresses, without their tokens', (t) => {
+test('cxdt login offers the services the desktop client signs in to, by their names or addresses, without their tokens', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-logins-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paths = { cli: join(root, 'cli'), desktop: join(root, 'desktop') };
@@ -345,7 +345,7 @@ function signedIn(t) {
     join(paths.desktop, 'shared', 'connections.json'),
     JSON.stringify([{ id: '', name: '公司' }]),
   );
-  // Written by a ccdt before services said when they were last used.
+  // Written by a cxdt before services said when they were last used.
   writeFileSync(
     join(paths.cli, 'config.json'),
     JSON.stringify({
@@ -371,7 +371,7 @@ test('a service is named by its address, the desktop client’s name for it or i
   assert.deepEqual(urls('osaka'), []);
 });
 
-test('the service connected to last is the one used when none is named, whatever another ccdt wrote meanwhile', (t) => {
+test('the service connected to last is the one used when none is named, whatever another cxdt wrote meanwhile', (t) => {
   const paths = signedIn(t);
   const config = new Config(paths);
   assert.equal(config.server().url, 'wss://tokyo.example.net/ws');
@@ -380,7 +380,7 @@ test('the service connected to last is the one used when none is named, whatever
   config.use('wss://tunnel.example.com/ws');
   const read = new Config(paths);
   assert.equal(read.server().url, 'wss://tunnel.example.com/ws');
-  assert.ok(read.find('osaka').length, 'a service another ccdt signed in to meanwhile is kept');
+  assert.ok(read.find('osaka').length, 'a service another cxdt signed in to meanwhile is kept');
   assert.ok(read.find('tunnel')[0].usedAt);
   read.use('wss://tokyo-2.example.net/ws', false);
   const chosen = new Config(paths);
@@ -394,7 +394,7 @@ test('naming a service none or several answer, or choosing one away from a termi
   const ccdt = (...args) =>
     run(args, {
       env: {
-        CCDT_CONFIG_DIR: paths.cli,
+        CXDT_CONFIG_DIR: paths.cli,
         APPDATA: join(paths.desktop, '..'),
         CC_DESK_TUNNEL_SERVICE: '',
       },
@@ -415,7 +415,7 @@ test('upgrading with no service saved says to log in, rather than failing inside
     const result = spawnSync(process.execPath, ['apps/cli/bin/ccdt.mjs', 'upgrade'], {
       encoding: 'utf8',
       input: '',
-      env: { ...process.env, CCDT_CONFIG_DIR: join(root, 'cli'), APPDATA: join(root, 'appdata') },
+      env: { ...process.env, CXDT_CONFIG_DIR: join(root, 'cli'), APPDATA: join(root, 'appdata') },
     });
     assert.equal(result.status, 1);
     assert.match(result.stderr + result.stdout, /还没有登录服务端/);
@@ -432,7 +432,7 @@ test('a token handed over by the desktop client is saved without connecting to c
     const ccdt = (args, input = '') =>
       run(args, {
         input,
-        env: { CCDT_CONFIG_DIR: join(root, 'cli'), APPDATA: join(root, 'appdata') },
+        env: { CXDT_CONFIG_DIR: join(root, 'cli'), APPDATA: join(root, 'appdata') },
       });
     // An address that resolves nowhere: connecting to it could only fail.
     const login = await ccdt(
@@ -494,7 +494,7 @@ test(
     const stored = protect('wss://a.test/ws', 'token-2', 'linux');
     assert.deepEqual(stored, { store: 'secret-service' });
     assert.equal(reveal('wss://a.test/ws', stored), 'token-2');
-    // Read without holding ccdt up, the same.
+    // Read without holding cxdt up, the same.
     assert.equal(await revealLater('wss://a.test/ws', stored), 'token-2');
     assert.equal(
       await revealLater('wss://a.test/ws', { store: 'file', data: 'token-3' }),
@@ -511,16 +511,16 @@ test('a list entry is cut to the terminal, Chinese taking two columns and colour
   assert.equal(fit('ab\x1b[2mcdef\x1b[0m', 5), 'ab\x1b[2mcd\x1b[0m…');
 });
 
-test('each system has the ccdt package of its own name on the release page', () => {
-  assert.equal(packageName('0.3.9', 'win32-x64'), 'ccdt-0.3.9-windows-x64.zip');
-  assert.equal(packageName('0.3.9', 'darwin-arm64'), 'ccdt-0.3.9-mac-arm64.tar.gz');
-  assert.equal(packageName('0.3.9', 'linux-arm64'), 'ccdt-0.3.9-linux-arm64.tar.gz');
+test('each system has the cxdt package of its own name on the release page', () => {
+  assert.equal(packageName('0.3.9', 'win32-x64'), 'cxdt-0.3.9-windows-x64.zip');
+  assert.equal(packageName('0.3.9', 'darwin-arm64'), 'cxdt-0.3.9-mac-arm64.tar.gz');
+  assert.equal(packageName('0.3.9', 'linux-arm64'), 'cxdt-0.3.9-linux-arm64.tar.gz');
   assert.equal(packageName('0.3.9', 'win32-arm64'), undefined);
 });
 
 test("a downloaded package is used only when it matches the release's checksum", async () => {
   const body = Buffer.from('package');
-  const name = 'ccdt-0.3.9-linux-x64.tar.gz';
+  const name = 'cxdt-0.3.9-linux-x64.tar.gz';
   const sum = createHash('sha256').update(body).digest('hex');
   const asked = [];
   const release =
@@ -558,39 +558,39 @@ test('the package is put in place by the install script it carries', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-upgrade-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const marker = join(root, 'installed');
-  mkdirSync(join(root, 'ccdt'));
+  mkdirSync(join(root, 'cxdt'));
   const windows = process.platform === 'win32';
   const tar = windows
     ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe')
     : 'tar';
-  const name = windows ? 'ccdt.zip' : 'ccdt.tar.gz';
+  const name = windows ? 'cxdt.zip' : 'cxdt.tar.gz';
   // A stand-in for the script, which tells how it was run.
   if (windows)
     writeFileSync(
-      join(root, 'ccdt', 'install.ps1'),
+      join(root, 'cxdt', 'install.ps1'),
       `Set-Content -LiteralPath '${marker.replaceAll("'", "''")}' -Value ran`,
     );
   else {
-    writeFileSync(join(root, 'ccdt', 'install.sh'), `#!/bin/sh\necho ran > '${marker}'\n`);
-    chmodSync(join(root, 'ccdt', 'install.sh'), 0o755);
+    writeFileSync(join(root, 'cxdt', 'install.sh'), `#!/bin/sh\necho ran > '${marker}'\n`);
+    chmodSync(join(root, 'cxdt', 'install.sh'), 0o755);
   }
   execFileSync(
     tar,
     windows
-      ? ['-a', '-cf', join(root, name), '-C', root, 'ccdt']
-      : ['-czf', join(root, name), '-C', root, 'ccdt'],
+      ? ['-a', '-cf', join(root, name), '-C', root, 'cxdt']
+      : ['-czf', join(root, name), '-C', root, 'cxdt'],
   );
   install({ name, body: readFileSync(join(root, name)) });
   assert.equal(readFileSync(marker, 'utf8').trim(), 'ran');
   // A script that fails says so.
-  if (windows) writeFileSync(join(root, 'ccdt', 'install.ps1'), "throw 'in use'");
-  else writeFileSync(join(root, 'ccdt', 'install.sh'), "#!/bin/sh\necho 'in use' >&2\nexit 1\n");
+  if (windows) writeFileSync(join(root, 'cxdt', 'install.ps1'), "throw 'in use'");
+  else writeFileSync(join(root, 'cxdt', 'install.sh'), "#!/bin/sh\necho 'in use' >&2\nexit 1\n");
   rmSync(join(root, name));
   execFileSync(
     tar,
     windows
-      ? ['-a', '-cf', join(root, name), '-C', root, 'ccdt']
-      : ['-czf', join(root, name), '-C', root, 'ccdt'],
+      ? ['-a', '-cf', join(root, name), '-C', root, 'cxdt']
+      : ['-czf', join(root, name), '-C', root, 'cxdt'],
   );
   assert.throws(
     () => install({ name, body: readFileSync(join(root, name)) }),
@@ -598,7 +598,7 @@ test('the package is put in place by the install script it carries', (t) => {
   );
 });
 
-test('ccdt’s settings: its own waits, the service’s and Claude Code’s with the desktop client’s words', async (t) => {
+test('cxdt’s settings: its own waits, the service’s and Claude Code’s with the desktop client’s words', async (t) => {
   const root = mkdtempSync(join(tmpdir(), 'ccdt-settings-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const config = new Config({ cli: join(root, 'cli'), desktop: join(root, 'desktop') });
@@ -651,14 +651,14 @@ test('ccdt’s settings: its own waits, the service’s and Claude Code’s with
   assert.throws(() => parse(named('connection.ssh'), '3'), /5–600/);
   assert.throws(() => parse(named('compaction.afterMinutes'), '42'), /可选/);
   assert.throws(() => parse(named('cli.instructions'), 'x'), /\/memory/);
-  // ccdt keeps its waits; the rest goes to the service as the desktop client sends it.
+  // cxdt keeps its waits; the rest goes to the service as the desktop client sends it.
   const requests = [];
   const service = { request: async (command) => (requests.push(command), { type: 'response' }) };
   await save(named('connection.connect'), 30, { config, service });
   await save(named('connection.connect'), null, { config, service });
   await save(named('connection.ready'), 90, { config, service });
   assert.deepEqual(JSON.parse(readFileSync(config.path, 'utf8')).waits, { ready: 90 });
-  // ccdt's language is its own too, the system's until one is chosen, and is taken at once.
+  // cxdt's language is its own too, the system's until one is chosen, and is taken at once.
   assert.equal(shown(named('ccdt.language')), '跟随系统');
   assert.deepEqual(choices(named('ccdt.language')), [
     [null, '跟随系统'],
@@ -670,10 +670,10 @@ test('ccdt’s settings: its own waits, the service’s and Claude Code’s with
   await save(named('ccdt.language'), 'en', { config, service });
   assert.equal(new Config(config.paths).language, 'en');
   assert.equal(shown(entries({ language: 'en' })[0]), 'English');
-  assert.equal(entries()[0].title, 'ccdt language');
+  assert.equal(entries()[0].title, 'cxdt language');
   await save(named('ccdt.language'), null, { config, service });
   assert.equal(JSON.parse(readFileSync(config.path, 'utf8')).language, undefined);
-  assert.equal(entries()[0].title, 'ccdt 的语言');
+  assert.equal(entries()[0].title, 'cxdt 的语言');
   // The compose box is on until switched off, and only off is kept.
   await save(named('ccdt.compose'), parse(named('ccdt.compose'), 'off'), { config, service });
   assert.equal(new Config(config.paths).compose, false);
@@ -717,7 +717,7 @@ test('ccdt’s settings: its own waits, the service’s and Claude Code’s with
   );
 });
 
-test('ccdt offers the shell Claude should prefer on Windows, Git Bash once the computer has it', async () => {
+test('cxdt offers the shell Claude should prefer on Windows, Git Bash once the computer has it', async () => {
   const here = { id: 'x', name: 'pc', ready: true, shells: ['pwsh', 'bash'] };
   const shell = (device) =>
     entries({ here: device }).find((entry) => entry.name === 'device.shell');
@@ -795,7 +795,7 @@ async function online(connect) {
   return { said, marked, watched, stop: () => stop(), done };
 }
 
-test('ccdt online stays online without a terminal, signing in again after a loss until it is stopped', async () => {
+test('cxdt online stays online without a terminal, signing in again after a loss until it is stopped', async () => {
   const given = [standIn(), standIn()];
   const asked = [];
   const run = await online(async (again) => {
@@ -805,7 +805,7 @@ test('ccdt online stays online without a terminal, signing in again after a loss
     return given[asked.length === 1 ? 0 : 1];
   });
   await settle();
-  const here = /^T 已在线：Claude 可以在这台电脑（.+）上执行命令。$/;
+  const here = /^T 已在线：Codex 可以在这台电脑（.+）上执行命令。$/;
   assert.match(run.said[0], here);
   given[0].drop();
   await settle();
@@ -817,11 +817,11 @@ test('ccdt online stays online without a terminal, signing in again after a loss
   assert.equal(await run.done, 0);
   assert.equal(given[1].ended, true);
   assert.equal(run.said.length, 3);
-  // Said online while it was, for the windows of ccdt to use its channel.
+  // Said online while it was, for the windows of cxdt to use its channel.
   assert.deepEqual(run.marked, [true, false, true, false]);
 });
 
-test('ccdt online ends on a refused token, and where the channel does not get ready', async () => {
+test('cxdt online ends on a refused token, and where the channel does not get ready', async () => {
   const lost = standIn();
   const refused = await online(async (again) => {
     if (!again) return lost;
@@ -836,7 +836,7 @@ test('ccdt online ends on a refused token, and where the channel does not get re
   assert.equal(stuck.ended, true);
 });
 
-test('ccdt online leaves the commands to the desktop client while it carries them, and takes them over after', async () => {
+test('cxdt online leaves the commands to the desktop client while it carries them, and takes them over after', async () => {
   const desktop = standIn(true, false);
   const own = standIn();
   const asked = [];
@@ -849,7 +849,7 @@ test('ccdt online leaves the commands to the desktop client while it carries the
     run.said[0],
     'T 已在线（' + hostname() + '）：命令经桌面客户端执行，它断开后由这里接管。',
   );
-  // Not said online for the windows of ccdt: they find the desktop client's channel themselves.
+  // Not said online for the windows of cxdt: they find the desktop client's channel themselves.
   assert.deepEqual(run.marked, []);
   assert.deepEqual(run.watched, [desktop]);
   // The desktop client went: the watch lets the connection go, and it is signed in again at once with a channel.
@@ -866,7 +866,7 @@ test('ccdt online leaves the commands to the desktop client while it carries the
   assert.deepEqual(run.watched, [desktop, 'unwatched']);
   run.stop();
   assert.equal(await run.done, 0);
-  // Where the desktop client's channel is not up after all, ccdt online opens its own at once.
+  // Where the desktop client's channel is not up after all, cxdt online opens its own at once.
   const unready = standIn(false, false);
   const asked2 = [];
   const late = await online(async (again, mine) => {
@@ -884,7 +884,7 @@ test('ccdt online leaves the commands to the desktop client while it carries the
   assert.equal(await late.done, 0);
 });
 
-test('ccdt sees the execution channel of a desktop client of this computer, for the same service alone', async (t) => {
+test('cxdt sees the execution channel of a desktop client of this computer, for the same service alone', async (t) => {
   const { desktopCarries } = await import('../src/online.mjs');
   const connections = createRequire(import.meta.url)('../../desktop/electron/connections.cjs');
   const base = mkdtempSync(join(tmpdir(), 'ccdt-desktop-'));
@@ -915,7 +915,7 @@ test('ccdt sees the execution channel of a desktop client of this computer, for 
   assert.equal(desktopCarries(base, url), false);
 });
 
-test('a window of ccdt uses the channel of ccdt online while that runs, for the same service alone', async (t) => {
+test('a window of cxdt uses the channel of cxdt online while that runs, for the same service alone', async (t) => {
   const { markOnline, onlineAt } = await import('../src/online.mjs');
   const directory = mkdtempSync(join(tmpdir(), 'ccdt-online-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
@@ -994,7 +994,7 @@ test('target follows CC_DESK_TUNNEL_SERVICE when signed in, keeps --server/-s hi
   // Unsigned-in CC_DESK_TUNNEL_SERVICE fails directly without falling back to current.
   await assert.rejects(
     target(config, {}, { CC_DESK_TUNNEL_SERVICE: 'wss://osaka.example.net/ws' }),
-    /ccdt 没有登录 osaka\.example\.net：用 --server 指定要用的服务端/,
+    /cxdt 没有登录 osaka\.example\.net：用 --server 指定要用的服务端/,
   );
 
   // When the desktop client has a name for the unsigned-in caller service, the error uses that name.
@@ -1012,11 +1012,11 @@ test('target follows CC_DESK_TUNNEL_SERVICE when signed in, keeps --server/-s hi
   );
   await assert.rejects(
     target(config, {}, { CC_DESK_TUNNEL_SERVICE: 'wss://osaka.example.net/ws' }),
-    /ccdt 没有登录 大阪：用 --server 指定要用的服务端/,
+    /cxdt 没有登录 大阪：用 --server 指定要用的服务端/,
   );
 });
 
-test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respects --server, and fails when caller is not signed in', async (t) => {
+test('cxdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respects --server, and fails when caller is not signed in', async (t) => {
   const { X509Certificate, randomUUID } = await import('node:crypto');
   const { once } = await import('node:events');
   const { createServer: createHttpsServer } = await import('node:https');
@@ -1074,7 +1074,7 @@ test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respe
   const root = mkdtempSync(join(tmpdir(), 'ccdt-follow-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paths = directories(
-    { APPDATA: root, XDG_CONFIG_HOME: root, CCDT_CONFIG_DIR: join(root, 'ccdt') },
+    { APPDATA: root, XDG_CONFIG_HOME: root, CXDT_CONFIG_DIR: join(root, 'cxdt') },
     process.platform,
     root,
   );
@@ -1116,7 +1116,7 @@ test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respe
         XDG_CONFIG_HOME: root,
         HOME: root,
         USERPROFILE: root,
-        CCDT_CONFIG_DIR: paths.cli,
+        CXDT_CONFIG_DIR: paths.cli,
         CC_DESK_TUNNEL_SERVICE: '',
         ...extraEnv,
       },
@@ -1171,7 +1171,7 @@ test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respe
   assert.equal(unlogged.stdout, '');
   assert.match(
     unlogged.stderr,
-    /ccdt 没有登录 unlogged\.example\.net：用 --server 指定要用的服务端/,
+    /cxdt 没有登录 unlogged\.example\.net：用 --server 指定要用的服务端/,
   );
   assert.equal(serverA.hits.length, hitsABefore);
   assert.equal(serverB.hits.length, hitsBBefore);
@@ -1185,7 +1185,7 @@ test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respe
   assert.equal(unloggedAgent.stdout, '');
   assert.match(
     unloggedAgent.stderr,
-    /ccdt 没有登录 unlogged\.example\.net：用 --server 指定要用的服务端/,
+    /cxdt 没有登录 unlogged\.example\.net：用 --server 指定要用的服务端/,
   );
   assert.equal(serverA.hits.length, hitsABefore);
   assert.equal(serverB.hits.length, hitsBBefore);
@@ -1207,7 +1207,7 @@ test('ccdt bin follows CC_DESK_TUNNEL_SERVICE without overwriting current, respe
   assert.equal(savedCurrent(), serverB.url);
 });
 
-test('ccdt installs, chooses and uninstalls the custom Claude Code, waiting for the service as the desktop client does', async () => {
+test('cxdt installs, chooses and uninstalls the custom Claude Code, waiting for the service as the desktop client does', async () => {
   const state = (change = {}) => ({
     type: 'claude.versions',
     available: true,

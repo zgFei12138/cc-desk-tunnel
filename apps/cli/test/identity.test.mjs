@@ -5,7 +5,7 @@ import { badge, markOf, titler } from '../src/identity.mjs';
 test('the title the CLI sets gets the service’s name in front, and nothing else is touched', () => {
   const title = titler('M2-开发');
   assert.equal(title('\x1b]0;✳ 修复登录页\x07正文'), '\x1b]0;M2-开发 · ✳ 修复登录页\x07正文');
-  assert.equal(title('\x1b]2;Claude Code\x1b\\'), '\x1b]2;M2-开发 · Claude Code\x1b\\');
+  assert.equal(title('\x1b]2;Codex\x1b\\'), '\x1b]2;M2-开发 · Codex\x1b\\');
   assert.equal(title('\x1b]0;\x07'), '\x1b]0;M2-开发\x07');
   // Other sequences, a link among them, pass as they came.
   const link = '\x1b]8;;https://example.com\x07链接\x1b]8;;\x07\x1b[31m红\x1b[0m';

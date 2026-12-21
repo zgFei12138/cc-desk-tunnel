@@ -29,3 +29,10 @@ This source includes work adapted from the following software:
   Google Inc., Apache License, Version 2.0.
 
 npm dependencies are listed in package-lock.json and keep their own licenses.
+
+CXDT (Codex Desk Tunnel) is a modified distribution of CC Desk Tunnel.
+This fork adds a Codex App Server adapter, exclusive client handoff, a
+device execution tool, and revised clients and deployment packages.
+The Codex runtime is installed from @openai/codex (Apache-2.0). The
+original Anthropic SDK is retained for legacy development tests only.
+This project is independent of and is not endorsed by OpenAI.

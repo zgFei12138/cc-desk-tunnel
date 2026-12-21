@@ -49,7 +49,10 @@ async function fixture(t, options = {}) {
     `[127.0.0.1]:${executor.port} ${executor.credentials.hostPublicKey}\n`,
     { mode: 0o600 },
   );
+  // The loopback fixture supplies its own credentials and host key. Ignore machine-specific SSH settings.
   const args = [
+    '-F',
+    'none',
     '-p',
     String(executor.port),
     '-i',

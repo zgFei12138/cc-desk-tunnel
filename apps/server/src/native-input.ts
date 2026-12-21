@@ -59,6 +59,10 @@ export class NativeInput {
       };
     }
   }
+  confirm(id: string) {
+    this.receive(id, true);
+    this.outstanding.delete(id);
+  }
   private receive(id: string, here = false) {
     const pending = this.outstanding.get(id);
     if (!pending || pending.received) return;

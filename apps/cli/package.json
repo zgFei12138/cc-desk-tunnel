@@ -4,9 +4,9 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "ccdt: the official Claude Code terminal of a CC Desk Tunnel service, in your own terminal",
+  "description": "CXDT client for Codex Desk Tunnel",
   "bin": {
-    "ccdt": "bin/ccdt.mjs"
+    "cxdt": "bin/ccdt.mjs"
   },
   "dependencies": {
     "@cc-desk-tunnel/i18n": "0.0.0",

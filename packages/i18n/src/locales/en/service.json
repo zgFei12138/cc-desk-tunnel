@@ -96,7 +96,9 @@
     "deleteRunActive": "Stop the run before deleting the session.",
     "modeRunActive": "End the current run before changing the approval mode.",
     "projectRunActive": "End the current run before changing the project.",
-    "renameRunActive": "End the current run before renaming."
+    "renameRunActive": "End the current run before renaming.",
+    "occupied": "Session in use on another client.",
+    "detached": "Reopen this session."
   },
   "run": {
     "active": "The session is running.",

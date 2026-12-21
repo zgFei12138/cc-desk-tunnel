@@ -29,7 +29,7 @@ function run(base, args, input = noTerminal) {
   }).then((code) => ({ code, said, printed }));
 }
 
-test('ccdt forward adds and turns on only with a person at the terminal; removing and turning off ask nothing', async (t_) => {
+test('cxdt forward adds and turns on only with a person at the terminal; removing and turning off ask nothing', async (t_) => {
   const base = mkdtempSync(join(tmpdir(), 'ccdt-forward-'));
   t_.after(() => rmSync(base, { recursive: true, force: true }));
   // Without a terminal, as Claude over ssh, it is refused and nothing is kept.

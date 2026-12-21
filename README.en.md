@@ -1,3 +1,5 @@
+> This document describes the upstream Claude version. See [CXDT setup](README.md) for the Codex preview.
+
 <div align="center">
 
 <img src="apps/desktop/public/assets/icon-192.png" width="88" alt="CC Desk Tunnel icon">

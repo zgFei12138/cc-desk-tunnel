@@ -399,61 +399,61 @@ test('a damaged list and a shared value that is not there are passed over', (con
   assert.deepEqual(connections.list(base), [{ id: 'abcd1234', name: '好' }]);
 });
 
-test('readCcdtDeviceId resolves ccdt config directories per platform and validates UUIDs', (context) => {
+test('readCcdtDeviceId resolves cxdt config directories per platform and validates UUIDs', (context) => {
   const root = profile(context);
   const ccdtUuid = '11111111-2222-4333-8444-555555555555';
 
   // Windows APPDATA
   const winAppData = join(root, 'win-appdata');
-  mkdirSync(join(winAppData, 'ccdt'), { recursive: true });
-  writeFileSync(join(winAppData, 'ccdt', 'config.json'), JSON.stringify({ deviceId: ccdtUuid }));
+  mkdirSync(join(winAppData, 'cxdt'), { recursive: true });
+  writeFileSync(join(winAppData, 'cxdt', 'config.json'), JSON.stringify({ deviceId: ccdtUuid }));
   assert.equal(
     connections.readCcdtDeviceId({ APPDATA: winAppData }, 'win32', join(root, 'home')),
     ccdtUuid,
   );
 
-  // Explicit CCDT_CONFIG_DIR overrides platform default
-  const customDir = join(root, 'custom-ccdt');
+  // Explicit CXDT_CONFIG_DIR overrides platform default
+  const customDir = join(root, 'custom-cxdt');
   mkdirSync(customDir, { recursive: true });
   const customUuid = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
   writeFileSync(join(customDir, 'config.json'), JSON.stringify({ deviceId: customUuid }));
   assert.equal(
     connections.readCcdtDeviceId(
-      { APPDATA: winAppData, CCDT_CONFIG_DIR: customDir },
+      { APPDATA: winAppData, CXDT_CONFIG_DIR: customDir },
       'win32',
       join(root, 'home'),
     ),
     customUuid,
   );
 
-  // macOS Library/Application Support/ccdt
+  // macOS Library/Application Support/cxdt
   const macHome = join(root, 'mac-home');
-  mkdirSync(join(macHome, 'Library', 'Application Support', 'ccdt'), { recursive: true });
+  mkdirSync(join(macHome, 'Library', 'Application Support', 'cxdt'), { recursive: true });
   writeFileSync(
-    join(macHome, 'Library', 'Application Support', 'ccdt', 'config.json'),
+    join(macHome, 'Library', 'Application Support', 'cxdt', 'config.json'),
     JSON.stringify({ deviceId: ccdtUuid }),
   );
   assert.equal(connections.readCcdtDeviceId({}, 'darwin', macHome), ccdtUuid);
 
   // Linux XDG_CONFIG_HOME and ~/.config fallback
   const xdg = join(root, 'xdg');
-  mkdirSync(join(xdg, 'ccdt'), { recursive: true });
-  writeFileSync(join(xdg, 'ccdt', 'config.json'), JSON.stringify({ deviceId: customUuid }));
+  mkdirSync(join(xdg, 'cxdt'), { recursive: true });
+  writeFileSync(join(xdg, 'cxdt', 'config.json'), JSON.stringify({ deviceId: customUuid }));
   assert.equal(
     connections.readCcdtDeviceId({ XDG_CONFIG_HOME: xdg }, 'linux', join(root, 'linux-home')),
     customUuid,
   );
   assert.equal(
     connections.ccdtConfigDir({}, 'linux', '/home/alice'),
-    join('/home/alice', '.config', 'ccdt'),
+    join('/home/alice', '.config', 'cxdt'),
   );
 
   // Missing or invalid UUID returns null
-  const invalidDir = join(root, 'invalid-ccdt');
+  const invalidDir = join(root, 'invalid-cxdt');
   mkdirSync(invalidDir, { recursive: true });
   writeFileSync(join(invalidDir, 'config.json'), JSON.stringify({ deviceId: 'not-a-uuid' }));
-  assert.equal(connections.readCcdtDeviceId({ CCDT_CONFIG_DIR: invalidDir }), null);
-  assert.equal(connections.readCcdtDeviceId({ CCDT_CONFIG_DIR: join(root, 'absent') }), null);
+  assert.equal(connections.readCcdtDeviceId({ CXDT_CONFIG_DIR: invalidDir }), null);
+  assert.equal(connections.readCcdtDeviceId({ CXDT_CONFIG_DIR: join(root, 'absent') }), null);
 });
 
 test('isPrimaryDesktop picks exactly one live desktop connection process and hands over when it closes', (context) => {

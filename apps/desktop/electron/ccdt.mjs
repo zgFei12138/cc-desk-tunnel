@@ -19,11 +19,11 @@ export function locate(
   if (own && exists(own)) return own;
   const windows = platform === 'win32';
   const installed = windows
-    ? join(env.LOCALAPPDATA ?? join(home, 'AppData', 'Local'), 'Programs', 'ccdt')
+    ? join(env.LOCALAPPDATA ?? join(home, 'AppData', 'Local'), 'Programs', 'cxdt')
     : join(home, '.local', 'bin');
   return [...(env.PATH ?? env.Path ?? '').split(windows ? ';' : delimiter), installed]
     .filter(Boolean)
-    .map((directory) => join(directory, windows ? 'ccdt.cmd' : 'ccdt'))
+    .map((directory) => join(directory, windows ? 'cxdt.cmd' : 'cxdt'))
     .find((file) => exists(file));
 }
 
@@ -64,7 +64,7 @@ export function linkCcdt(
       });
     } catch {}
   const bin = join(home, '.local', 'bin');
-  const link = join(bin, 'ccdt');
+  const link = join(bin, 'cxdt');
   let current;
   try {
     current = fs.lstatSync(link);
@@ -73,9 +73,9 @@ export function linkCcdt(
   if (current) {
     const target = resolve(bin, fs.readlinkSync(link));
     const ccdtPackage = [
-      `${sep}.local${sep}share${sep}ccdt${sep}`,
-      `${sep}resources${sep}ccdt${sep}`,
-    ].some((part) => target.includes(part) && target.endsWith(join('bin', 'ccdt')));
+      `${sep}.local${sep}share${sep}cxdt${sep}`,
+      `${sep}resources${sep}cxdt${sep}`,
+    ].some((part) => target.includes(part) && target.endsWith(join('bin', 'cxdt')));
     if (target !== own && !ccdtPackage && fs.existsSync(target))
       return { linked: false, reason: 'taken', path: link };
   }
@@ -103,7 +103,7 @@ export function linkCcdt(
     try {
       text = fs.readFileSync(rc, 'utf8');
     } catch {}
-    if (!text.includes(line)) fs.appendFileSync(rc, `\n# ccdt\n${line}\n`);
+    if (!text.includes(line)) fs.appendFileSync(rc, `\n# cxdt\n${line}\n`);
   }
   return { linked: true, path: link };
 }
@@ -225,7 +225,7 @@ export async function openSession(
   const system = { platform, env, home, own };
   const ccdt = locate(system);
   if (!ccdt) return { status: 'missing' };
-  const installed = (await run(ccdt, ['--version'], system)).trim().replace(/^ccdt\s+/, '');
+  const installed = (await run(ccdt, ['--version'], system)).trim().replace(/^cxdt\s+/, '');
   if (installed !== version) return { status: 'outdated', installed };
   // The window's token reaches ccdt on its standard input, never on a command line, and is saved there for ccdt to
   // open the session with, and for ccdt run here later. It is in use by this window's connection, so ccdt is not

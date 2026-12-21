@@ -15,6 +15,56 @@ export async function accountCommand(
     return service.account;
   };
   let account = await read({ type: 'account.status' });
+  if (service.adapter === 'codex') {
+    if (action === 'login') {
+      account = await read({ type: 'account.login' });
+      if (!account.login?.userCode) return 1;
+      say(account.login.url + '\n' + account.login.userCode);
+      return await new Promise((resolve) => {
+        const receive = (msg) => {
+          if (msg.type !== 'account.state' || msg.login) return;
+          service.off('message', receive);
+          say(msg.loggedIn ? 'Codex connected' : 'Login cancelled or expired');
+          resolve(msg.loggedIn ? 0 : 1);
+        };
+        service.on('message', receive);
+        service.once('end', () => resolve(1));
+      });
+    }
+    if (action === 'logout' || (action === 'api-key' && args[0] === 'remove')) {
+      await read({ type: 'account.logout' });
+      return 0;
+    }
+    if (!action) {
+      if (json) {
+        out(
+          JSON.stringify({
+            signed_in: account.loggedIn,
+            method: account.authMethod,
+            email: account.email,
+            plan: account.subscriptionType,
+          }) + '\n',
+        );
+        return 0;
+      }
+      say(
+        account.loggedIn
+          ? [account.email, account.authMethod, account.subscriptionType]
+              .filter(Boolean)
+              .join(' · ')
+          : 'cxdt account login',
+      );
+      return 0;
+    }
+    if (action === 'api-key' && !args.length) {
+      const key = (await readSecret('OpenAI API key')).trim();
+      if (!key) return 1;
+      await read({ type: 'account.apiKey', key });
+      return 0;
+    }
+    say('cxdt account [login | logout | api-key]');
+    return 2;
+  }
   if (!action) {
     if (json) {
       out(`${JSON.stringify(described(account))}\n`);

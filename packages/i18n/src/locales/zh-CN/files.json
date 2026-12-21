@@ -105,8 +105,8 @@
   },
   "folders": {
     "work": "会话在服务端的工作目录",
-    "records": "Claude 在服务端记下的：记忆、对话记录",
-    "noRecords": "Claude 还没为这个会话记下东西",
+    "records": "Codex 在服务端记下的：记忆、对话记录",
+    "noRecords": "Codex 还没为这个会话记下东西",
     "none": "这个文件夹不存在"
   },
   "landlock": {

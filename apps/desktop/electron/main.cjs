@@ -20,6 +20,7 @@ const {
 const path = require('node:path');
 const {
   closeSync,
+  mkdirSync,
   existsSync,
   fsyncSync,
   openSync,
@@ -71,7 +72,10 @@ protocol.registerSchemesAsPrivileged([
 // there: the window of that connection, made then with the storage of its own partition, connects in the background
 // while the sign-in window tells how it goes, and is shown once it is connected. A process is one connection's at
 // most: signing in to another one, or signing out, goes on in a new process.
-const base = app.getPath('userData');
+app.setName('Codex Desk Tunnel');
+const base = path.join(app.getPath('appData'), 'Codex Desk Tunnel');
+mkdirSync(base, { recursive: true });
+app.setPath('userData', base);
 // `--quit-connection` asks a connection's process to go the way the user's own "退出" does, through its control
 // pipe (see `listen` in connections.cjs). `--export-token`: see `savedToken`.
 const leaving = process.argv.includes('--quit-connection');
@@ -576,7 +580,7 @@ handle('web:open', async (_event, target) => {
 // Sessions without a project still need a working directory on this computer; they get one under Documents, grouped by
 // day, unless the user chose another folder. Folders used before are remembered: their sessions are still
 // sessions without a project.
-const defaultRoot = () => path.join(app.getPath('documents'), 'CC Desk Tunnel');
+const defaultRoot = () => path.join(app.getPath('documents'), 'Codex Desk Tunnel');
 function workspaceRoots() {
   const saved = readComputer().workspaceRoots;
   const roots = [...(Array.isArray(saved) ? saved : []), defaultRoot()].filter(
@@ -916,8 +920,8 @@ const ownCcdt = () =>
   app.isPackaged
     ? path.join(
         process.resourcesPath,
-        'ccdt',
-        process.platform === 'win32' ? 'ccdt.cmd' : path.join('bin', 'ccdt'),
+        'cxdt',
+        process.platform === 'win32' ? 'cxdt.cmd' : path.join('bin', 'cxdt'),
       )
     : undefined;
 handle('ccdt:open', async (_event, request) => {
@@ -1234,7 +1238,7 @@ handle('app:version', () => app.getVersion());
 handle('release:notes', async (_event, version) => {
   if (!/^\d+\.\d+\.\d+$/.test(String(version))) throw new Error('Unexpected version');
   const response = await net.fetch(
-    `https://api.github.com/repos/sun168567/cc-desk-tunnel/releases/tags/v${version}`,
+    `https://api.github.com/repos/zgFei12138/cc-desk-tunnel/releases/tags/v${version}`,
     { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(15000) },
   );
   if (!response.ok) throw new Error(`GitHub ${response.status}`);
@@ -1255,7 +1259,7 @@ const label = () => {
   return entry ? connections.labelOf(base, entry) : '';
 };
 const several = () => connections.accounts(base).length > 1;
-const titled = () => (label() ? `CC Desk Tunnel · ${label()}` : 'CC Desk Tunnel');
+const titled = () => (label() ? `Codex Desk Tunnel · ${label()}` : 'Codex Desk Tunnel');
 const others = () => connections.list(base).filter((entry) => entry.id !== connectionId);
 const listed = () =>
   connections.accounts(base).map((entry) => ({
@@ -1617,7 +1621,7 @@ function createWindow(partition, { width, height, shown }) {
     minWidth: 380,
     minHeight: 560,
     backgroundColor: windowColours().color,
-    title: partition === 'launcher' ? 'CC Desk Tunnel' : titled(),
+    title: partition === 'launcher' ? 'Codex Desk Tunnel' : titled(),
     // The page draws the title bar; the system adds only its window buttons: over the bar's right end on
     // Windows, at its left end on macOS, where the page leaves them room (see `.titlebar` in style.css).
     titleBarStyle: 'hidden',

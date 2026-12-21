@@ -52,7 +52,12 @@ async function device(t, root) {
   const target = join(root, 'device', 'marker');
   const writes = [];
   // Only the test operation exists. Never interpret the supplied string as a shell command.
-  const server = new ssh2.Server({ hostKeys: [readFileSync(join(root, 'host'))] }, (client) => {
+  const server = markerServer(root, pub, writes, target);
+  carrier.session.on('stream', (stream) => server.injectSocket(accept(stream)));
+  return { target, writes };
+}
+function markerServer(root, pub, writes, target) {
+  return new ssh2.Server({ hostKeys: [readFileSync(join(root, 'host'))] }, (client) => {
     client.on('error', () => {});
     client.on('authentication', (auth) => {
       if (
@@ -67,6 +72,22 @@ async function device(t, root) {
     client.on('ready', () =>
       client.on('session', (open) => {
         open().on('exec', (start, reject, { command }) => {
+          if (command === 'exec "$CC_DESK_TUNNEL_SHELL" -s') {
+            const channel = start();
+            let script = '';
+            channel.on('data', (part) => (script += part));
+            channel.on('end', () => {
+              const probe = script === 'echo CC_DESK_TUNNEL_SSH_READY\n';
+              if (!probe) {
+                writes.push(script);
+                writeFileSync(target, 'written');
+              }
+              channel.write(probe ? 'CC_DESK_TUNNEL_SSH_READY\n' : 'device-ok\n');
+              channel.exit(0);
+              channel.end();
+            });
+            return;
+          }
           if (command !== 'write-marker') return reject();
           const channel = start();
           writes.push(command);
@@ -78,21 +99,21 @@ async function device(t, root) {
       }),
     );
   });
-  carrier.session.on('stream', (stream) => server.injectSocket(accept(stream)));
-  return { target, writes };
 }
 
 // A scripted Responses API peer. The app-server decides how to invoke tools,
 // request approval, persist history and translate model output to UI events.
 async function responses(t) {
   const queue = [];
-  const inputs = [];
+  const inputs = [],
+    catalogs = [];
   const server = createServer(async (req, res) => {
     if (!req.url.endsWith('/responses')) return res.writeHead(404).end();
     let body = '';
     for await (const chunk of req) body += chunk;
     const payload = JSON.parse(body);
     inputs.push(payload.input);
+    catalogs.push(payload.tools?.map((t) => t.name));
     const output = queue.shift();
     if (!output) return res.writeHead(400).end('unexpected request');
     res.writeHead(200, { 'Content-Type': 'text/event-stream' });
@@ -102,21 +123,23 @@ async function responses(t) {
     emit('response.created', { response: { id, status: 'in_progress' } });
     if (output.hold) return;
     const item =
-      output.patch || output.cmd
+      output.patch || output.cmd || output.script
         ? {
             type: 'function_call',
             id: 'fc_' + id,
-            name: 'exec_command',
+            name: output.script ? 'cxdt_exec' : 'exec_command',
             call_id: 'call_' + id,
             arguments: JSON.stringify(
-              output.patch
-                ? { cmd: "apply_patch <<'PATCH'\n" + output.patch + 'PATCH', login: false }
-                : {
-                    cmd: output.cmd,
-                    login: false,
-                    sandbox_permissions: 'require_escalated',
-                    justification: 'Test the isolated CXDT marker device?',
-                  },
+              output.script
+                ? { script: output.script }
+                : output.patch
+                  ? { cmd: "apply_patch <<'PATCH'\n" + output.patch + 'PATCH', login: false }
+                  : {
+                      cmd: output.cmd,
+                      login: false,
+                      sandbox_permissions: 'require_escalated',
+                      justification: 'Test the isolated CXDT marker device?',
+                    },
             ),
           }
         : { type: 'message', id: 'msg_' + id, role: 'assistant', content: [] };
@@ -141,7 +164,12 @@ async function responses(t) {
     server.close();
     server.closeAllConnections();
   });
-  return { queue, inputs, url: 'http://' + loopback + ':' + server.address().port + '/v1' };
+  return {
+    queue,
+    inputs,
+    catalogs,
+    url: 'http://' + loopback + ':' + server.address().port + '/v1',
+  };
 }
 
 function connect(t, options) {
@@ -207,7 +235,10 @@ async function terminal(options, threadId) {
         terminal.write('\x03');
         await delay(250);
         terminal.write('\x03');
-        for (let j = 0; j < 50 && !exited; j++) await delay(100);
+        for (let j = 0; j < 100 && !exited; j++) {
+          if (j === 20 || j === 24) terminal.write('\x03');
+          await delay(100);
+        }
         assert.ok(exited);
         return;
       }
@@ -389,3 +420,232 @@ wire_api = "responses"
   assert.equal(end.params.turn.status, 'interrupted');
   t.diagnostic('fork, steer and interrupt verified');
 });
+
+import { PassThrough } from 'node:stream';
+import { Service } from '../apps/cli/src/connection.mjs';
+import { chat } from '../apps/cli/src/cxdt.mjs';
+import { createProxyServer } from '../apps/server/src/server.ts';
+import { serverMessageSchema, PROTOCOL_VERSION } from '@cc-desk-tunnel/protocol';
+test(
+  'CXDT service: exclusive WebSocket handoff, Codex persistence and SSH',
+  { timeout: 90000 },
+  async (t) => {
+    const root = mkdtempSync(join(tmpdir(), 'cxdt-service-'));
+    const home = join(root, 'home');
+    mkdirSync(home);
+    mkdirSync(join(root, 'tmp'));
+    const { queue, inputs, catalogs, url: base } = await responses(t);
+    writeFileSync(
+      join(home, 'config.toml'),
+      `
+model="gpt-5.4"
+model_provider="fixture"
+check_for_update_on_startup=false
+[model_providers.fixture]
+name="CXDT fixture"
+base_url="${base}"
+wire_api="responses"
+`,
+    );
+    const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
+    const executable = join(root, 'fixture');
+    writeFileSync(
+      executable,
+      `#!/bin/sh
+exec env -i PATH="$PATH" HOME=${quote(home)} CODEX_HOME=${quote(home)} TMPDIR=${quote(join(root, 'tmp'))} ${quote(binary)} "$@"
+`,
+      { mode: 0o700 },
+    );
+    const token = randomUUID();
+    const service = createProxyServer({
+      dataDir: join(root, 'data'),
+      reverseProxy: true,
+      tunnel: {},
+      token,
+      claude: { executable, codex: true },
+      maxRuns: 3,
+      files: false,
+    });
+    const url = (await service.listen(0)).replace('http', 'ws') + '/ws';
+    const sockets = [];
+    let channel;
+    t.after(async () => {
+      channel?.session.destroy();
+      await service.close();
+      for (const socket of sockets) socket.terminate();
+      rmSync(root, { recursive: true, force: true });
+    });
+    async function open(tunnel) {
+      const socket = new WebSocket(url);
+      sockets.push(socket);
+      const events = [];
+      socket.on('message', (raw) =>
+        events.push(serverMessageSchema.parse(JSON.parse(raw.toString()))),
+      );
+      const send = (data) => socket.send(JSON.stringify(data));
+      const take = async (type, check = () => true) => {
+        for (let i = 0; i < 750; i++) {
+          const at = events.findIndex((e) => e.type === type && check(e));
+          if (at >= 0) return events.splice(at, 1)[0];
+          await delay(20);
+        }
+        throw Error(
+          type +
+            ' missing ' +
+            JSON.stringify(events.map((e) => e.event?.payload ?? e.code ?? e.type)).slice(-2000) +
+            ' ' +
+            JSON.stringify(catalogs),
+        );
+      };
+      const request = async (type, data = {}) => {
+        const requestId = randomUUID();
+        send({ type, requestId, ...data });
+        return take('response', (r) => r.requestId === requestId);
+      };
+      await once(socket, 'open');
+      send({
+        type: 'auth',
+        deviceName: 'device',
+        token,
+        protocolVersion: PROTOCOL_VERSION,
+        tunnel,
+      });
+      send({ type: 'device', id: randomUUID(), platform: 'linux' });
+      assert.equal((await take('ready')).adapter, 'codex');
+      return {
+        send,
+        take,
+        request,
+        event: (name, status) =>
+          take(
+            'session.event',
+            (e) => e.event.payload.type === name && (!status || e.event.payload.status === status),
+          ).then((e) => e.event),
+      };
+    }
+    const a = await open(true),
+      b = await open(false);
+    const config = join(home, 'config.toml');
+    const fixture = readFileSync(config, 'utf8');
+    writeFileSync(config, 'check_for_update_on_startup=false\ncli_auth_credentials_store="file"\n');
+    const key = 'sk-test-' + randomUUID();
+    assert.ok((await a.request('account.apiKey', { key })).ok);
+    const account = await a.take('account.state');
+    assert.ok(account.loggedIn, JSON.stringify(account));
+    assert.equal(account.authMethod, 'apiKey');
+    assert.ok(!JSON.stringify(account).includes(key));
+    assert.ok((await b.request('account.status')).ok);
+    assert.equal((await b.take('account.state', (msg) => msg.loggedIn)).authMethod, 'apiKey');
+    assert.ok((await a.request('account.logout')).ok);
+    await a.take('account.state', (msg) => !msg.loggedIn);
+    writeFileSync(config, fixture);
+    const offer = await a.take('tunnel.offer');
+    const carrier = new WebSocket(url);
+    sockets.push(carrier);
+    channel = playDevice(carrier, { ...offer, type: 'tunnel.carrier' });
+    for (const file of ['identity', 'host'])
+      await promisify(execFile)('ssh-keygen', [
+        '-q',
+        '-t',
+        'ed25519',
+        '-N',
+        '',
+        '-f',
+        join(root, file),
+      ]);
+    const writes = [];
+    const ssh = markerServer(
+      root,
+      ssh2.utils.parseKey(readFileSync(join(root, 'identity.pub'))),
+      writes,
+      join(root, 'marker'),
+    );
+    channel.session.on('stream', (stream) => ssh.injectSocket(accept(stream)));
+    await channel.ready;
+    a.send({
+      type: 'tunnel.credentials',
+      connectionId: offer.connectionId,
+      username: 'probe',
+      privateKey: readFileSync(join(root, 'identity'), 'utf8'),
+      hostPublicKey: readFileSync(join(root, 'host.pub'), 'utf8').split(' ').slice(0, 2).join(' '),
+      shells: ['bash'],
+    });
+    await a.take('tunnel.ready');
+    const { sessionId } = await a.request('session.create', {
+      title: 'remote',
+      projectPath: '/project 甲',
+    });
+    assert.ok(sessionId);
+    assert.equal((await b.request('session.subscribe', { sessionId })).code, 'session_occupied');
+    assert.equal((await a.request('session.status', { sessionId })).ok, true);
+    for (const allowed of [false, true]) {
+      const owner = allowed ? b : a;
+      queue.push({ script: 'write-marker' }, { text: allowed ? 'accepted' : 'declined' });
+      const started = await owner.request('message.send', { sessionId, text: 'test ' + allowed });
+      assert.ok(started.ok, JSON.stringify(started));
+      const {
+        runId,
+        payload: { approvalId },
+      } = await owner.event('approval.requested');
+      assert.deepEqual(writes, []);
+      if (!allowed) {
+        assert.ok((await b.request('session.subscribe', { sessionId, takeover: true })).ok);
+        await a.take('session.detached');
+        assert.equal(
+          (await a.request('approval.reply', { sessionId, runId, approvalId, allowed: true })).code,
+          'session_occupied',
+        );
+      }
+      const response = await b.request('approval.reply', { sessionId, runId, approvalId, allowed });
+      assert.ok(response.ok, JSON.stringify(response));
+      await b.event('run.status', 'completed');
+      assert.ok(catalogs.at(-1).includes('cxdt_exec'), JSON.stringify(catalogs));
+      assert.ok(!catalogs.at(-1).includes('exec_command'), JSON.stringify(catalogs));
+      if (!allowed) assert.deepEqual(writes, []);
+    }
+    assert.deepEqual(writes, ["cd -- '/project 甲' || exit 1\nwrite-marker\n"]);
+    assert.match(JSON.stringify(inputs.at(-1)), /device-ok/);
+    assert.match(JSON.stringify(inputs.at(-1)), /declined/);
+    const local = (await a.request('server.session.create', { title: 'local' })).sessionId;
+    assert.ok(local);
+    assert.equal(
+      (await b.request('message.send', { sessionId: local, text: 'blocked' })).code,
+      'session_occupied',
+    );
+    queue.push({ hold: true });
+    assert.ok((await a.request('message.send', { sessionId: local, text: 'interrupt this' })).ok);
+    const started = await a.take(
+      'session.event',
+      (m) => m.event.sessionId === local && m.event.payload.type === 'native.session',
+    );
+    for (let i = 0; i < 250 && queue.length; i++) await delay(20);
+    assert.equal(queue.length, 0);
+    assert.ok(!catalogs.at(-1).includes('cxdt_exec'));
+    assert.ok((await a.request('run.cancel', { sessionId: local, runId: started.event.runId })).ok);
+    await a.event('run.status', 'cancelled');
+    const cli = new Service();
+    cli.bridge = { url, close: () => {} };
+    await cli.open(token, randomUUID());
+    sockets.push(cli.socket);
+    const input = new PassThrough(),
+      output = new PassThrough();
+    let printed = '';
+    output.on('data', (data) => (printed += data));
+    const chatting = chat(cli, sessionId, input, output);
+    await b.take('session.detached');
+    for (let i = 0; i < 250 && !printed.includes('CXDT'); i++) await delay(20);
+    queue.push({ text: 'cli-streaming-reply' });
+    input.write('hello from cli\n');
+    for (let i = 0; i < 750 && !printed.includes('cli-streaming-reply'); i++) await delay(20);
+    assert.match(printed, /cli-streaming-reply/);
+    await delay(250);
+    assert.equal(printed.split('cli-streaming-reply').length, 2);
+    assert.ok((await b.request('session.subscribe', { sessionId, takeover: true })).ok);
+    assert.equal((await chatting).how, 'taken');
+    await cli.close();
+    t.diagnostic('interactive CLI streaming and handoff passed');
+    t.diagnostic(
+      'isolated dummy key, two turns, pinned device SSH, approvals, exclusive handoff, resume and server cancellation passed',
+    );
+  },
+);

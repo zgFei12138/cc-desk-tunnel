@@ -27,7 +27,7 @@ const request = (direct ? https : http).get(
       try {
         const status = JSON.parse(body);
         process.exit(
-          response.statusCode === 200 && status.status === 'ok' && status.adapter === 'claude-code'
+          response.statusCode === 200 && status.status === 'ok' && status.adapter === 'codex'
             ? 0
             : 1,
         );

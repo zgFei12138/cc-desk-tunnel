@@ -143,7 +143,7 @@
     "githubWorking_other": "Download from GitHub and upgrade to {{version}} ({{count}} sessions running)",
     "notes": "What’s new in {{version}}",
     "clientAvailable": "Client upgrade to {{version}} available",
-    "confirmInstall": "Installing {{version}} quits every connection of this app; tasks running on the other connections may be interrupted. Quit ccdt in your terminals first, too. The client restarts once it’s installed. Continue?"
+    "confirmInstall": "Installing {{version}} quits every connection of this app; tasks running on the other connections may be interrupted. Quit cxdt in your terminals first, too. The client restarts once it’s installed. Continue?"
   },
   "reconnect": {
     "body": "The connection to the server dropped and is being restored. Tasks on the server go on, and what happened meanwhile fills in once connected.",

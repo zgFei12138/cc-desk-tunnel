@@ -1,3 +1,4 @@
+import { chat } from './cxdt.mjs';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { hostname } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -54,10 +55,10 @@ const help = () => t('cli:help.main');
 export const agentHelp = () => t('cli:help.agents');
 
 const say = (text) => process.stderr.write(`${text}\n`);
-// `CCDT_LOG` names a file for what the connection did, for finding out why it failed.
+// `CXDT_LOG` names a file for what the connection did, for finding out why it failed.
 const log = (line) => {
-  if (process.env.CCDT_LOG)
-    appendFileSync(process.env.CCDT_LOG, `${new Date().toISOString()} ${line}\n`);
+  if (process.env.CXDT_LOG)
+    appendFileSync(process.env.CXDT_LOG, `${new Date().toISOString()} ${line}\n`);
 };
 const dim = (text) => (process.stderr.isTTY ? `\x1b[2m${text}\x1b[0m` : text);
 const notice = (text) => (process.stderr.isTTY ? `\x1b[33m${text}\x1b[0m` : text);
@@ -215,7 +216,7 @@ export async function target(config, values, env = process.env) {
 // The token, as a promise: reading it back from the system's store takes a while (half a second through DPAPI on
 // Windows), which the connection to the service is made in. A service with no token kept is told at once.
 function credentials(server) {
-  if (process.env.CCDT_TOKEN) return Promise.resolve(process.env.CCDT_TOKEN);
+  if (process.env.CXDT_TOKEN) return Promise.resolve(process.env.CXDT_TOKEN);
   if (!server.token) throw new Error(t('cli:server.noToken'));
   const token = revealLater(server.url, server.token).then((token) => {
     if (!token) throw new Error(t('cli:server.noToken'));
@@ -335,7 +336,7 @@ async function login(config, values, url) {
   }
   const token = values['token-stdin']
     ? await readSecret('')
-    : process.env.CCDT_TOKEN || (await readSecret(t('cli:login.token')));
+    : process.env.CXDT_TOKEN || (await readSecret(t('cli:login.token')));
   // A token the desktop client is connected with right now has been checked: connecting again only to check it
   // would hold up the terminal it is handed over for (see the desktop's ccdt.mjs).
   if (values['no-verify']) say(t('cli:login.done', { url: server.url }));
@@ -767,17 +768,19 @@ async function show(config, values, service, session, fresh) {
           }
         unwatch = service.tunnel ? undefined : shared(service);
         // Standing by, the window is ccdt's again, no longer named as Claude Code named it.
-        if (away && process.stdout.isTTY) process.stdout.write(`\x1b]0;${named('ccdt')}\x07`);
+        if (away && process.stdout.isTTY) process.stdout.write(`\x1b]0;${named('cxdt')}\x07`);
         const opening = !away && open;
         if (!away) open = false;
         result = away
           ? await standby(service, away, dim(t('cli:standby.keys')))
-          : await relay(service, session.id, shown, process.stdin, process.stdout, {
-              name: service.identity?.name,
-              draft,
-              key: config.compose || undefined,
-              open: opening,
-            });
+          : service.adapter === 'codex'
+            ? await chat(service, session.id, process.stdin, process.stdout)
+            : await relay(service, session.id, shown, process.stdin, process.stdout, {
+                name: service.identity?.name,
+                draft,
+                key: config.compose || undefined,
+                open: opening,
+              });
       } catch (error) {
         unwatch?.();
         // The terminal shown before the connection was lost ended meanwhile: the session is someone else's now.
@@ -866,7 +869,7 @@ async function show(config, values, service, session, fresh) {
 // A run from the desktop client, the browser or an agent holds the session; a terminal of ccdt is taken over.
 function busy(service, session) {
   const run = service.sessions.get(session.id)?.activeRun;
-  return !!run && run.surface !== 'terminal';
+  return service.adapter !== 'codex' && !!run && run.surface !== 'terminal';
 }
 
 // One of the sessions of this directory, or of all with --all, chosen from the list: undefined when none is chosen,
@@ -1151,7 +1154,7 @@ export async function main(argv) {
   let service;
   try {
     if (values.help) return (say(values.print ? agentHelp() : help()), 0);
-    if (values.version) return (process.stdout.write(`ccdt ${version}\n`), 0);
+    if (values.version) return (process.stdout.write(`cxdt ${version}\n`), 0);
     // With -p every word is the task, whatever command it happens to name.
     if (values.print) return await agentCommand(config, values, command, rest);
     if (command === 'help') return (say(rest[0] === 'agents' ? agentHelp() : help()), 0);

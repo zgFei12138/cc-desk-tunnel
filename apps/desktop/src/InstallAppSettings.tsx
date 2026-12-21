@@ -4,7 +4,7 @@ import { useT } from './i18n.ts';
 import { Page, Row, Switch } from './ui.tsx';
 
 type Settings = { name: string; label: string; badge: boolean };
-const defaultName = 'CC Desk Tunnel';
+const defaultName = 'Codex Desk Tunnel';
 const storageKey = `web-app:${new URL('./', location.href).pathname}`;
 function read(): Settings {
   let saved: Partial<Settings> = {};

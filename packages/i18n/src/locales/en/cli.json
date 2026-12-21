@@ -1,7 +1,7 @@
 {
   "help": {
-    "main": "ccdt: use the original Claude Code on a CC Desk Tunnel server from your own terminal, sharing sessions with the desktop client.\n\nUsage:\n  ccdt                   Continue this directory’s project’s latest session; start one if there is none\n  ccdt -r                Pick one of this project’s sessions to open (add --all to pick from every session)\n  ccdt new [title]       Start a session in this directory\n  ccdt sessions [--all]  List this project’s sessions; --all lists every session; --json prints JSON\n  ccdt online            Keep this computer online without a terminal, so Claude can run commands and background services here;\n                         reconnects on its own, Ctrl+C ends it. Can run in the background on a headless server\n  ccdt forward           Port forwarding: list; add <port> <address> [name] adds, remove removes, on|off;\n                         adding and turning on need confirming in a terminal\n  ccdt mcp               Local MCP servers: list, get, add|add-json, remove, enable|disable;\n                         same syntax as claude mcp, takes effect at once\n  ccdt memory            This project’s memory: its own, or shared with which projects; --json prints JSON.\n                         link <project> links it to another project’s memory, unlink undoes that,\n                         use <project|default> --session <session> has one session use another project’s\n  ccdt devices           Your computers: name, host name, online or not, the host name Claude reaches it by;\n                         --json prints JSON. rename <computer> <name> names one, rename <computer> alone\n                         gives it its host name back\n  ccdt usage [--here]    Subscription quota and usage figures; --here counts this computer alone\n  ccdt account           Claude account: whether the subscription or an API key is used; api-key adds\n                         or replaces an API key, api-key remove removes it, use subscription|api-key switches;\n                         --json prints JSON\n  ccdt config            View and change settings: pick each with the arrow keys in the terminal\n  ccdt config name [val] View or change one setting, for scripts; the value default restores the default\n  ccdt server            Servers signed in to: pick the one to connect to by default, or sign in to another\n  ccdt login [wss URL]   Sign in to a server; without a URL, pick one saved by the desktop client. --fingerprint\n                         certificate fingerprint, --token-stdin reads the token from standard input, --no-save keeps nothing\n  ccdt logout            Sign out of a server (pick one when signed in to several); the others stay\n  ccdt open <session ID> Open by ID (the first few characters will do), for scripts\n  ccdt upgrade [--yes]   Upgrade the server (asks first; --yes doesn’t), then switch ccdt to the server’s version;\n                         says so when sessions are running, and you can choose to force it (--force doesn’t ask)\n  ccdt upgrade --check   Only check for a new version\n  ccdt --version         The version, which must match the server’s\n\nFor programs and other agents (written like claude -p; see ccdt help agents):\n  ccdt -p \"task\"         Start a session in this directory’s project, send the task, print Claude’s reply when the turn ends\n                         -c continues the latest session, -r <session> a given one, --bg returns once sent,\n                         --queue queues it to go as a turn of its own once those before are done\n  ccdt status <session>  What it’s doing, what it’s waiting for, how far its task list is\n  ccdt tell <session> \"…\"  Add an instruction to the current turn, or queue it with --queue. Also reads piped input\n  ccdt wait <session>    Wait until the turn ends, or Claude waits for an approval or an answer\n  ccdt approve|deny <session>  Approve or deny what Claude is waiting on, then wait until it stops again; ccdt answer <session> \"answer\" answers a question\n  ccdt logs <session>    Recent messages and tool calls\n  ccdt stop <session>    Stop the turn under way; close the terminal of a session open in ccdt\n  ccdt mute|unmute <session>  Mute: no window notifies of the session, no plugin pushes it; unmute undoes it\n  ccdt acp               Run as an ACP (Agent Client Protocol) agent, for Zed, JetBrains, acpx and others\n\nOptions:\n  -s                     Pick the server first, then do the rest, as in ccdt -s -r\n  --server <name>        Name the server: a connection name from the desktop client, a host name or a URL; enough to tell it apart\n  --compose              Start with the compose box open; always: ccdt config ccdt.composeOpen on\n  --no-compose           No compose box this time, its key going to Claude Code; always: ccdt config ccdt.compose off\nWithout -s or --server, ccdt connects to the server it connected to last.\n\nIn the terminal:\n  Ctrl+]                 Open the compose box at the bottom: write a whole message here, without waiting on the network\n                         for each key, while Claude Code goes on above it. Enter sends; the key again closes it. F2 instead:\n                         ccdt config ccdt.compose f2\n\nUse it like a local claude: it runs as long as the window is open and reconnects after a dropped network; quitting Claude Code or closing the window ends it.",
-    "agents": "ccdt for programs and other agents: hand a task to Claude Code on the server and follow it until it’s done.\nThe session is the same one the desktop client shows: its window shows what it’s doing, and you can step in and approve there too.\n\nDispatch (written like claude -p):\n  ccdt -p \"task\" [options]\n    By default starts a session in this directory’s project; -c continues this project’s latest session; -r <session> a given one\n    --bg                    Return the session ID once sent, without waiting for the result\n    --queue                 Put it in the session’s queue: it goes as a turn of its own once the turn under way\n                            (and those queued before) are done, and that turn is the one waited for;\n                            at once if the session is idle and its queue empty\n    --output-format text|json|stream-json   text by default: only Claude’s last reply;\n                            stream-json prints text, thinking, tool calls and results, and status, line by line\n    --permission-mode auto|default|plan|acceptEdits|bypassPermissions\n    --model <model>  --effort low|medium|high|xhigh|max  --title <title>\n    --timeout <seconds>     Wait at most this long; if still running then, return (exit code 6)\n  The task can come from standard input too: echo \"task\" | ccdt -p\n\nFollow up (<session> is the session ID; the first few characters will do):\n  ccdt status <session> [--json]     What it’s doing, what it’s waiting for, how far its task list is\n  ccdt wait <session> [--timeout seconds] [--output-format …]   Wait until the turn ends or needs a person\n  ccdt tell <session> \"more\"          Add an instruction; while Claude is working it joins this turn, to correct course;\n                                      with --queue it waits until this turn is done.\n                                      For multiple lines, use standard input, e.g. cat notes.txt | ccdt tell ab12cd34\n  ccdt approve <session> [--mode auto|acceptEdits|default]   Approve the request; --mode is for plans only\n  ccdt deny <session> [\"feedback\"]    Deny; for a plan, the feedback says how to change it\n  ccdt answer <session> \"answer 1\" [\"answer 2\" …]   Answer Claude’s questions in order; separate multiple choices with commas\n  ccdt logs <session> [--last N] [--json]   The last N (default 20) messages and tool calls\n  ccdt stop <session>                Stop this turn; close the terminal of a session open in ccdt\n  ccdt mute|unmute <session>         Mute or unmute: for dispatched sessions that shouldn’t disturb anyone\n  ccdt sessions [--all] --json       List sessions\n\nLocal MCP (same syntax as claude mcp, non-interactive, takes effect at once):\n  ccdt mcp list [--json] [--server <name>]            List this computer’s MCP servers (secrets redacted)\n  ccdt mcp get <name> [--json] [--server <name>]      Show one server’s config (secrets redacted)\n  ccdt mcp add [options] <name> <cmd|url> [-- args…]  Add: -t stdio|http|sse, -e KEY=VAL, -H \"K: V\", --cwd, --server, --all-services\n  ccdt mcp add-json [--server <name>|--all-services] <name> <json|->  Add from JSON (- reads standard input)\n  ccdt mcp remove <name>                              Remove a server\n  ccdt mcp enable|disable [--server <name>|--all-services] <name>     Toggle a server\n  New servers are for the current service only, and enable/disable change the current service only; --server names a service, --all-services applies to every service.\n\nACP: editors and agents that speak the Agent Client Protocol (Zed, JetBrains, acpx and others) set ccdt acp as the agent command;\nthe session goes in the project of the directory it’s started in.\n\nExit codes: 0 done (or sent with --bg); 2 waiting for an approval, an answer or a choice in a terminal; 3 failed; 4 stopped (also a queued message that did not go: queue paused or withdrawn); 5 can’t connect or not signed in;\n6 still running at --timeout; 1 any other error. The result goes to standard output; what happened and what to do next to standard error.\n\njson result: {\"session_id\",\"state\",\"result\",\"is_error\",\"approval\"?,\"queued\"?}. state is completed, background (the turn ended\nand background tasks are still running; Claude carries on when they finish), awaiting_approval, awaiting_answer, awaiting_terminal (a ccdt terminal waits for a choice),\nfailed, cancelled, running, and with --queue queue_paused (the queue is paused and the message still waits) or withdrawn.\nqueued is what still waits in the session’s queue: {\"count\",\"paused\"}, in ccdt status --json too.\napproval says what it’s waiting for: {\"kind\":\"tool\",\"tool\",\"input\",\"reason\"?}, {\"kind\":\"plan\",\"plan\"}\nor {\"kind\":\"question\",\"questions\":[{\"question\",\"options\",\"multiSelect\"}]}.\n\nApprovals: when Claude asks for approval or asks a question, ccdt -p and ccdt wait stop and leave it to the caller to approve, deny or answer.\nAfter replying, those three commands wait on like ccdt -p, print the result and exit with the same codes, providing this computer’s\nexecution channel while they wait; with --bg they only reply (later commands that run on this computer then need the desktop client or ccdt online open).\nThe desktop client can answer at the same time; whichever answers first counts. To be asked less, dispatch with --permission-mode.\n\nA session open in a ccdt terminal: tell, -p -r and acp type into it as if there (while Claude works, it joins this turn),\nand wait waits until Claude has replied; when the terminal waits for a choice, the state is awaiting_terminal: make it there.\n\nTips:\n- For a long task, run ccdt -p inside your own background task and you’ll know when it ends; or send it with --bg and ccdt wait later.\n- Which computer Claude runs commands on: the session’s, and a new session’s is the one running ccdt.\n  ccdt -p provides this computer’s execution channel while it waits; after --bg, keep the desktop client or ccdt online open.\n- In commands sent from a server to this computer, ccdt uses that server by default (without changing the user’s default); if ccdt isn’t signed in to it, it fails so you can choose one with --server."
+    "main": "CXDT · Codex Desk Tunnel\n\n  cxdt login <wss URL> [--fingerprint SHA256]  Connect using a service token\n  cxdt account login | api-key | logout        Use ChatGPT or an API key, or sign out\n  cxdt online                                   Keep this device online\n  cxdt                                          Resume a session in this directory\n  cxdt new [title]                              Start a session\n  cxdt sessions --all                          List sessions\n  cxdt open <ID>                               Open and take over a session\n  cxdt -p \"task\"                                Send a task and wait for a reply\n  cxdt status <ID> | stop <ID>                 Check or stop a task\n  cxdt config web.enabled on                    Enable Web access\n  cxdt mcp                                      Manage local config only, pending Codex support\n\nUse /yes, /no, /stop and /exit. Only one client controls each session.",
+    "agents": "cxdt for programs and other agents: hand a task to Codex on the server and follow it until it’s done.\nThe session is the same one the desktop client shows: its window shows what it’s doing, and you can step in and approve there too.\n\nDispatch (written like claude -p):\n  cxdt -p \"task\" [options]\n    By default starts a session in this directory’s project; -c continues this project’s latest session; -r <session> a given one\n    --bg                    Return the session ID once sent, without waiting for the result\n    --queue                 Put it in the session’s queue: it goes as a turn of its own once the turn under way\n                            (and those queued before) are done, and that turn is the one waited for;\n                            at once if the session is idle and its queue empty\n    --output-format text|json|stream-json   text by default: only Codex’s last reply;\n                            stream-json prints text, thinking, tool calls and results, and status, line by line\n    --permission-mode auto|default|plan|acceptEdits|bypassPermissions\n    --model <model>  --effort low|medium|high|xhigh|max  --title <title>\n    --timeout <seconds>     Wait at most this long; if still running then, return (exit code 6)\n  The task can come from standard input too: echo \"task\" | cxdt -p\n\nFollow up (<session> is the session ID; the first few characters will do):\n  cxdt status <session> [--json]     What it’s doing, what it’s waiting for, how far its task list is\n  cxdt wait <session> [--timeout seconds] [--output-format …]   Wait until the turn ends or needs a person\n  cxdt tell <session> \"more\"          Add an instruction; while Codex is working it joins this turn, to correct course;\n                                      with --queue it waits until this turn is done.\n                                      For multiple lines, use standard input, e.g. cat notes.txt | cxdt tell ab12cd34\n  cxdt approve <session> [--mode auto|acceptEdits|default]   Approve the request; --mode is for plans only\n  cxdt deny <session> [\"feedback\"]    Deny; for a plan, the feedback says how to change it\n  cxdt answer <session> \"answer 1\" [\"answer 2\" …]   Answer Codex’s questions in order; separate multiple choices with commas\n  cxdt logs <session> [--last N] [--json]   The last N (default 20) messages and tool calls\n  cxdt stop <session>                Stop this turn; close the terminal of a session open in cxdt\n  cxdt mute|unmute <session>         Mute or unmute: for dispatched sessions that shouldn’t disturb anyone\n  cxdt sessions [--all] --json       List sessions\n\nLocal MCP (same syntax as claude mcp, non-interactive, takes effect at once):\n  cxdt mcp list [--json] [--server <name>]            List this computer’s MCP servers (secrets redacted)\n  cxdt mcp get <name> [--json] [--server <name>]      Show one server’s config (secrets redacted)\n  cxdt mcp add [options] <name> <cmd|url> [-- args…]  Add: -t stdio|http|sse, -e KEY=VAL, -H \"K: V\", --cwd, --server, --all-services\n  cxdt mcp add-json [--server <name>|--all-services] <name> <json|->  Add from JSON (- reads standard input)\n  cxdt mcp remove <name>                              Remove a server\n  cxdt mcp enable|disable [--server <name>|--all-services] <name>     Toggle a server\n  New servers are for the current service only, and enable/disable change the current service only; --server names a service, --all-services applies to every service.\n\nACP: editors and agents that speak the Agent Client Protocol (Zed, JetBrains, acpx and others) set cxdt acp as the agent command;\nthe session goes in the project of the directory it’s started in.\n\nExit codes: 0 done (or sent with --bg); 2 waiting for an approval, an answer or a choice in a terminal; 3 failed; 4 stopped (also a queued message that did not go: queue paused or withdrawn); 5 can’t connect or not signed in;\n6 still running at --timeout; 1 any other error. The result goes to standard output; what happened and what to do next to standard error.\n\njson result: {\"session_id\",\"state\",\"result\",\"is_error\",\"approval\"?,\"queued\"?}. state is completed, background (the turn ended\nand background tasks are still running; Codex carries on when they finish), awaiting_approval, awaiting_answer, awaiting_terminal (a cxdt terminal waits for a choice),\nfailed, cancelled, running, and with --queue queue_paused (the queue is paused and the message still waits) or withdrawn.\nqueued is what still waits in the session’s queue: {\"count\",\"paused\"}, in cxdt status --json too.\napproval says what it’s waiting for: {\"kind\":\"tool\",\"tool\",\"input\",\"reason\"?}, {\"kind\":\"plan\",\"plan\"}\nor {\"kind\":\"question\",\"questions\":[{\"question\",\"options\",\"multiSelect\"}]}.\n\nApprovals: when Codex asks for approval or asks a question, cxdt -p and cxdt wait stop and leave it to the caller to approve, deny or answer.\nAfter replying, those three commands wait on like cxdt -p, print the result and exit with the same codes, providing this computer’s\nexecution channel while they wait; with --bg they only reply (later commands that run on this computer then need the desktop client or cxdt online open).\nThe desktop client can answer at the same time; whichever answers first counts. To be asked less, dispatch with --permission-mode.\n\nA session open in a cxdt terminal: tell, -p -r and acp type into it as if there (while Codex works, it joins this turn),\nand wait waits until Codex has replied; when the terminal waits for a choice, the state is awaiting_terminal: make it there.\n\nTips:\n- For a long task, run cxdt -p inside your own background task and you’ll know when it ends; or send it with --bg and cxdt wait later.\n- Which computer Codex runs commands on: the session’s, and a new session’s is the one running cxdt.\n  cxdt -p provides this computer’s execution channel while it waits; after --bg, keep the desktop client or cxdt online open.\n- In commands sent from a server to this computer, cxdt uses that server by default (without changing the user’s default); if cxdt isn’t signed in to it, it fails so you can choose one with --server."
   },
   "cancelled": "Cancelled.",
   "unknownCommand": "No such command: {{command}}",
@@ -10,14 +10,14 @@
     "channelNotReady": "This computer’s execution channel isn’t ready."
   },
   "session": {
-    "idNeeded": "Give a session ID (the first few characters will do): ccdt sessions --json lists this directory’s sessions.",
+    "idNeeded": "Give a session ID (the first few characters will do): cxdt sessions --json lists this directory’s sessions.",
     "ambiguous_one": "{{count}} session starts with {{ref}}; give a few more characters.",
     "ambiguous_other": "{{count}} sessions start with {{ref}}; give a few more characters.",
-    "none": "No session {{ref}}: ccdt sessions --all --json lists every session.",
+    "none": "No session {{ref}}: cxdt sessions --all --json lists every session.",
     "readFailed": "Reading the session failed."
   },
   "online": {
-    "online": "Online: Claude can run commands on this computer ({{host}}).",
+    "online": "Online: Codex can run commands on this computer ({{host}}).",
     "reconnecting": "Disconnected, reconnecting…",
     "byDesktop": "Online ({{host}}): commands run through the desktop client; this takes over when it disconnects.",
     "takingOver": "The desktop client disconnected; taking over the execution channel…",
@@ -29,25 +29,25 @@
     "off": "Port forwarding is off.",
     "ssh": "Execution channel, always on",
     "route": "Server 127.0.0.1:{{port}} → {{target}}",
-    "usage": "Usage: ccdt forward [list]\n       ccdt forward add <server port> <host:port> [name]\n       ccdt forward remove <name|port>\n       ccdt forward on|off",
-    "needsTerminal": "This needs a person to confirm in a terminal; a program cannot do it. For Claude to forward a port, run forward on the server: the user approves it in the desktop client.",
+    "usage": "Usage: cxdt forward [list]\n       cxdt forward add <server port> <host:port> [name]\n       cxdt forward remove <name|port>\n       cxdt forward on|off",
+    "needsTerminal": "This needs a person to confirm in a terminal; a program cannot do it. For Codex to forward a port, run forward on the server: the user approves it in the desktop client.",
     "cancel": "Cancel",
     "add": "Add",
     "addQuestion": "Add a forward: programs on the server reach {{target}}, as this computer does, through 127.0.0.1:{{port}}?",
-    "added": "Added: server 127.0.0.1:{{port}}. The program carrying the execution channel (desktop client or ccdt online) offers it at once.",
-    "addedOff": "Added; takes effect once port forwarding is on (ccdt forward on).",
+    "added": "Added: server 127.0.0.1:{{port}}. The program carrying the execution channel (desktop client or cxdt online) offers it at once.",
+    "addedOff": "Added; takes effect once port forwarding is on (cxdt forward on).",
     "unknown": "No forward is named {{name}}.",
     "removed": "Removed {{name}}.",
     "onQuestion": "Turn port forwarding on? Programs on the server will reach the forwarded addresses through their ports.",
     "turnOn": "Turn on"
   },
   "mcp": {
-    "usage": "Usage: ccdt mcp [list] [--json] [--server <name>]\n       ccdt mcp get <name> [--json] [--server <name>]\n       ccdt mcp add [-t stdio|http|sse] [-e KEY=VALUE]... [-H \"Name: Value\"]... [--cwd <dir>] [--server <name>|--all-services] <name> <command|url> [-- args…]\n       ccdt mcp add-json [--server <name>|--all-services] <name> <json|->\n       ccdt mcp remove <name>\n       ccdt mcp enable|disable [--server <name>|--all-services] <name>\nA new server is for the current service only; enable and disable change the current service only. --server names a service; --all-services applies to every service.",
-    "none": "No local MCP servers configured yet. Run ccdt mcp add to add one.",
+    "usage": "Usage: cxdt mcp [list] [--json] [--server <name>]\n       cxdt mcp get <name> [--json] [--server <name>]\n       cxdt mcp add [-t stdio|http|sse] [-e KEY=VALUE]... [-H \"Name: Value\"]... [--cwd <dir>] [--server <name>|--all-services] <name> <command|url> [-- args…]\n       cxdt mcp add-json [--server <name>|--all-services] <name> <json|->\n       cxdt mcp remove <name>\n       cxdt mcp enable|disable [--server <name>|--all-services] <name>\nA new server is for the current service only; enable and disable change the current service only. --server names a service; --all-services applies to every service.",
+    "none": "No local MCP servers configured yet. Run cxdt mcp add to add one.",
     "disabled": "disabled",
     "enabledState": "enabled",
-    "added": "Added {{name}}. {{scope}} A running desktop client or ccdt online picks it up at once.",
-    "updated": "Updated {{name}}. {{scope}} A running desktop client or ccdt online picks it up at once.",
+    "added": "Added {{name}}. {{scope}} A running desktop client or cxdt online picks it up at once.",
+    "updated": "Updated {{name}}. {{scope}} A running desktop client or cxdt online picks it up at once.",
     "removed": "Removed {{name}}.",
     "enabled": "Enabled {{name}}.",
     "disabledDone": "Disabled {{name}}.",
@@ -58,7 +58,7 @@
     "scopeHereAndOthers_one": "{{service}} and {{count}} other service can use it.",
     "scopeHereAndOthers_other": "{{service}} and {{count}} other services can use it.",
     "scopeElsewhere": "Not for the current service.",
-    "unknown": "No MCP server is named {{name}}. Run ccdt mcp list to see configured servers.",
+    "unknown": "No MCP server is named {{name}}. Run cxdt mcp list to see configured servers.",
     "fieldType": "Type",
     "fieldStatus": "Status",
     "fieldCommand": "Command",
@@ -68,7 +68,7 @@
     "fieldHeaders": "Headers",
     "fieldFile": "Config",
     "fieldError": "Error",
-    "fieldClaudeName": "In Claude",
+    "fieldClaudeName": "In Codex",
     "fieldServices": "Services",
     "noServices": "none",
     "invalidName": "Invalid server name {{name}}: use 1–48 ASCII letters, digits, hyphens or single underscores, starting with a letter or digit (no __).",
@@ -90,19 +90,19 @@
   },
   "picker": {
     "hint": "↑↓ select · Enter open · Esc cancel",
-    "notTty": "Picking a session needs a terminal; you can also use ccdt open <session ID>."
+    "notTty": "Picking a session needs a terminal; you can also use cxdt open <session ID>."
   },
   "upgrade": {
-    "noPackage": "There’s no ccdt package for this system ({{system}}).",
+    "noPackage": "There’s no cxdt package for this system ({{system}}).",
     "downloadFailed": "Downloading {{file}} failed: {{reason}}. If you need a proxy, set HTTPS_PROXY and NODE_USE_ENV_PROXY=1 and try again.",
     "httpFailed": "Downloading {{file}} failed (HTTP {{status}}).",
     "notListed": "The checksums of {{release}} don’t list {{name}}.",
     "badHash": "The downloaded {{name}} failed its checksum and wasn’t installed.",
     "installFailed": "The new version wasn’t installed: {{reason}}",
-    "withWindow": "This ccdt was installed with the desktop client and updates with it: open the desktop client and upgrade to {{version}} when it offers.",
-    "withWindowPage": "This ccdt was installed with the desktop client and updates with it: download desktop client {{version}} from {{page}} and reinstall.",
+    "withWindow": "This cxdt was installed with the desktop client and updates with it: open the desktop client and upgrade to {{version}} when it offers.",
+    "withWindowPage": "This cxdt was installed with the desktop client and updates with it: download desktop client {{version}} from {{page}} and reinstall.",
     "checking": "The server is {{version}}; checking for a new version…",
-    "confirmFirst": "Upgrading the server needs a confirmation: run ccdt upgrade in a terminal, or add --yes.",
+    "confirmFirst": "Upgrading the server needs a confirmation: run cxdt upgrade in a terminal, or add --yes.",
     "question": "The server has a new version {{latest}} (now {{current}}). Upgrading restarts the server; running sessions have to end first.",
     "yes": "Upgrade the server",
     "no": "Don’t upgrade",
@@ -112,21 +112,21 @@
     "declined": "The server wasn’t upgraded.",
     "restarting": "The server was upgraded to {{version}} and is restarting; connect again in about a minute.",
     "current": "The server is already on the latest release, {{version}}.",
-    "same": "ccdt is {{version}}, the same as the server.",
-    "tooOld": "ccdt can’t switch itself to a version before {{first}}: download ccdt {{version}} from {{page}} and run its install script.",
-    "fromSource": "ccdt run from source doesn’t update itself: the server is {{version}}; switch to that version’s source.",
-    "downloading": "Downloading ccdt {{version}}…",
-    "done": "ccdt is now {{version}}.",
-    "othersOld": "Other ccdt windows already open are still the old version; close and reopen them."
+    "same": "cxdt is {{version}}, the same as the server.",
+    "tooOld": "cxdt can’t switch itself to a version before {{first}}: download cxdt {{version}} from {{page}} and run its install script.",
+    "fromSource": "cxdt run from source doesn’t update itself: the server is {{version}}; switch to that version’s source.",
+    "downloading": "Downloading cxdt {{version}}…",
+    "done": "cxdt is now {{version}}.",
+    "othersOld": "Other cxdt windows already open are still the old version; close and reopen them."
   },
   "check": {
     "failed": "Checking for a new version failed: {{reason}}",
     "unknown": "unknown reason",
-    "now": "The server and ccdt are {{version}} now. ",
-    "latest": "The server and ccdt are both {{version}}, the latest release."
+    "now": "The server and cxdt are {{version}} now. ",
+    "latest": "The server and cxdt are both {{version}}, the latest release."
   },
   "update": {
-    "available": "The server has a new version {{version}}: run ccdt upgrade to upgrade the server and ccdt.",
+    "available": "The server has a new version {{version}}: run cxdt upgrade to upgrade the server and cxdt.",
     "manual": "The server has a new version {{version}}: run the install command on the server again to upgrade."
   },
   "when": {
@@ -140,14 +140,14 @@
   },
   "server": {
     "current": "(current)",
-    "noneLogin": "Not signed in to a server yet: run ccdt login first.",
+    "noneLogin": "Not signed in to a server yet: run cxdt login first.",
     "noneFirst": "Not signed in to a server yet; sign in to one first.",
     "ambiguous": "Several servers match {{name}}: {{found, series}}; be more specific.",
-    "unknown": "Never signed in to {{name}}: run ccdt server to see the servers signed in to, or ccdt login to sign in.",
+    "unknown": "Never signed in to {{name}}: run cxdt server to see the servers signed in to, or cxdt login to sign in.",
     "pickNotTty": "Picking a server needs a terminal; you can also name one with --server.",
     "pick": "Connect to which server:",
     "pickHint": "↑↓ select · Enter connect · Esc cancel",
-    "noToken": "No token is saved for this server: run ccdt login to sign in again, or set CCDT_TOKEN.",
+    "noToken": "No token is saved for this server: run cxdt login to sign in again, or set CXDT_TOKEN.",
     "connecting": "Connecting to {{name}}…",
     "none": "Not signed in to a server yet.",
     "list": "Servers signed in to:",
@@ -156,37 +156,37 @@
     "chosen": "From now on, {{name}} is connected to by default.",
     "noneAtAll": "Not signed in to any server.",
     "loggedOut": "Signed out of {{name}}.",
-    "callerNotSignedIn": "ccdt isn’t signed in to {{caller}}; name the service to use with --server."
+    "callerNotSignedIn": "cxdt isn’t signed in to {{caller}}; name the service to use with --server."
   },
   "login": {
     "pick": "Sign in to which server:",
     "signedIn": "(signed in)",
     "other": "Enter another address…",
     "pickHint": "↑↓ select · Enter sign in · Esc cancel",
-    "usage": "Usage: ccdt login <wss URL> [--fingerprint certificate fingerprint]",
+    "usage": "Usage: cxdt login <wss URL> [--fingerprint certificate fingerprint]",
     "fromWindow": "Server: {{name}} ({{url}}, from the desktop client)",
     "address": "Service address (wss://…): ",
     "token": "Service token (the one the desktop client uses; hidden as you type): ",
     "done": "Signed in to {{url}}.",
     "verifying": "Verifying…",
     "doneVersion": "Signed in to {{url}} (server version {{version}}).",
-    "onlineTip": "To keep this computer online without a terminal: ccdt online",
-    "notSaved": "The token wasn’t saved; provide it later with the CCDT_TOKEN environment variable.",
+    "onlineTip": "To keep this computer online without a terminal: cxdt online",
+    "notSaved": "The token wasn’t saved; provide it later with the CXDT_TOKEN environment variable.",
     "savedInFile": "The system has no key service available; the token is kept in {{path}}, readable by this account only."
   },
   "config": {
     "notSignedIn": "Not signed in to a server yet",
     "localOnly": "Can’t reach the server; only this computer’s settings can be changed: {{reason}}",
-    "unknown": "No such setting: {{name}}. Run ccdt config to see them all.",
+    "unknown": "No such setting: {{name}}. Run cxdt config to see them all.",
     "value": "{{title}}: {{value}}",
-    "title": "ccdt settings",
+    "title": "cxdt settings",
     "hint": "↑↓ select · Enter change · Esc quit",
     "choiceHint": "↑↓ select · Enter confirm · Esc back",
     "type": "{{title}} (default restores the default, Esc goes back): ",
     "notSaved": "Not saved: {{reason}}",
     "options": "Options: {{options}}",
     "option": "{{value}} ({{words}})",
-    "howTo": "To change one: ccdt config <name> <value>; the value default restores the default."
+    "howTo": "To change one: cxdt config <name> <value>; the value default restores the default."
   },
   "settings": {
     "on": "On",
@@ -208,16 +208,16 @@
     },
     "instructions": {
       "title": "Global instructions (CLAUDE.md)",
-      "where": "Edit them in Claude Code with /memory, or in the desktop client under “Settings → Global instructions”."
+      "where": "Edit them in Codex with /memory, or in the desktop client under “Settings → Global instructions”."
     },
     "account": {
-      "title": "Claude account",
-      "where": "The subscription: in Claude Code use /login and /logout, or in the desktop client go to “Settings → Account & quota”. An API key: ccdt account."
+      "title": "Codex account",
+      "where": "The subscription: in Codex use /login and /logout, or in the desktop client go to “Settings → Account & quota”. An API key: cxdt account."
     },
     "pending": "Not available here yet",
     "secondsDefault": "{{seconds}} s (default)",
     "seconds": "{{seconds}} s",
-    "notHere": "{{title}} can’t be set in ccdt yet: {{where}}",
+    "notHere": "{{title}} can’t be set in cxdt yet: {{where}}",
     "onOff": "{{title}} can only be on or off.",
     "onOffDefault": "{{title}} can only be on, off or default.",
     "secondsRange": "{{title}} takes a whole number of seconds from {{min}} to {{max}}, or default.",
@@ -225,31 +225,31 @@
     "connectFirst": "Changing the server’s settings needs a connection to it first.",
     "compose": {
       "title": "Compose box key",
-      "detail": "This key opens a box at the bottom of the terminal, and closes it again: a message is written there locally and sent whole with Enter, while Claude Code goes on above it. ccdt keeps the key chosen from Claude Code (Ctrl+] is its shortcut for opening the last artifact again, F2 is none of its shortcuts); off, there is no box and every key goes to Claude Code"
+      "detail": "This key opens a box at the bottom of the terminal, and closes it again: a message is written there locally and sent whole with Enter, while Codex goes on above it. cxdt keeps the key chosen from Codex (Ctrl+] is its shortcut for opening the last artifact again, F2 is none of its shortcuts); off, there is no box and every key goes to Codex"
     },
     "composeOpen": {
       "title": "Start with the compose box open",
-      "detail": "ccdt shows a session’s terminal with the box already open at the bottom, without its key being pressed first; the key still closes and opens it. While the box is open every key goes to it: close it to use Claude Code’s own interface (an approval, an interrupt, a menu). Without effect where the compose box key is off"
+      "detail": "cxdt shows a session’s terminal with the box already open at the bottom, without its key being pressed first; the key still closes and opens it. While the box is open every key goes to it: close it to use Codex’s own interface (an approval, an interrupt, a menu). Without effect where the compose box key is off"
     },
     "language": {
-      "title": "ccdt language",
-      "detail": "The language ccdt writes in; following the system, the one LANG and the like set"
+      "title": "cxdt language",
+      "detail": "The language cxdt writes in; following the system, the one LANG and the like set"
     },
     "claude": {
       "group": "Version",
       "detail": "Bundled {{bundled}}, newest on npm {{latest}}. A version number or latest installs, none uninstalls",
       "words": "{{title}}: a version number (such as 2.1.337), latest or none",
       "installing": "Installing, this takes a few minutes…",
-      "notDone": "Still installing; check later with ccdt config"
+      "notDone": "Still installing; check later with cxdt config"
     }
   },
   "sessions": {
     "device": " ({{name}})",
     "none": "No sessions yet.",
-    "noneHere": "No sessions in this directory yet: run ccdt to start one, or ccdt sessions --all to see them all.",
+    "noneHere": "No sessions in this directory yet: run cxdt to start one, or cxdt sessions --all to see them all.",
     "ambiguous": "Several sessions start with that; give a few more characters.",
     "unknown": "No such session.",
-    "noneToPick": "No sessions in this directory yet: run ccdt to start one, or ccdt -r --all to pick from them all.",
+    "noneToPick": "No sessions in this directory yet: run cxdt to start one, or cxdt -r --all to pick from them all.",
     "pick": "Pick a session:",
     "pickHere": "Pick a session of {{here}}:",
     "muted": "muted"
@@ -270,12 +270,12 @@
     "session": "Session",
     "new": " (new)",
     "busy": "This session is running in the desktop client; open it once this turn ends.",
-    "ended": "Quit. The conversation is kept in this session; run ccdt in this directory to carry on.",
-    "reconnectingTitle": "ccdt: disconnected, reconnecting",
-    "reconnecting": "Disconnected, reconnecting… Claude Code keeps running on the server."
+    "ended": "Quit. The conversation is kept in this session; run cxdt in this directory to carry on.",
+    "reconnectingTitle": "cxdt: disconnected, reconnecting",
+    "reconnecting": "Disconnected, reconnecting… Codex keeps running on the server."
   },
   "compose": {
-    "hint": "ccdt compose · Enter send · {{key}} close · Alt+Enter or Ctrl+J new line · Esc clear",
+    "hint": "cxdt compose · Enter send · {{key}} close · Alt+Enter or Ctrl+J new line · Esc clear",
     "sending": "Sending…",
     "refused": "Not sent: {{reason}}"
   },
@@ -288,65 +288,65 @@
     "reconnecting": "Disconnected, reconnecting…"
   },
   "mismatch": {
-    "question": "This ccdt is {{version}} and the server is {{service}}; both need the same version to connect.",
-    "switch": "Switch ccdt to {{version}}",
-    "upgrade": "Upgrade the server, then switch ccdt to the same version",
+    "question": "This cxdt is {{version}} and the server is {{service}}; both need the same version to connect.",
+    "switch": "Switch cxdt to {{version}}",
+    "upgrade": "Upgrade the server, then switch cxdt to the same version",
     "later": "Not now",
-    "again": "Run ccdt again to carry on.",
-    "howTo": "This ccdt is {{version}} and the server is {{service}}: run ccdt upgrade, or install the ccdt of the server’s version: {{page}}"
+    "again": "Run cxdt again to carry on.",
+    "howTo": "This cxdt is {{version}} and the server is {{service}}: run cxdt upgrade, or install the cxdt of the server’s version: {{page}}"
   },
   "next": {
-    "plan": "Claude has written a plan and is waiting for approval:\n{{plan}}",
-    "approval": "Claude asks for approval: {{tool}} {{input}}",
-    "approvalSafety": "Claude asks for approval (Claude Code safety check): {{tool}} {{input}}",
+    "plan": "Codex has written a plan and is waiting for approval:\n{{plan}}",
+    "approval": "Codex asks for approval: {{tool}} {{input}}",
+    "approvalSafety": "Codex asks for approval (Codex safety check): {{tool}} {{input}}",
     "reason": "Reason: {{reason}}",
     "deadline": "Nobody answering, it is denied in about {{seconds}} s.",
-    "approvePlan": "Approve: ccdt approve {{id}} [--mode auto|acceptEdits|default]; to have it change the plan: ccdt deny {{id}} \"feedback\"",
-    "approveTool": "Approve: ccdt approve {{id}}; deny: ccdt deny {{id}}",
-    "afterReplyOrWindow": "After a reply, ccdt waits until it stops again. You can also handle it in the desktop client.",
-    "asking": "Claude asks:",
+    "approvePlan": "Approve: cxdt approve {{id}} [--mode auto|acceptEdits|default]; to have it change the plan: cxdt deny {{id}} \"feedback\"",
+    "approveTool": "Approve: cxdt approve {{id}}; deny: cxdt deny {{id}}",
+    "afterReplyOrWindow": "After a reply, cxdt waits until it stops again. You can also handle it in the desktop client.",
+    "asking": "Codex asks:",
     "options": " (options: {{options}})",
     "optionsMulti": " (options: {{options}}; several allowed, separated by commas)",
-    "answer": "Answer: ccdt answer {{id}} \"answer to question 1\" [\"answer to question 2\" …]; to not answer: ccdt deny {{id}}",
-    "afterReply": "After a reply, ccdt waits until it stops again.",
-    "background": "This turn has ended; background tasks Claude started are still running, and it carries on when they finish: ccdt wait {{id}} waits until then.",
-    "running": "Still running: ccdt wait {{id}} waits on, ccdt status {{id}} shows progress, ccdt tell {{id}} \"more\" adds an instruction.",
+    "answer": "Answer: cxdt answer {{id}} \"answer to question 1\" [\"answer to question 2\" …]; to not answer: cxdt deny {{id}}",
+    "afterReply": "After a reply, cxdt waits until it stops again.",
+    "background": "This turn has ended; background tasks Codex started are still running, and it carries on when they finish: cxdt wait {{id}} waits until then.",
+    "running": "Still running: cxdt wait {{id}} waits on, cxdt status {{id}} shows progress, cxdt tell {{id}} \"more\" adds an instruction.",
     "failedWith": "The run failed: {{errors}}",
     "errorSeparator": "; ",
     "failed": "The run failed.",
     "cancelled": "The run was stopped.",
-    "terminalWaiting": "The terminal waits for your choice: make it there, then ccdt wait {{id}} waits on.",
-    "queuePaused": "The queue is paused (after a stop, an error or a restart of the service) and this message has not gone: click “Continue” in the desktop client, then ccdt wait {{id}} waits for the result.",
+    "terminalWaiting": "The terminal waits for your choice: make it there, then cxdt wait {{id}} waits on.",
+    "queuePaused": "The queue is paused (after a stop, an error or a restart of the service) and this message has not gone: click “Continue” in the desktop client, then cxdt wait {{id}} waits for the result.",
     "withdrawn": "This queued message was withdrawn or deleted and did not go.",
     "queuedAfter_one": "{{count}} more message waits in the queue and goes next as a turn of its own.",
     "queuedAfter_other": "{{count}} more messages wait in the queue and go next, each as a turn of its own."
   },
   "task": {
-    "uncarried": "Claude runs commands on this computer through its connection: keep the desktop client or ccdt online open.",
-    "reconnecting": "Disconnected, reconnecting… Claude keeps running on the server.",
+    "uncarried": "Codex runs commands on this computer through its connection: keep the desktop client or cxdt online open.",
+    "reconnecting": "Disconnected, reconnecting… Codex keeps running on the server.",
     "badFormat": "--output-format can only be text, json or stream-json.",
     "badTimeout": "--timeout takes seconds, as in --timeout 600.",
-    "noText": "Give the task: ccdt -p \"task\", or pass it on standard input.",
+    "noText": "Give the task: cxdt -p \"task\", or pass it on standard input.",
     "noSession": "No sessions in this directory yet: leave out -c to start one.",
-    "sent": "Sent. ccdt wait {{id}} waits for the result, ccdt status {{id}} shows progress.",
-    "noTell": "Give what to add: ccdt tell <session> \"text\", or pass it on standard input.",
+    "sent": "Sent. cxdt wait {{id}} waits for the result, cxdt status {{id}} shows progress.",
+    "noTell": "Give what to add: cxdt tell <session> \"text\", or pass it on standard input.",
     "pipeTooLong": "Standard input is too long. Split it into messages of up to {{limit}} characters each.",
-    "added": "Added to the turn under way. ccdt wait {{id}} waits for the result.",
-    "told": "Sent. ccdt wait {{id}} waits for the result.",
-    "toTerminal": "Sent to the terminal, as if typed there. ccdt wait {{id}} waits for the result.",
+    "added": "Added to the turn under way. cxdt wait {{id}} waits for the result.",
+    "told": "Sent. cxdt wait {{id}} waits for the result.",
+    "toTerminal": "Sent to the terminal, as if typed there. cxdt wait {{id}} waits for the result.",
     "notRunning": "This session isn’t running.",
     "stopped": "Stopped.",
-    "nothingWaiting": "This session has no request waiting for approval or an answer: ccdt status shows what it’s doing.",
-    "replied": "Replied. ccdt wait {{id}} waits while it carries on.",
-    "askingNotApproval": "Claude is asking a question, not for approval: use ccdt answer {{id}} \"answer\".",
+    "nothingWaiting": "This session has no request waiting for approval or an answer: cxdt status shows what it’s doing.",
+    "replied": "Replied. cxdt wait {{id}} waits while it carries on.",
+    "askingNotApproval": "Codex is asking a question, not for approval: use cxdt answer {{id}} \"answer\".",
     "badMode": "--mode can only be auto, acceptEdits or default.",
-    "approvalNotAsking": "Claude is asking for approval, not a question: use ccdt approve {{id}} or ccdt deny.",
-    "answerCount_one": "Claude asked {{count}} question; give {{count}} answer:",
-    "answerCount_other": "Claude asked {{count}} questions; give {{count}} answers, in order:",
+    "approvalNotAsking": "Codex is asking for approval, not a question: use cxdt approve {{id}} or cxdt deny.",
+    "answerCount_one": "Codex asked {{count}} question; give {{count}} answer:",
+    "answerCount_other": "Codex asked {{count}} questions; give {{count}} answers, in order:",
     "muted": "Muted: no window notifies of it and no plugin pushes it.",
     "unmuted": "Unmuted.",
-    "queued_one": "Queued, number {{count}} in line; it goes as a turn of its own once those before it are done. To wait for its result, queue it with ccdt -p -r {{id}} --queue \"…\".",
-    "queued_other": "Queued, number {{count}} in line; it goes as a turn of its own once those before it are done. To wait for its result, queue it with ccdt -p -r {{id}} --queue \"…\".",
+    "queued_one": "Queued, number {{count}} in line; it goes as a turn of its own once those before it are done. To wait for its result, queue it with cxdt -p -r {{id}} --queue \"…\".",
+    "queued_other": "Queued, number {{count}} in line; it goes as a turn of its own once those before it are done. To wait for its result, queue it with cxdt -p -r {{id}} --queue \"…\".",
     "queuedPaused_one": "Queued, number {{count}} in line, but the queue is paused: click “Continue” in the desktop client.",
     "queuedPaused_other": "Queued, number {{count}} in line, but the queue is paused: click “Continue” in the desktop client."
   },
@@ -358,10 +358,10 @@
       "background": "this turn has ended; background tasks are still running",
       "awaiting_approval": "waiting for approval",
       "awaiting_answer": "waiting for an answer",
-      "terminal": "open in a ccdt terminal"
+      "terminal": "open in a cxdt terminal"
     },
     "latest": "Latest: {{tool}} {{input}}",
-    "reply": "Claude’s last words: {{reply}}",
+    "reply": "Codex’s last words: {{reply}}",
     "tasks": "Task list: {{done}}/{{count}} done",
     "tasksNow": "Task list: {{done}}/{{count}} done; under way: {{now}}",
     "queued_one": "Queue: {{count}} message, sent once the turns before it are done",
@@ -377,7 +377,7 @@
       "title": "Approval mode",
       "auto": {
         "name": "Auto",
-        "detail": "Claude Code decides what needs asking"
+        "detail": "Codex decides what needs asking"
       },
       "default": {
         "name": "Ask every time",
@@ -409,7 +409,7 @@
     "options": " ({{options}})",
     "replyToAnswer": "(Reply to answer.)",
     "question": "Question {{number}}",
-    "questions": "Claude has {{number}} questions",
+    "questions": "Codex has {{number}} questions",
     "plan": {
       "auto": "Approve, run automatically",
       "acceptEdits": "Approve, accept edits",
@@ -439,7 +439,7 @@
     "inputEnded": "Input ended."
   },
   "memory": {
-    "usage": "Usage:\n  ccdt memory                      This project’s memory: its repository, its own or shared with which projects, whether its index is too long; --json prints JSON\n  ccdt memory link [project]       Link this project to another project’s memory; without a project, pick one from a list\n  ccdt memory unlink               Undo it: a memory of its own (a copy of the shared one), no longer shared by repository by itself\n  ccdt memory use <project> --session <session>     Have one session use another project’s memory; default as the project restores the default\n\nA project is a path (a relative one for this computer), a project’s name, or “computer:path”; where it fits more than one, they are listed rather than guessed between.\nChanges take effect from the next run.",
+    "usage": "Usage:\n  cxdt memory                      This project’s memory: its repository, its own or shared with which projects, whether its index is too long; --json prints JSON\n  cxdt memory link [project]       Link this project to another project’s memory; without a project, pick one from a list\n  cxdt memory unlink               Undo it: a memory of its own (a copy of the shared one), no longer shared by repository by itself\n  cxdt memory use <project> --session <session>     Have one session use another project’s memory; default as the project restores the default\n\nA project is a path (a relative one for this computer), a project’s name, or “computer:path”; where it fits more than one, they are listed rather than guessed between.\nChanges take effect from the next run.",
     "unknown": "There is no memory {{action}}.",
     "project": "Project: {{name}}",
     "remote": "Repository: {{remote}}",
@@ -447,38 +447,38 @@
     "alone": "Memory: its own, for this project’s sessions alone.",
     "shared_one": "Memory: shared with this project; what is noted in either, the other’s sessions know:",
     "shared_other": "Memory: shared with these {{count}} projects; what is noted in one, the others’ sessions know:",
-    "hintShared": "Undo: ccdt memory unlink   Link to another project instead: ccdt memory link <project>",
-    "hintAlone": "Link to another project’s memory: ccdt memory link <project>",
-    "notProject": "This folder, {{here}}, is in none of the projects: its sessions use the memory Claude Code keeps for the folder itself. Add it as a project in the desktop client to share or link its memory.",
+    "hintShared": "Undo: cxdt memory unlink   Link to another project instead: cxdt memory link <project>",
+    "hintAlone": "Link to another project’s memory: cxdt memory link <project>",
+    "notProject": "This folder, {{here}}, is in none of the projects: its sessions use the memory Codex keeps for the folder itself. Add it as a project in the desktop client to share or link its memory.",
     "noMatch": "No project “{{ref}}”. Write a path, a project’s name or “computer:path”, such as:",
     "ambiguous": "“{{ref}}” fits more than one project; write it as “computer:path”:",
     "noOthers": "There is no other project to link to.",
-    "targetNeeded": "Say which project to link to: ccdt memory link <path | name | computer:path>. These can be chosen:",
+    "targetNeeded": "Say which project to link to: cxdt memory link <path | name | computer:path>. These can be chosen:",
     "pick": "Link “{{name}}” to the memory of",
     "self": "A project cannot be linked to itself.",
     "linked": "“{{name}}” now shares its memory with {{project}} (linked by hand); what it remembered was merged in and kept where it was. From the next run on.",
     "notShared": "“{{name}}” shares its memory with no other project; there is nothing to undo.",
     "unlinked": "“{{name}}” has a memory of its own again, a copy of the shared one; the same repository no longer shares it by itself. From the next run on.",
-    "sessionNeeded": "Say which session with --session <session ID> (ccdt sessions shows the IDs).",
-    "useNeeded": "Say which project’s memory, or default for the default: ccdt memory use <project|default> --session <session ID>",
+    "sessionNeeded": "Say which session with --session <session ID> (cxdt sessions shows the IDs).",
+    "useNeeded": "Say which project’s memory, or default for the default: cxdt memory use <project|default> --session <session ID>",
     "used": "Session “{{title}}” uses the memory of {{project}} from the next run on.",
     "usedDefault": "Session “{{title}}” uses its default memory again from the next run on.",
-    "sessionShared": "Memory shared with {{projects}} · ccdt memory to see or undo it",
-    "sessionChosen": "Memory of {{project}}, chosen for this session · ccdt memory use default --session {{id}} to undo",
+    "sessionShared": "Memory shared with {{projects}} · cxdt memory to see or undo it",
+    "sessionChosen": "Memory of {{project}}, chosen for this session · cxdt memory use default --session {{id}} to undo",
     "separator": ", "
   },
   "devices": {
-    "usage": "Usage:\n  ccdt devices                         Your computers: name, host name, online or not, the host name Claude reaches it by; --json prints JSON\n  ccdt devices rename <computer> <name>  Name a computer: every window, ccdt and Claude use the name\n  ccdt devices rename <computer>         Without a name: give it its host name back\n\nA computer may be written by its name now, its host name, the host name Claude reaches it by (device-laptop, say) or the start of its ID.\nThe host name Claude reaches it by does not change with its name.",
+    "usage": "Usage:\n  cxdt devices                         Your computers: name, host name, online or not, the host name Codex reaches it by; --json prints JSON\n  cxdt devices rename <computer> <name>  Name a computer: every window, cxdt and Codex use the name\n  cxdt devices rename <computer>         Without a name: give it its host name back\n\nA computer may be written by its name now, its host name, the host name Codex reaches it by (device-laptop, say) or the start of its ID.\nThe host name Codex reaches it by does not change with its name.",
     "unknown": "There is no devices {{action}}.",
     "none": "The service does not know any of your computers yet.",
     "here": "{{name}} (this computer)",
     "hostname": "host name {{name}}",
     "online": "online",
     "offline": "offline",
-    "renameNeeded": "Say which computer to name: ccdt devices rename <computer> <name>. Your computers:",
+    "renameNeeded": "Say which computer to name: cxdt devices rename <computer> <name>. Your computers:",
     "noMatch": "No computer “{{ref}}”. Your computers:",
     "ambiguous": "“{{ref}}” fits more than one computer; write more of it:",
-    "renamed": "The computer is now called “{{name}}” (host name {{hostname}}). Every window, ccdt and Claude use this name.",
+    "renamed": "The computer is now called “{{name}}” (host name {{hostname}}). Every window, cxdt and Codex use this name.",
     "reset": "The computer goes by its host name {{hostname}} again."
   },
   "account": {
@@ -487,7 +487,7 @@
     "apiKeyBilled": "API key (billed by usage)",
     "subscriptionLine": "Subscription: {{what}}",
     "apiKeyLine": "API key: {{what}}",
-    "signedOut": "not signed in (sign in under “Settings → Account & quota” in the desktop client, or with /login in a terminal of ccdt)",
+    "signedOut": "not signed in (sign in under “Settings → Account & quota” in the desktop client, or with /login in a terminal of cxdt)",
     "signedIn": "signed in",
     "setupToken": "setup token set",
     "none": "none saved",
@@ -501,8 +501,8 @@
     "keyPrompt": "API key (starting with sk-ant-api, not shown as typed): ",
     "switched": "A switch applies to conversations and terminals started afterwards; one already running keeps the one it started with.",
     "noKey": "No API key is saved.",
-    "removeUsed": "Remove the API key kept on the server and use the subscription sign-in? Anything running is not affected; this does not revoke it in the Claude Console.",
-    "removeKept": "Remove the API key kept on the server? This does not revoke it in the Claude Console.",
-    "usage": "Usage: ccdt account [--json] | ccdt account api-key [remove] | ccdt account use subscription|api-key"
+    "removeUsed": "Remove the API key kept on the server and use the subscription sign-in? Anything running is not affected; this does not revoke it in the Codex Console.",
+    "removeKept": "Remove the API key kept on the server? This does not revoke it in the Codex Console.",
+    "usage": "Usage: cxdt account [--json] | cxdt account api-key [remove] | cxdt account use subscription|api-key"
   }
 }

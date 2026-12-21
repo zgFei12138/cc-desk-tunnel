@@ -556,7 +556,7 @@ export async function openProxyBridge(
           .catch((error) => fail(error.phrase ?? error.message));
       } else if (
         message.type === 'ready' &&
-        message.adapter === 'claude-code' &&
+        (message.adapter === 'claude-code' || message.adapter === 'codex') &&
         config.tunnel !== false
       ) {
         nativeReady = message;
@@ -667,7 +667,7 @@ export async function openProxyBridge(
     if (process.platform !== 'win32') throw failure('desktop:upgrade.unsupported');
     if (!release || !token) throw failure('desktop:download.noInstaller');
     const expected = release;
-    const target = join(directory, `CC-Desk-Tunnel-Setup-${expected.version}-x64.exe`);
+    const target = join(directory, `Codex-Desk-Tunnel-Setup-${expected.version}-x64.exe`);
     const seconds = Math.round(stall / 1000);
     // `reason` is a phrase, or what a failure from elsewhere said.
     const failed = (reason) => failure('desktop:download.serverFailed', { reason }, { told: true });

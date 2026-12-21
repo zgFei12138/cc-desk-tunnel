@@ -11,8 +11,8 @@ import { createProxyServer } from '../../server/src/server.ts';
 import { Service } from '../src/connection.mjs';
 import { memoryCommand, projectHere, projectsNamed, sessionMemoryLine } from '../src/memory.mjs';
 
-// `ccdt memory` against a service of the offline simulation, with this computer and a laptop as the service meets
-// them: the laptop sends what its client would, this computer is ccdt's own connection.
+// `cxdt memory` against a service of the offline simulation, with this computer and a laptop as the service meets
+// them: the laptop sends what its client would, this computer is cxdt's own connection.
 const token = 'memory-test-' + randomUUID();
 const windows = process.platform === 'win32';
 const app = windows ? 'D:\\work\\app' : '/work/app';
@@ -89,7 +89,7 @@ async function fixture(t) {
   return { connect, computer, memory, deviceId };
 }
 
-test('ccdt memory: a folder in no project, one alone, and one shared by its repository, also from a folder inside', async (t) => {
+test('cxdt memory: a folder in no project, one alone, and one shared by its repository, also from a folder inside', async (t) => {
   const f = await fixture(t);
   const desk = await f.computer(f.deviceId, hostname());
   let result = await f.memory({}, [], { here: plain });
@@ -103,7 +103,7 @@ test('ccdt memory: a folder in no project, one alone, and one shared by its repo
   assert.match(result.out, /项目：app/);
   assert.match(result.out, /还没有/);
   assert.match(result.out, /记忆：单独一份/);
-  assert.match(result.out, /ccdt memory link <项目>/);
+  assert.match(result.out, /cxdt memory link <项目>/);
 
   const laptop = await f.computer(randomUUID(), 'laptop');
   await laptop.request({ type: 'project.add', path: '/home/me/app' });
@@ -111,7 +111,7 @@ test('ccdt memory: a folder in no project, one alone, and one shared by its repo
     type: 'project.remotes',
     remotes: [{ path: '/home/me/app', remote: 'git@github.com:me/app.git' }],
   });
-  // The remote of this computer's project reaches the service as ccdt connects; the state waits for it.
+  // The remote of this computer's project reaches the service as cxdt connects; the state waits for it.
   const later = setTimeout(
     () =>
       desk.send({
@@ -128,7 +128,7 @@ test('ccdt memory: a folder in no project, one alone, and one shared by its repo
   assert.match(result.out, /仓库地址：github\.com\/me\/app/);
   assert.match(result.out, /和下面 1 个项目共用一份/);
   assert.match(result.out, /laptop · app\s+同一仓库地址\s+\/home\/me\/app/);
-  assert.match(result.out, /ccdt memory unlink/);
+  assert.match(result.out, /cxdt memory unlink/);
   result = await f.memory({ json: true }, []);
   assert.deepEqual(JSON.parse(result.out), {
     project: { computer: hostname(), name: 'app', path: app },
@@ -148,11 +148,11 @@ test('ccdt memory: a folder in no project, one alone, and one shared by its repo
   await new Promise((done) => setTimeout(done, 50));
   assert.equal(
     sessionMemoryLine(service.sessions.get(sessionId), service.projects, service.serverDeviceId),
-    '记忆和 laptop · app 共用 · ccdt memory 查看或取消',
+    '记忆和 laptop · app 共用 · cxdt memory 查看或取消',
   );
 });
 
-test('ccdt memory link, unlink and use: by path, by computer and path, refusing to guess', async (t) => {
+test('cxdt memory link, unlink and use: by path, by computer and path, refusing to guess', async (t) => {
   const f = await fixture(t);
   const desk = await f.computer(f.deviceId, hostname());
   const laptop = await f.computer(randomUUID(), 'laptop');
@@ -207,7 +207,7 @@ test('ccdt memory link, unlink and use: by path, by computer and path, refusing 
   await new Promise((done) => setTimeout(done, 50));
   assert.equal(
     sessionMemoryLine(service.sessions.get(sessionId), service.projects, service.serverDeviceId),
-    `记忆用的是 laptop · mobile 的（为这个会话选的）· ccdt memory use default --session ${sessionId.slice(0, 8)} 恢复`,
+    `记忆用的是 laptop · mobile 的（为这个会话选的）· cxdt memory use default --session ${sessionId.slice(0, 8)} 恢复`,
   );
   result = await f.memory({ session: sessionId }, ['use', 'default']);
   assert.match(result.err, /恢复用默认的记忆/);

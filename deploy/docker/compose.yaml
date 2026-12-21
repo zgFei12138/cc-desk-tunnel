@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: ${PROXY_IMAGE:-cc-desk-tunnel:local}
+    image: ${PROXY_IMAGE:-cxdt:local}
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile

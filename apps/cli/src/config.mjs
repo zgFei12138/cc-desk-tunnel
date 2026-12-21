@@ -15,7 +15,10 @@ export function directories(env = process.env, platform = process.platform, home
       : platform === 'darwin'
         ? join(home, 'Library', 'Application Support')
         : (env.XDG_CONFIG_HOME ?? join(home, '.config'));
-  return { cli: env.CCDT_CONFIG_DIR ?? join(base, 'ccdt'), desktop: join(base, 'CC Desk Tunnel') };
+  return {
+    cli: env.CXDT_CONFIG_DIR ?? join(base, 'cxdt'),
+    desktop: join(base, 'Codex Desk Tunnel'),
+  };
 }
 
 // Several ccdt run at once, as agents start them, and each saves what it used. On Windows a file that another process

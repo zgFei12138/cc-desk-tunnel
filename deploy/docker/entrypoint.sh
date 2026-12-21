@@ -25,9 +25,9 @@ if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && -f "$STORE/$VERSION/apps/server/
     echo "Program $VERSION did not start; running $IMAGE_VERSION from the image." >&2
   fi
 fi
-[ ! -x "$PROGRAM/cli/bin/claude" ] || PATH="$PROGRAM/cli/bin:$PATH"
+[ ! -x "$PROGRAM/cli/bin/codex" ] || PATH="$PROGRAM/cli/bin:$PATH"
 echo "Starting program $(node -p "require('$PROGRAM/apps/desktop/package.json').version") from $PROGRAM"
-export PROXY_PROGRAM_DIR="$STORE" PROXY_RUNTIME_DIR=/opt/runtime
-# Node opens its inspector, which runs any code in it, when a process of the same user sends it SIGUSR1; Claude Code
+export PROXY_ADAPTER=codex CODEX_HOME=/data/home/.codex PROXY_PROGRAM_DIR="$STORE" PROXY_RUNTIME_DIR=/opt/runtime
+# Node opens its inspector, which runs any code in it, when a process of the same user sends it SIGUSR1; Codex
 # and the plugins are such processes, and Landlock does not keep them from signals.
 exec node --disable-sigusr1 --env-file=/data/config/service.env "$PROGRAM/apps/server/src/main.ts"

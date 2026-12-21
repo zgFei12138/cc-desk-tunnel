@@ -34,7 +34,7 @@
     "already": "The client is already upgrading.",
     "connectFirst": "Connect to the server first.",
     "othersOpen": "Windows of other connections didn’t quit; quit them first, then upgrade.",
-    "title": "Upgrading CC Desk Tunnel",
+    "title": "Upgrading Codex Desk Tunnel",
     "body": "It opens again once installed.",
     "macPrepareFailed": "Couldn’t prepare the macOS update ({{reason}}). This version keeps working; try again.",
     "macInstallLocation": "The app can’t update itself where it is. Move it to an Applications folder you can write to, then try again.",
@@ -49,11 +49,11 @@
     "copy": "Copy",
     "paste": "Paste",
     "selectAll": "Select All",
-    "about": "About CC Desk Tunnel",
-    "hide": "Hide CC Desk Tunnel",
+    "about": "About Codex Desk Tunnel",
+    "hide": "Hide Codex Desk Tunnel",
     "hideOthers": "Hide Others",
     "unhide": "Show All",
-    "quit": "Quit CC Desk Tunnel",
+    "quit": "Quit Codex Desk Tunnel",
     "edit": "Edit",
     "window": "Window",
     "develop": "Develop"
@@ -63,7 +63,7 @@
     "newLogin": "New sign-in window",
     "stayInBackground": "Keep running when the window is closed",
     "quit": "Quit",
-    "backgroundTitle": "CC Desk Tunnel is still running",
+    "backgroundTitle": "Codex Desk Tunnel is still running",
     "backgroundBody": "Click the tray icon to bring the window back; right-click it and choose “Quit” to end the connection."
   },
   "bridge": {
@@ -187,8 +187,8 @@
     "blocked": "{{name}} was blocked by Windows or security software and can’t start (system error {{code}}).\n{{hint}}",
     "cannotStart": "{{name}} can’t start (system error {{code}}).\nReinstall the app; if it persists, check your security software’s block log.",
     "exitCode": " (exit code {{code}})",
-    "sshdSaid": "The bundled OpenSSH service (ccdt-sshd.exe) exited{{code}}.\nIts output: {{said}}",
-    "sshdExited": "The bundled OpenSSH service (ccdt-sshd.exe) exited{{code}}.\nReconnect; if it keeps happening, reinstall the app.",
+    "sshdSaid": "The bundled OpenSSH service (cxdt-sshd.exe) exited{{code}}.\nIts output: {{said}}",
+    "sshdExited": "The bundled OpenSSH service (cxdt-sshd.exe) exited{{code}}.\nReconnect; if it keeps happening, reinstall the app.",
     "notStartedSaid": "This computer’s SSH service didn’t start.\nIts output: {{said}}",
     "exitedSaid": "This computer’s SSH service exited.\nIts output: {{said}}",
     "notStarted": "This computer’s SSH service didn’t start.\nUsually security software blocked the bundled PowerShell or OpenSSH. {{hint}}",
@@ -265,11 +265,11 @@
     "unreachable": "This computer can’t be reached now: it may be offline, or its execution channel isn’t ready."
   },
   "ccdt": {
-    "said": "ccdt: {{said}}",
-    "failed": "ccdt didn’t run successfully: {{reason}}",
-    "noTerminal": "No terminal app to open was found: run ccdt open in a terminal.",
+    "said": "cxdt: {{said}}",
+    "failed": "cxdt didn’t run successfully: {{reason}}",
+    "noTerminal": "No terminal app to open was found: run cxdt open in a terminal.",
     "terminalFailed": "Couldn’t open a terminal: {{reason}}",
-    "badAddress": "This connection’s address can’t be handed to ccdt."
+    "badAddress": "This connection’s address can’t be handed to cxdt."
   },
   "connections": {
     "nameTooLong": "Names can be at most {{max}} characters.",
@@ -278,10 +278,10 @@
     "stillOpen": "This connection’s window is still open; quit it first."
   },
   "macos": {
-    "desktop": "Access the projects you choose in your Desktop folder, so Claude can read and change their files through the execution channel.",
-    "documents": "Access the projects you choose in your Documents folder, so Claude can read and change their files through the execution channel.",
-    "downloads": "Access the projects you choose in your Downloads folder, so Claude can read and change their files through the execution channel.",
-    "removable": "Access the projects you choose on removable volumes, so Claude can read and change their files through the execution channel.",
-    "network": "Access the projects you choose on network volumes, so Claude can read and change their files through the execution channel."
+    "desktop": "Access the projects you choose in your Desktop folder, so Codex can read and change their files through the execution channel.",
+    "documents": "Access the projects you choose in your Documents folder, so Codex can read and change their files through the execution channel.",
+    "downloads": "Access the projects you choose in your Downloads folder, so Codex can read and change their files through the execution channel.",
+    "removable": "Access the projects you choose on removable volumes, so Codex can read and change their files through the execution channel.",
+    "network": "Access the projects you choose on network volumes, so Codex can read and change their files through the execution channel."
   }
 }

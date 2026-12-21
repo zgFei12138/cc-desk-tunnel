@@ -12,7 +12,7 @@ const told = (pattern) => (error) => pattern.test(failureText(error));
 
 const installer = Buffer.from(Array.from({ length: 20_000 }, (_, index) => index % 251));
 const sha256 = createHash('sha256').update(installer).digest('hex');
-const name = 'CC-Desk-Tunnel-Setup-9.8.7-x64.exe';
+const name = 'Codex-Desk-Tunnel-Setup-9.8.7-x64.exe';
 // A stand-in for the release page. `serve` answers the installer request; the manifest is `manifest`.
 async function page(
   t,
@@ -47,7 +47,7 @@ test('the caller can select either disk image by its exact asset name', async (t
   const files = [{ name, size: installer.length, sha256 }];
   const images = new Map();
   for (const arch of ['arm64', 'x64']) {
-    const filename = `CC-Desk-Tunnel-9.8.7-mac-${arch}.dmg`;
+    const filename = `Codex-Desk-Tunnel-9.8.7-mac-${arch}.dmg`;
     const bytes = Buffer.from(`disk image for ${arch}`);
     files.push({
       name: filename,
@@ -65,7 +65,7 @@ test('the caller can select either disk image by its exact asset name', async (t
     },
   );
   for (const arch of ['arm64', 'x64']) {
-    const name = `CC-Desk-Tunnel-9.8.7-mac-${arch}.dmg`;
+    const name = `Codex-Desk-Tunnel-9.8.7-mac-${arch}.dmg`;
     const path = await downloadRelease(fetch, '9.8.7', f.directory, f.options({ name }));
     assert.equal(path, join(f.directory, name));
     assert.equal(readFileSync(path, 'utf8'), `disk image for ${arch}`);
@@ -73,7 +73,7 @@ test('the caller can select either disk image by its exact asset name', async (t
 });
 
 test('a selected disk image must exist and match both its manifest hash and any supplied announcement', async (t) => {
-  const arm = { name: 'CC-Desk-Tunnel-9.8.7-mac-arm64.dmg', size: installer.length, sha256 };
+  const arm = { name: 'Codex-Desk-Tunnel-9.8.7-mac-arm64.dmg', size: installer.length, sha256 };
   const f = await page(t, (_request, response) => response.end(Buffer.alloc(installer.length)), {
     version: '9.8.7',
     files: [arm, { name, size: installer.length, sha256 }],
@@ -83,7 +83,7 @@ test('a selected disk image must exist and match both its manifest hash and any 
       fetch,
       '9.8.7',
       f.directory,
-      f.options({ name: 'CC-Desk-Tunnel-9.8.7-mac-x64.dmg' }),
+      f.options({ name: 'Codex-Desk-Tunnel-9.8.7-mac-x64.dmg' }),
     ),
     told(/没有这个版本/),
   );

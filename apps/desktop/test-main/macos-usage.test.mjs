@@ -17,7 +17,7 @@ test('the macOS permission prompts are English in Info.plist and Chinese in the 
   for (const text of Object.values(english)) assert.doesNotMatch(text, /[一-鿿]|desktop:/);
   assert.equal(
     chinese.NSDocumentsFolderUsageDescription,
-    '访问你选择的文稿项目，让 Claude 经执行通道读取和修改其中的文件。',
+    '访问你选择的文稿项目，让 Codex 经执行通道读取和修改其中的文件。',
   );
   const directory = mkdtempSync(join(tmpdir(), 'macos-usage-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));

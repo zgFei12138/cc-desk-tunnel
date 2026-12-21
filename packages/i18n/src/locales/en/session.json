@@ -75,9 +75,9 @@
     },
     "picture": "Image {{n}}",
     "exitCode": "Exit code {{code}}",
-    "backgroundHint": "The command keeps running and Claude moves on without waiting; Claude gets the result when it ends",
+    "backgroundHint": "The command keeps running and Codex moves on without waiting; Codex gets the result when it ends",
     "background": "To background",
-    "endHint": "Ends just this one; the turn goes on and Claude carries on",
+    "endHint": "Ends just this one; the turn goes on and Codex carries on",
     "end": "End",
     "hasPictures": "Contains images",
     "copyInput": "Copy tool input",
@@ -106,30 +106,30 @@
     "didFailed_other": "{{what, commas}}, {{count}} failed"
   },
   "note": {
-    "planMode": "Claude entered plan mode: it researches and writes a plan, and acts only once you approve",
+    "planMode": "Codex entered plan mode: it researches and writes a plan, and acts only once you approve",
     "modeChanged": "Approval mode changed to {{mode, quoted}}",
     "continued": "Continue",
     "stopped": "Stopped"
   },
   "mode": {
     "label": "Approval mode",
-    "question": "How should Claude Code ask before acting?",
+    "question": "How should Codex ask before acting?",
     "help": "Choosing a mode",
     "auto": {
-      "name": "Auto approval",
-      "detail": "Claude Code judges the risk and asks only when needed"
+      "name": "Safe default",
+      "detail": "Confirm each device script. Read-only sandbox on the server."
     },
     "default": {
       "name": "Manual approval",
-      "detail": "Asks before editing files and running commands"
+      "detail": "Confirm device scripts and server writes."
     },
     "acceptEdits": {
       "name": "Accept edits",
-      "detail": "File edits go through; commands still ask first"
+      "detail": "Allow server workspace edits. Confirm all device scripts."
     },
     "plan": {
       "name": "Plan mode",
-      "detail": "Only researches and writes a plan; acts once you approve"
+      "detail": "Plan only. No commands or device tools."
     },
     "bypassPermissions": {
       "name": "Bypass permissions",
@@ -138,18 +138,18 @@
     "bypass": {
       "label": "Confirm bypassing permissions",
       "question": "Bypass permissions?",
-      "warning": "In this session Claude will do anything without asking, including deleting files and running any command on your computer, until you switch back to another approval mode. Use it only where you can bear the consequences."
+      "warning": "In this session Codex will do anything without asking, including deleting files and running any command on your computer, until you switch back to another approval mode. Use it only where you can bear the consequences."
     }
   },
   "plan": {
-    "label": "Claude’s plan",
+    "label": "Codex’s plan",
     "title": "Plan",
     "copy": "Copy plan",
     "read": "Read full screen",
     "edit": "Edit plan",
     "whole": "Show all",
     "feedbackLabel": "What to change",
-    "feedbackHint": "Say what to change and Claude will keep planning with it (optional)",
+    "feedbackHint": "Say what to change and Codex will keep planning with it (optional)",
     "sendBack": "Send back to keep planning",
     "modeLabel": "Approval mode for carrying it out",
     "modes": "Carry out in",
@@ -203,9 +203,9 @@
     "unconfirmed": "Unconfirmed"
   },
   "pending": {
-    "state": "Pending: Claude reads it at its next step",
+    "state": "Pending: Codex reads it at its next step",
     "now": "Apply now",
-    "nowHint": "Apply now: move supported foreground tasks to the background so Claude can read the messages",
+    "nowHint": "Apply now: move supported foreground tasks to the background so Codex can read the messages",
     "edit": "Edit",
     "editHint": "Edit: take it back into the input box (or press ↑)"
   },
@@ -226,17 +226,17 @@
     "notes_other": "{{count}} notes"
   },
   "background": {
-    "title": "Background tasks · Claude has answered and carries on once they end",
-    "count_one": "{{count}} background task · Claude has answered and carries on once it ends",
-    "count_other": "{{count}} background tasks · Claude has answered and carries on once they end",
+    "title": "Background tasks · Codex has answered and carries on once they end",
+    "count_one": "{{count}} background task · Codex has answered and carries on once it ends",
+    "count_other": "{{count}} background tasks · Codex has answered and carries on once they end",
     "locked": "Until the tasks end, the model, effort and approval mode can’t be changed, and the session can’t be renamed, forked or edited and resent.",
     "lockedSend": "Until the tasks end, the model, effort and approval mode can’t be changed, and the session can’t be renamed, forked or edited and resent; messages can be sent as usual.",
     "end": "End",
     "endAll": "End all"
   },
   "approval": {
-    "safetyHint": "Claude Code’s own safety check, which asks in every approval mode",
-    "safety": "Claude Code safety check",
+    "safetyHint": "Codex’s own safety check, which asks in every approval mode",
+    "safety": "Codex safety check",
     "evenBypassing": "Asks even when bypassing",
     "deny": "Deny",
     "allow": "Allow",
@@ -274,7 +274,7 @@
     "scopeChanged": "Search in (changed)",
     "kind": {
       "user": "Your messages",
-      "assistant": "Claude’s replies",
+      "assistant": "Codex’s replies",
       "assistantDetail": "Including plans and run notices",
       "thinking": "Thinking",
       "toolInput": "Tool input",
@@ -332,8 +332,8 @@
     "plain": "Plain session",
     "branch": "The project’s current git branch",
     "surfaceSdk": "In this app, through the Agent SDK",
-    "surfaceCli": "In a terminal, through the Claude Code CLI",
-    "surfaceCliOn": "In a terminal on “{{holder}}”, through the Claude Code CLI",
+    "surfaceCli": "In a terminal, through the Codex CLI",
+    "surfaceCliOn": "In a terminal on “{{holder}}”, through the Codex CLI",
     "toTerminal": "Send to the terminal",
     "terminalWaiting": "The terminal is waiting for a choice",
     "placeholder": "Ask anything…",
@@ -345,7 +345,7 @@
     "contextUsed": "{{percent}}% used",
     "tooLong": "The message is over {{limit}} characters; shorten it to send",
     "sync": "Sync project instructions and skills",
-    "syncDetail": "So Claude Code on the server reads the project’s CLAUDE.md and skills",
+    "syncDetail": "So Codex on the server reads the project’s CLAUDE.md and skills",
     "bgRunning_one": "{{count}} background task running",
     "bgRunning_other": "{{count}} background tasks running"
   },
@@ -374,13 +374,13 @@
     "openFolder": "Open folder",
     "remove": "Remove project",
     "otherFolder": "Other folder…",
-    "moveHint": "The next message tells Claude the project or computer changed; a session already talked in keeps the old project’s memory, unless the new one shares a memory with other projects",
+    "moveHint": "The next message tells Codex the project or computer changed; a session already talked in keeps the old project’s memory, unless the new one shares a memory with other projects",
     "changeFolderTitle": "Change project folder",
     "change": "Change"
   },
   "delete": {
     "title": "Delete session",
-    "native": "The Claude Code session and its records here will be deleted; the project files on this computer stay as they are.",
+    "native": "The Codex session and its records here will be deleted; the project files on this computer stay as they are.",
     "plain": "The session’s records will be deleted; the project files stay as they are.",
     "confirm": "Delete",
     "question": "Delete “{{title}}”?"
@@ -390,14 +390,14 @@
     "name": "Name"
   },
   "ccdt": {
-    "update": "Update ccdt",
-    "install": "Install ccdt",
-    "needed": "Opening in ccdt needs the terminal client ccdt: use the original Claude Code in your own terminal, sharing sessions with this window.",
+    "update": "Update cxdt",
+    "install": "Install cxdt",
+    "needed": "Opening in cxdt needs the terminal client cxdt: use the original Codex in your own terminal, sharing sessions with this window.",
     "copy": "Copy command",
     "guide": "Install guide",
-    "outdated": "This computer has ccdt {{installed}}; it must be {{version}}, like the server, to connect.",
-    "runPowerShell": "Run this line in PowerShell, then choose “Open in ccdt” again:",
-    "runTerminal": "Run this line in a terminal, then choose “Open in ccdt” again:"
+    "outdated": "This computer has cxdt {{installed}}; it must be {{version}}, like the server, to connect.",
+    "runPowerShell": "Run this line in PowerShell, then choose “Open in cxdt” again:",
+    "runTerminal": "Run this line in a terminal, then choose “Open in cxdt” again:"
   },
   "stats": {
     "session": "Session stats",
@@ -410,7 +410,7 @@
     "both": "{{lifetimes}} {{since}}"
   },
   "question": {
-    "label": "Claude’s question",
+    "label": "Codex’s question",
     "multiple": "Pick any",
     "other": "Other (write your own)",
     "skip": "Don’t answer",
@@ -428,11 +428,11 @@
     "content": "Content",
     "answers": {
       "label": "Questions and answers",
-      "detail": "Your questions and Claude’s final answers"
+      "detail": "Your questions and Codex’s final answers"
     },
     "said": {
       "label": "With what you added",
-      "detail": "Also what you said while Claude was working"
+      "detail": "Also what you said while Codex was working"
     },
     "all": {
       "label": "Every step",
@@ -543,7 +543,7 @@
     "export": "Export Markdown",
     "resync": "Sync again",
     "move": "Move to project…",
-    "ccdt": "Open in ccdt",
+    "ccdt": "Open in cxdt",
     "refresh": "Refresh status",
     "delete": "Delete",
     "sync": "Sync project instructions and skills…"
@@ -551,7 +551,7 @@
   "closeError": "Dismiss error",
   "sync": {
     "title": "Sync the instructions and skills of “{{name}}”",
-    "intro": "Syncs CLAUDE.md, CLAUDE.local.md, and the rules, skills, commands and agents under .claude/. Claude Code on the server reads only the server’s copy, from the next message on. The project’s settings and MCP servers are not synced: they would run on the server.",
+    "intro": "Syncs CLAUDE.md, CLAUDE.local.md, and the rules, skills, commands and agents under .claude/. Codex on the server reads only the server’s copy, from the next message on. The project’s settings and MCP servers are not synced: they would run on the server.",
     "direction": "Direction",
     "up": "Computer → server",
     "down": "Server → computer",
@@ -569,8 +569,8 @@
     "replace_one": "Also replace the {{count}} that differs",
     "replace_other": "Also replace the {{count}} that differ",
     "merge": "Copy a prompt to merge",
-    "copied": "Copied. Paste it into a session of this project and send it: Claude compares both and merges them.",
-    "mergePrompt": "This project’s instructions and skills have one copy on the computer and one on the server, and these files differ between them:\n{{files}}\n\nOn the computer: {{computer}}\nOn the server: {{server}}\n\nCompare each file’s two versions, merge them into one, and write it back to both places. The server’s copy is the one Claude Code loads.",
+    "copied": "Copied. Paste it into a session of this project and send it: Codex compares both and merges them.",
+    "mergePrompt": "This project’s instructions and skills have one copy on the computer and one on the server, and these files differ between them:\n{{files}}\n\nOn the computer: {{computer}}\nOn the server: {{server}}\n\nCompare each file’s two versions, merge them into one, and write it back to both places. The server’s copy is the one Codex loads.",
     "run_one": "Sync {{count}} file",
     "run_other": "Sync {{count}} files",
     "copying": "Syncing…",
@@ -602,7 +602,7 @@
     "unlinkHint": "Unlinked, this project gets a memory of its own, a copy of the shared one as it is now, and no longer shares by repository.",
     "full": {
       "title": "The memory index is too long",
-      "text": "The index of the shared memory, MEMORY.md, is over 200 lines or 25 KB, and a new session reads only the start of it. Claude can tidy it up:",
+      "text": "The index of the shared memory, MEMORY.md, is over 200 lines or 25 KB, and a new session reads only the start of it. Codex can tidy it up:",
       "prompt": "Please tidy up this project’s auto memory: its index, MEMORY.md, is too long to be read whole at the start of a session. Merge duplicate and outdated entries, move details into topic files, and keep the index to one short line per entry, 150 lines at most.",
       "try": "Try in a new session"
     },
@@ -614,5 +614,17 @@
       "plain": "The session’s own memory (default)",
       "hint": "With another project chosen, this session reads and writes that project’s memory, from its next run on."
     }
+  },
+  "takenOver": "Another client took over this session.",
+  "takeOver": "Take over this session from the other client?",
+  "guide": {
+    "start": "Connect and sign in",
+    "intro": "Connect with the CXDT service address and token. Use the account page to sign in with ChatGPT or an OpenAI API key. Each service shares one Codex account.",
+    "devices": "Work on a device",
+    "route": "Run cxdt online on the project computer. Check the device, directory and full script before approving. Scripts run with that user’s permissions. Offline devices have no server fallback.",
+    "control": "Switch clients",
+    "handoff": "One client controls each session. Taking over detaches the previous client. Work continues and pending approvals move to the new client.",
+    "commands": "Command line",
+    "terminal": "Run cxdt in a project. Approve with /yes, decline with /no, interrupt with /stop, or leave with /exit. Run cxdt sessions --all to list sessions."
   }
 }

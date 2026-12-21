@@ -25,6 +25,7 @@ export type FilesOptions = {
   sftpServer?: string[] | null;
   // Whether to confine the service's SFTP server with Landlock where the kernel has it; on unless a test says.
   landlock?: boolean;
+  requireLandlock?: boolean;
   // The directory of the CLI's own configuration and credentials; `~/.claude` unless CLAUDE_CONFIG_DIR says.
   configDir?: string;
   // Files of the service's configuration outside the data directory: what it was started with, its certificate.
@@ -110,7 +111,7 @@ export class FileService {
         ),
       ));
     this.state = {
-      server: !!this.sftpServer,
+      server: !!this.sftpServer && (!this.options.requireLandlock || this.landlock),
       protected: this.landlock,
       dataDir: sftpPath(this.dataDir),
       home: sftpPath(homedir()),
@@ -143,7 +144,7 @@ export class FileService {
   }
   // The command that serves SFTP for the service itself.
   ownServer() {
-    if (!this.sftpServer) return undefined;
+    if (!this.sftpServer || (this.options.requireLandlock && !this.landlock)) return undefined;
     return this.landlock
       ? [this.python, '-I', LAUNCHER, ...this.protectedPaths(), '--', ...this.sftpServer]
       : this.sftpServer;

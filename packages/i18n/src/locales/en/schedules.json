@@ -2,7 +2,7 @@
   "file": {
     "key": "about",
     "guide": {
-      "intro": "Scheduled tasks of the CC Desk Tunnel client. When a task is due, the client sends its session a message tagged “Scheduled task”, with the prompt as its text.",
+      "intro": "Scheduled tasks of the Codex Desk Tunnel client. When a task is due, the client sends its session a message tagged “Scheduled task”, with the prompt as its text.",
       "reload": "Changes to this file apply within seconds, without a restart; a task that does not fit the format does not run, and the client’s Scheduled tasks panel says why.",
       "fields": "Task fields: id (any string no other task uses), name, enabled (true/false), prompt (at most 15000 characters), schedule, target, model, effort.",
       "schedule": "schedule is one of these, all in this computer’s local time: {\"type\":\"once\",\"at\":\"2026-01-31T09:00\"}, {\"type\":\"daily\",\"time\":\"09:00\"},",
@@ -117,10 +117,10 @@
   },
   "intro": {
     "title": "Schedule a task",
-    "text": "When a task is due, the client on this computer sends its session a message tagged “Scheduled task”, so Claude Code takes care of recurring work for you.",
+    "text": "When a task is due, the client on this computer sends its session a message tagged “Scheduled task”, so Codex takes care of recurring work for you.",
     "when": "Tasks run only while the client is running and connected; a run still not sent 10 minutes after its time is skipped.",
     "approval": "For unattended runs, let the target session approve automatically, or it stops at the approval.",
     "policy": "Tasks are sent by the program on its own. With a subscription sign-in, the limits are set for ordinary personal use; see <link>the official usage policy</link> to judge whether automatic sending suits it.",
-    "file": "The file <code>{{path}}</code> can be edited directly, or Claude can set it up for you; changes apply within seconds."
+    "file": "The file <code>{{path}}</code> can be edited directly, or Codex can set it up for you; changes apply within seconds."
   }
 }

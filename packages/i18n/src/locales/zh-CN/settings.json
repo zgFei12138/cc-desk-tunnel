@@ -17,7 +17,7 @@
     "resetDetail": "下次连接时生效；连接正常时不需要改"
   },
   "claudeVersions": {
-    "heading": "Claude Code 版本",
+    "heading": "Codex 版本",
     "intro": "可在自带版本之外再装一个自定义版本，分别选择对话和终端用哪个。改动对之后启动的会话生效。",
     "unavailable": "这种安装方式只能使用自带版本。",
     "bundled": "自带版本",
@@ -40,7 +40,7 @@
     "chat": "对话使用",
     "chatDetail": "客户端和浏览器里的会话",
     "terminal": "终端使用",
-    "terminalDetail": "ccdt 打开的终端会话",
+    "terminalDetail": "cxdt 打开的终端会话",
     "bundledOption": "自带 {{version}}",
     "customOption": "自定义 {{version}}",
     "installed": "已安装 {{version}}",
@@ -66,7 +66,7 @@
   },
   "shell": {
     "title": "偏好的 Shell",
-    "detail": "不指定时由 Claude 按任务选；选了也只是优先",
+    "detail": "不指定时由 Codex 按任务选；选了也只是优先",
     "unset": "不指定",
     "missing": "没有检测到 Git Bash：安装 Git for Windows（https://git-scm.com/download/win）后重新连接，就可以选择它。",
     "notFound": "{{name}}（未检测到）",
@@ -92,7 +92,7 @@
     },
     "autoMemoryEnabled": {
       "title": "自动记忆",
-      "detail": "Claude 自己记笔记，下次会话还记得"
+      "detail": "Codex 自己记笔记，下次会话还记得"
     },
     "autoDreamEnabled": {
       "title": "后台整理记忆",
@@ -100,7 +100,7 @@
     },
     "fileCheckpointingEnabled": {
       "title": "文件检查点",
-      "detail": "编辑前留快照，供 /rewind 撤回；只在 ccdt 里有用"
+      "detail": "编辑前留快照，供 /rewind 撤回；只在 cxdt 里有用"
     },
     "alwaysThinkingEnabled": {
       "title": "思考",
@@ -121,7 +121,7 @@
     },
     "autoContinueAtUsageLimit": {
       "title": "额度用尽后自动继续",
-      "detail": "等额度重置后接着做；只在 ccdt 里有用"
+      "detail": "等额度重置后接着做；只在 cxdt 里有用"
     },
     "switchModelsOnFlag": {
       "title": "触发安全拦截时换模型",
@@ -141,7 +141,7 @@
     },
     "askUserQuestionTimeout": {
       "title": "提问无人回答时",
-      "detail": "提问等多久后自己继续；只在 ccdt 里有用",
+      "detail": "提问等多久后自己继续；只在 cxdt 里有用",
       "60s": "60 秒后继续",
       "5m": "5 分钟后继续",
       "10m": "10 分钟后继续",
@@ -149,7 +149,7 @@
     },
     "bashOutputMaxChars": {
       "title": "命令输出上限",
-      "detail": "超出的部分存成文件，Claude 只看到开头",
+      "detail": "超出的部分存成文件，Codex 只看到开头",
       "chars": "{{n}}K 字符"
     },
     "toolSearch": {
@@ -158,11 +158,11 @@
     },
     "todoTools": {
       "title": "任务清单",
-      "detail": "多步工作时 Claude 列出步骤，显示在输入框上方"
+      "detail": "多步工作时 Codex 列出步骤，显示在输入框上方"
     },
     "enableArtifact": {
       "title": "Artifact 网页",
-      "detail": "Claude 可以把文档、图表发布成 claude.ai 上的网页"
+      "detail": "Codex 可以把文档、图表发布成 claude.ai 上的网页"
     },
     "denyInsteadOfPrompting": {
       "title": "不等审批，直接拒绝",
@@ -174,7 +174,7 @@
     },
     "attribution": {
       "title": "提交与 PR 的署名",
-      "detail": "默认在提交信息和 PR 描述里加上 Claude 的署名",
+      "detail": "默认在提交信息和 PR 描述里加上 Codex 的署名",
       "false": "不加署名"
     },
     "includeGitInstructions": {
@@ -187,12 +187,12 @@
       "behavior": "行为",
       "permissions": "权限"
     },
-    "intro": "服务器上 Claude Code 自己的设置，所有会话和 ccdt 共用，从下一次运行起生效。“默认”即不写入，由 CLI 决定。"
+    "intro": "服务器上 Codex 自己的设置，所有会话和 cxdt 共用，从下一次运行起生效。“默认”即不写入，由 CLI 决定。"
   },
   "group": {
     "local": "本机",
     "server": "服务端",
-    "claude": "Claude Code",
+    "claude": "Codex",
     "other": "其他"
   },
   "default": {
@@ -251,19 +251,19 @@
     },
     "forwards": {
       "name": "端口转发",
-      "words": "转发 端口 隧道 本机服务 开发服务器 数据库 SSH Claude 访问 回环"
+      "words": "转发 端口 隧道 本机服务 开发服务器 数据库 SSH Codex 访问 回环"
     },
     "mcp": {
       "name": "MCP（这台电脑）",
-      "words": "MCP 工具 stdio Streamable HTTP SSE 本地 Playwright 浏览器 服务器 ccdt"
+      "words": "MCP 工具 stdio Streamable HTTP SSE 本地 Playwright 浏览器 服务器 cxdt"
     },
     "browser": {
       "name": "内置浏览器",
-      "words": "浏览器 网页 搜索引擎 链接 下载 上传 Cookie 登录 导入 Chrome 站点 权限 历史 清除 调试协议 CDP Claude"
+      "words": "浏览器 网页 搜索引擎 链接 下载 上传 Cookie 登录 导入 Chrome 站点 权限 历史 清除 调试协议 CDP Codex"
     },
     "mcpBrowser": {
       "name": "各电脑 MCP",
-      "words": "MCP 工具 各台电脑 状态 本地 只读 ccdt"
+      "words": "MCP 工具 各台电脑 状态 本地 只读 cxdt"
     },
     "notifications": {
       "name": "通知",
@@ -315,7 +315,7 @@
     },
     "identity": {
       "name": "设备名称",
-      "words": "服务端标识 名称 颜色 图标 头像 标识 区分 多个服务端 多开 容器 窗口 标题 ccdt 终端 标签页 设备名称 电脑 名字 别名 重命名 改名 主机名 Claude ssh"
+      "words": "服务端标识 名称 颜色 图标 头像 标识 区分 多个服务端 多开 容器 窗口 标题 cxdt 终端 标签页 设备名称 电脑 名字 别名 重命名 改名 主机名 Codex ssh"
     }
   },
   "scope": {
@@ -325,8 +325,8 @@
     "thisDevice": "保存在服务端，只对这台电脑生效。"
   },
   "forwards": {
-    "scope": "保存在这台电脑，桌面客户端与 ccdt 共用；每个服务端各有一套。",
-    "intro": "让服务器上的程序（包括 Claude）经服务器的回环端口，访问这台电脑能到达的地址。",
+    "scope": "保存在这台电脑，桌面客户端与 cxdt 共用；每个服务端各有一套。",
+    "intro": "让服务器上的程序（包括 Codex）经服务器的回环端口，访问这台电脑能到达的地址。",
     "switch": "端口转发",
     "switchDetail": "默认关闭；关闭时只保留执行通道。",
     "list": "此服务端的转发",
@@ -350,7 +350,7 @@
     "whenOn": "打开端口转发后生效。",
     "remove": "删除 {{name}}",
     "request": {
-      "title": "Claude 请求端口转发",
+      "title": "Codex 请求端口转发",
       "from": "来自会话「{{title}}」",
       "note": "同意后，服务器上的程序都能经此端口访问该地址。",
       "turnsOn": "端口转发会随之打开。",
@@ -359,14 +359,14 @@
     }
   },
   "mcp": {
-    "scope": "保存在这台电脑，桌面客户端与 ccdt 共用。新加的只给这个服务端用。",
-    "intro": "改动立即生效。也可以用 ccdt mcp 管理，或让 Claude 代为添加。",
+    "scope": "保存在这台电脑，桌面客户端与 cxdt 共用。新加的只给这个服务端用。",
+    "intro": "改动立即生效。也可以用 cxdt mcp 管理，或让 Codex 代为添加。",
     "list": "已配置的 MCP",
     "empty": "还没有配置 MCP。",
     "configFile": "配置文件",
     "envKeys": "环境变量：{{keys}}",
     "headerKeys": "请求头：{{keys}}",
-    "inClaude": "在 Claude 里：{{name}}",
+    "inClaude": "在 Codex 里：{{name}}",
     "allServices": "所有服务端",
     "otherServices_other": "另有 {{count}} 个服务端",
     "state": {
@@ -408,14 +408,14 @@
     "badEnvLine": "环境变量第 {{line}} 行格式有误，请按 KEY=VALUE 填写。",
     "badHeaderLine": "请求头第 {{line}} 行格式有误，请按“名称: 值”填写。",
     "readonlyScope": "各在线电脑上报的本地 MCP（只读）。",
-    "readonlyIntro": "在对应电脑的桌面客户端或用 ccdt mcp 管理，也可以让 Claude 代为添加。",
+    "readonlyIntro": "在对应电脑的桌面客户端或用 cxdt mcp 管理，也可以让 Codex 代为添加。",
     "noComputers": "当前没有在线的电脑。",
     "deviceEmpty": "未配置 MCP。"
   },
   "notify": {
     "done": {
       "title": "任务完成",
-      "detail": "Claude Code 做完了一轮任务"
+      "detail": "Codex 做完了一轮任务"
     },
     "failed": {
       "title": "任务失败",
@@ -426,8 +426,8 @@
       "detail": "有操作需要你允许或拒绝"
     },
     "question": {
-      "title": "Claude 提问",
-      "detail": "Claude 需要你回答问题才能继续"
+      "title": "Codex 提问",
+      "detail": "Codex 需要你回答问题才能继续"
     },
     "schedule": {
       "title": "定时任务未发出",
@@ -475,7 +475,7 @@
     }
   },
   "simulation": {
-    "cli": "离线模拟没有 Claude Code 设置；连接远程代理后在这里修改。",
+    "cli": "离线模拟没有 Codex 设置；连接远程代理后在这里修改。",
     "instructions": "离线模拟没有全局说明；连接远程代理后在这里修改。"
   },
   "theme": {
@@ -536,7 +536,7 @@
   },
   "bg": {
     "heading": "后台服务",
-    "allow": "允许 Claude 启动后台服务"
+    "allow": "允许 Codex 启动后台服务"
   },
   "sessions": {
     "heading": "会话",
@@ -604,12 +604,12 @@
   "instructions": {
     "readFailed": "读取失败。",
     "saved": "已保存，从下一次运行起生效",
-    "intro": "云端 Claude Code 的用户级 CLAUDE.md，这个服务上的每个会话都会读取，下一次运行起生效。用户级不读 AGENTS.md；你电脑上项目里的 CLAUDE.md、AGENTS.md 也不会自动读取，需要时让 Claude 去读。",
+    "intro": "这里修改服务端 Codex 的 AGENTS.md。修改会影响该服务上的所有会话，从下一轮生效。",
     "placeholder": "例如：回复用中文；提交信息用中文。",
     "reload": "重新载入",
     "project": {
       "title": "项目的说明与技能",
-      "detail": "项目文件夹里的 CLAUDE.md、skills 等在你的电脑上，服务器上的 Claude Code 不会自动加载。同步到服务端后，下一条消息起生效。",
+      "detail": "项目文件夹里的 CLAUDE.md、skills 等在你的电脑上，服务器上的 Codex 不会自动加载。同步到服务端后，下一条消息起生效。",
       "run": "同步“{{name}}”…"
     }
   },
@@ -728,7 +728,7 @@
     },
     "event": {
       "ApprovalRequested": "等待审批",
-      "QuestionAsked": "Claude 提问",
+      "QuestionAsked": "Codex 提问",
       "TerminalWaiting": "终端等待确认",
       "TerminalTurnEnded": "终端回答完",
       "WaitResolved": "等待已解除",
@@ -784,7 +784,7 @@
   },
   "identity": {
     "heading": "服务端",
-    "intro": "同时用着几个服务端时，用名称、颜色和图标区分它们：窗口左上角、顶部色条、窗口标题和 ccdt 终端的标签页都会显示。",
+    "intro": "同时用着几个服务端时，用名称、颜色和图标区分它们：窗口左上角、顶部色条、窗口标题和 cxdt 终端的标签页都会显示。",
     "name": "名称",
     "namePlaceholder": "如：M2-开发",
     "color": "颜色",
@@ -808,14 +808,14 @@
   },
   "devices": {
     "heading": "电脑",
-    "intro": "给电脑起个好认的名字，各个窗口、ccdt 和 Claude 都用它。主机名照旧显示在旁边，Claude 连接它用的主机名不变。",
+    "intro": "给电脑起个好认的名字，各个窗口、cxdt 和 Codex 都用它。主机名照旧显示在旁边，Codex 连接它用的主机名不变。",
     "thisComputer": "{{name}}（这台电脑）",
     "hostname": "主机名 {{name}}",
-    "host": "Claude 用 {{host}} 连接",
+    "host": "Codex 用 {{host}} 连接",
     "rename": "重命名",
     "renameOf": "重命名“{{name}}”",
     "renameTitle": "设备名称",
     "name": "名字",
-    "renameHint": "留空恢复为主机名 {{hostname}}。Claude 连接它用的主机名不变，以前对话里写的照样有效。"
+    "renameHint": "留空恢复为主机名 {{hostname}}。Codex 连接它用的主机名不变，以前对话里写的照样有效。"
   }
 }

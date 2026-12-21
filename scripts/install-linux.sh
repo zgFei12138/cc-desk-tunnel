@@ -2,8 +2,8 @@
 set -euo pipefail
 
 NODE_VERSION=v24.22.2
-CLAUDE_VERSION=2.1.346
-RUNTIME="${CC_DESK_TUNNEL_RUNTIME:-$HOME/.local/share/cc-desk-tunnel/runtime}"
+CODEX_VERSION=0.179.0
+RUNTIME="${CC_DESK_TUNNEL_RUNTIME:-$HOME/.local/share/cxdt/runtime}"
 case "$(uname -m)" in
   x86_64) ARCH=x64 ;;
   aarch64) ARCH=arm64 ;;
@@ -30,9 +30,9 @@ if [ ! -x "$RUNTIME/node/bin/node" ]; then
 fi
 export PATH="$RUNTIME/node/bin:$PATH"
 node --version
-if [ ! -x "$RUNTIME/cli/bin/claude" ] || [ "$("$RUNTIME/cli/bin/claude" --version | cut -d ' ' -f 1)" != "$CLAUDE_VERSION" ]; then
-  npm install --global --prefix "$RUNTIME/cli" "@anthropic-ai/claude-code@$CLAUDE_VERSION"
+if [ ! -x "$RUNTIME/cli/bin/codex" ] || [ "$("$RUNTIME/cli/bin/codex" --version | cut -d ' ' -f 2)" != "$CODEX_VERSION" ]; then
+  npm install --global --prefix "$RUNTIME/cli" "@openai/codex@$CODEX_VERSION"
 fi
-"$RUNTIME/cli/bin/claude" --version
+"$RUNTIME/cli/bin/codex" --version
 printf 'Runtime installed for user %s at %s\n' "$(id -un)" "$RUNTIME"
 printf 'No account login or model call has been performed.\n'
