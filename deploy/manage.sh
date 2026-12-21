@@ -17,6 +17,7 @@ usage() {
   if [[ -z "$english" ]]; then
     cat <<'HELP'
 用法：
+  manage.sh quick [--host HOST]        快速安装，默认自签证书和 8787 端口
   manage.sh setup                      首次安装（交互）：逐项询问，获取镜像，启动，显示汇总
   manage.sh init --host HOST [--mode fingerprint|certificate|nginx]
     [--data ABSOLUTE_PATH] [--control-port 8787]
@@ -47,6 +48,7 @@ HELP
   fi
   cat <<'HELP'
 Usage:
+  manage.sh quick [--host HOST]        quick install, pinned certificate and port 8787
   manage.sh setup                      interactive first install: asks, gets the image, starts, prints a summary
   manage.sh init --host HOST [--mode fingerprint|certificate|nginx]
     [--data ABSOLUTE_PATH] [--control-port 8787]
@@ -65,8 +67,7 @@ Requires Docker Engine + Compose v2+, Bash, OpenSSL, curl, tar.
 Use sudo if your user cannot access Docker. Config defaults to .local/cxdt.env;
 set PROXY_DEPLOY_CONFIG to manage a different isolated installation.
 Set PROXY_COMPOSE_FILE when managing an image-only standalone compose.yml.
-The image is the prebuilt one of this program's version (ghcr.io/zgfei12138/cxdt:X.Y.Z), built here
-when it cannot be pulled. CC_DESK_TUNNEL_BUILD=1 always builds here, CC_DESK_TUNNEL_BUILD=0 never does.
+The default is a local build. CC_DESK_TUNNEL_BUILD=1 always builds here, CC_DESK_TUNNEL_BUILD=0 never does.
 upgrade fetches the newest release; CC_DESK_TUNNEL_VERSION=X.Y.Z picks another.
 After an install with sudo, `sudo cxdt-server COMMAND` runs this script from anywhere.
 Uninstall keeps all data; backup/restore pause the service. To move to another server, back up here, install
@@ -187,7 +188,7 @@ prepare_image() {
 }
 # The newest release's server archive (or CC_DESK_TUNNEL_VERSION's), checked against its SHA256SUMS.
 fetch_release() {
-  local releases=https://github.com/zgfei12138/cxdt/releases name version current
+  local releases=https://github.com/zgFei12138/cc-desk-tunnel/releases name version current
   local listed="$releases/latest/download"
   if [[ -n "${CC_DESK_TUNNEL_VERSION:-}" ]]; then
     [[ "$CC_DESK_TUNNEL_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] \
@@ -306,6 +307,43 @@ command="${1:-help}"
 shift || true
 case "$command" in
   help|--help|-h) usage; exit ;;
+  quick)
+    if [[ -f "$CONFIG" ]]; then
+      load
+      say "已检测到 CXDT 配置，保留原地址、证书和凭据，忽略初始化参数。" \
+        "Reusing the existing CXDT configuration. Initialization arguments are ignored."
+    else
+      args=()
+      host=''
+      while (($#)); do
+        [[ $# -ge 2 ]] || fail "$1 缺少值。" "Missing value for $1"
+        case "$1" in
+          --host) host="$(host_of "$2")" ;;
+          --control-port|--data) args+=("$1" "$2") ;;
+          *) fail "未知参数 $1，其他选项请用 setup。" "Unknown option $1. Use setup for advanced settings." ;;
+        esac
+        shift 2
+      done
+      if [[ -z "$host" ]]; then
+        [[ -t 0 ]] || fail "需要指定 --host 服务器IP或域名。" "Supply --host HOST."
+        host="$(host_of "$(ask "$(t "客户端能访问的服务器 IPv4 或域名" "Server IPv4 address or DNS name")")")"
+      fi
+      bash "${BASH_SOURCE[0]}" init --host "$host" "${args[@]}"
+      load
+    fi
+    link_command
+    if ! running; then
+      say "首次构建需要几分钟。中断后可重新执行同一安装命令。" \
+        "The first build takes several minutes. Rerun the same command after an interruption."
+      if [[ ! -f "$CONFIG.built" ]] || ! docker image inspect "$PROXY_IMAGE" >/dev/null 2>&1; then
+        prepare_image
+        touch "$CONFIG.built"
+      fi
+      dc up -d --no-build
+    fi
+    wait_healthy
+    summary
+    exit ;;
   setup)
     if [[ -f "$CONFIG" ]]; then
       say "已有部署配置（${CONFIG}），跳过问答，准备镜像并启动。" \

@@ -4,18 +4,29 @@
 
 当前为 **0.1.0 预览版**，基于 [CC Desk Tunnel](https://github.com/sun168567/cc-desk-tunnel) 0.3.31。服务端固定使用 Codex CLI 0.179.0 的 App Server。请使用独立数据目录，保留原 CCDT 部署与历史。旧版 Claude 会话不会自动转换。
 
-## 在 Linux 服务器上部署
+## 第一步，在 Linux 服务器安装
 
-需要 Docker Engine、Compose v2、Bash、OpenSSL 和可连接 npm、nodejs.org 及 Ubuntu 软件源的网络。将服务端压缩包解到新目录，进入该目录。源码检出也可以直接运行以下命令。
+在服务器的 SSH 终端运行以下命令。客户端在另一台电脑上安装。
 
 ```bash
-bash deploy/manage.sh init --host YOUR_HOST
-bash deploy/manage.sh build
-bash deploy/manage.sh up
-bash deploy/manage.sh summary
+curl -fsSL https://raw.githubusercontent.com/zgFei12138/cc-desk-tunnel/v0.1.0/deploy/install.sh | sudo bash
 ```
 
-把 YOUR_HOST 换为客户端可访问的主机名或 IP。默认使用自签名证书和 TCP 8787。将地址、指纹和服务凭据保存在安全位置。建议仅对自己的设备或 VPN 开放。不要将部署汇总贴到公开页面。使用受信任证书时，可在初始化时指定 `--mode certificate --cert /path/fullchain.pem --key /path/privkey.pem`。
+填写 Windows 能访问的服务器 IPv4 地址或域名。默认用 TCP 8787、自签名证书和随机服务凭据。第一次构建需要几分钟，服务健康检查通过后会显示**服务地址、证书指纹和服务凭据**。请妥善保存这三项，不要公开部署汇总。只向自己的设备或 VPN 开放端口。
+
+- 已经下载源码或[服务端包](https://github.com/zgFei12138/cc-desk-tunnel/releases/tag/v0.1.0)时，在解压目录运行 `sudo bash deploy/install.sh`。需要指定端口时用 `sudo bash deploy/install.sh --host YOUR_HOST --control-port 18787`。已有域名证书或 nginx 反代时用 `sudo bash deploy/install.sh setup`。
+- 需要 Linux x64 或 arm64、Docker Engine、Compose v2、BuildKit、Bash、curl、tar、OpenSSL 和 sha256sum。Ubuntu 上缺少组件时会询问是否通过 apt 安装。其他发行版请先装好 Docker 和 Compose。构建需要能访问 GitHub、Docker Hub、Ubuntu 软件源、nodejs.org 和 npm。
+- 在线安装使用 `/opt/cxdt`，默认数据目录为 `/srv/cxdt`。中断后可重跑，已有配置会复用。用 `sudo cxdt-server summary` 再看连接信息，`sudo cxdt-server status` 查看状态，`sudo cxdt-server logs` 查看日志。
+
+## 第二步，在 Windows 电脑安装
+
+从 [GitHub 预览版](https://github.com/zgFei12138/cc-desk-tunnel/releases/tag/v0.1.0) 下载 Windows x64 的 `.exe`，双击安装，在开始菜单打开 **Codex Desk Tunnel**。在线安装器约 4.3 MB，安装时会从 GitHub 和 nodejs.org 下载约 300 MB 的 Electron、Node.js、PowerShell 和 OpenSSH 组件并校验 SHA-256。使用完整离线包时无需下载这些组件。两种方式均无需在客户端安装 Codex。
+
+1. 将服务端显示的服务地址、证书指纹和服务凭据填入连接窗口，核对无误后点击连接。
+2. 在「设置与账号」中登录 ChatGPT，或设置 OpenAI API 密钥。请勿把 OpenAI 密钥填在服务凭据栏。
+3. 打开项目并新建会话。设备上的命令会先显示脚本等待审批。用其他设备接管前，请保持项目电脑的客户端在线。
+
+预览包没有代码签名。请核对发布页的 SHA-256，若 Windows 提示来源未知，请确认文件来源后再决定是否安装。
 
 ## 在 Linux x64 项目电脑上使用
 
@@ -54,8 +65,14 @@ CXDT_CODEX="$PWD/.local/codex/node_modules/.bin/codex" npm run test:codex
 
 测试在 Linux 上使用真实 Codex、WebSocket 和 SSH。独立的临时目录和模拟 Responses 服务使测试无需真实账号或付费调用。详见 [验证记录](docs/cxdt-validation.md)。从源码运行客户端可用 `npm run cxdt -- --help`，桌面版可用 `npm run desktop`。直接启动服务端须显式设置 `PROXY_ADAPTER=codex`、服务凭据、TLS 和数据目录。默认开发模式仅模拟对话。
 
+## 打包
+
+- 在 Windows x64 上运行 `npm run setup:desktop`、`npm run prepare:windows:package`、`npm run package:windows`。原生构建会启动客户端进行离线检查。
+- 在 Linux 上安装 NSIS 3、unzip 和 curl，运行 `npm run package:windows:cross` 交叉构建。脚本核对组件下载的 SHA-256，产物在 `artifacts/windows/`。加上 `-- --online` 生成在线安装器。交叉构建不会启动 Windows 应用。
+- 用 `bash deploy/test-quick.sh` 验证安装和重试流程，使用临时目录和模拟 Docker。
+
 ## 预览版边界
 
 - CLI 使用 CXDT 自己的交互界面。Codex 原生 TUI 仅做过独立的顺序恢复验证。
-- Claude 专用设置、设备 MCP、浏览器工具、记忆同步、旧版安装器及自动更新尚未完成迁移。部分上游文档、测试及内部模块保留原名。请以本页为准，勿运行旧版在线安装脚本。
+- Claude 专用设置、设备 MCP、浏览器工具、记忆同步、自动更新尚未完成迁移。部分上游文档、测试及内部模块保留原名。请以本页为准，勿运行旧版在线安装脚本。
 - 上游版权和许可见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。本项目独立维护，与 OpenAI 和 Anthropic 无隶属关系。

@@ -77,10 +77,12 @@ test('server archives contain a fresh Web build without local data or desktop de
     'NOTICE',
     'LICENSE',
     'deploy/manage.sh',
+    'deploy/install.sh',
     'deploy/docker/Dockerfile',
+    'deploy/docker/build.sh',
   ])
     assert.ok(entries.includes(name));
-  assert.ok(!entries.includes('deploy/install.sh'));
+  assert.ok(!entries.includes('deploy/test-quick.sh'));
   assert.ok(entries.includes('packages/i18n/src/index.ts'));
   assert.ok(!entries.some((entry) => /node_modules|\.env|private-test|desktop\/dist/.test(entry)));
   assert.equal(

@@ -63,7 +63,11 @@ export const posixService = {
 // are packages a separately started process of the program loads, which no bundle holds. The SSH library is
 // always one of them: the file panel's SFTP uses it in the main process (files.mjs), and it is not bundled for
 // its optional native parts.
-export async function stageDesktop(root, app, { description, files = [], dependencies: own = [] }) {
+export async function stageDesktop(
+  root,
+  app,
+  { description, files = [], dependencies: own = [], platform = process.platform },
+) {
   const dependencies = [...new Set(['ssh2', ...own])];
   mkdirSync(app, { recursive: true });
   rmSync(join(app, 'node_modules'), { recursive: true, force: true });
@@ -77,7 +81,7 @@ export async function stageDesktop(root, app, { description, files = [], depende
     // A package is for one system, the one it is built on. With that written into the bridge, what it would
     // only do on another system falls out of the bundle: the Windows package holds nothing of the SSH
     // service of macOS and Linux, and theirs nothing of the one of Windows.
-    define: { 'process.platform': JSON.stringify(process.platform) },
+    define: { 'process.platform': JSON.stringify(platform) },
     ssr: { noExternal: true },
     build: {
       ssr: true,
@@ -140,15 +144,19 @@ export async function stageDesktop(root, app, { description, files = [], depende
 // cxdt, the terminal client, with what it imports bundled into one ccdt.mjs in `outDir`, and the scripts of its SSH
 // service that it loads by path beside it. `desktop`: the cxdt the desktop package carries, run by the desktop's own
 // program and updated with it rather than by itself.
-export async function bundleCcdt(root, outDir, { version, desktop = false }) {
-  const windows = process.platform === 'win32';
+export async function bundleCcdt(
+  root,
+  outDir,
+  { version, desktop = false, platform = process.platform },
+) {
+  const windows = platform === 'win32';
   await viteBuild({
     configFile: false,
     root,
     logLevel: 'warn',
     // As for the desktop bridge: a package is for the system it is built on, and holds only what that one runs.
     define: {
-      'process.platform': JSON.stringify(process.platform),
+      'process.platform': JSON.stringify(platform),
       __CCDT_VERSION__: JSON.stringify(version),
       __CCDT_DESKTOP__: JSON.stringify(desktop),
     },
@@ -187,11 +195,11 @@ export async function bundleCcdt(root, outDir, { version, desktop = false }) {
 export async function stageCcdt(
   root,
   directory,
-  { version, desktop = false, arch = process.arch },
+  { version, desktop = false, arch = process.arch, platform = process.platform },
 ) {
   mkdirSync(directory, { recursive: true });
-  await bundleCcdt(root, directory, { version, desktop });
-  if (process.platform === 'win32') {
+  await bundleCcdt(root, directory, { version, desktop, platform });
+  if (platform === 'win32') {
     writeFileSync(join(directory, 'cxdt.cmd'), WINDOWS_LAUNCHER);
     writeFileSync(join(directory, 'cxdt'), GIT_BASH_LAUNCHER);
   } else {
@@ -200,7 +208,7 @@ export async function stageCcdt(
     writeFileSync(join(directory, 'bin', 'cxdt'), POSIX_LAUNCHER);
     chmodSync(join(directory, 'bin', 'cxdt'), 0o755);
   }
-  await addNode(root, directory, arch);
+  await addNode(root, directory, arch, platform);
 }
 
 // The staged cxdt as an electron-builder resource. electron-builder leaves out the node_modules at the root of
@@ -298,7 +306,7 @@ export const POSIX_LAUNCHER =
 
 // The Node cxdt runs with, of a pinned release, wherever cxdt is packaged: on its own and in the Windows desktop
 // installer alike. From https://nodejs.org/dist/v24.22.2/SHASUMS256.txt.
-const NODE = '24.22.2';
+export const NODE = '24.22.2';
 export const nodeRuntimes = {
   'win32-x64': ['win-x64.zip', 'ca1bff5d8ead13c9f2ea404a176db46bd430704d5b5113734049fa365e7799e2'],
   'darwin-arm64': [
@@ -321,13 +329,14 @@ export const nodeRuntimes = {
 
 // Puts that Node, checked against the hash above, into `directory` as node.exe or node; the download is kept in
 // .tools for the next build.
-export async function addNode(root, directory, arch = process.arch) {
-  const windows = process.platform === 'win32';
+export async function addNode(root, directory, arch = process.arch, platform = process.platform) {
+  const windows = platform === 'win32';
   // The system's own tar, which reads .zip on Windows; a shell may put another one first on the PATH.
-  const tar = windows
-    ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe')
-    : 'tar';
-  const [suffix, sha256] = nodeRuntimes[`${process.platform}-${arch}`];
+  const tar =
+    process.platform === 'win32'
+      ? join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe')
+      : 'tar';
+  const [suffix, sha256] = nodeRuntimes[`${platform}-${arch}`];
   const name = `node-v${NODE}-${suffix}`;
   const cached = join(root, '.tools', name);
   if (!existsSync(cached)) {
@@ -340,7 +349,9 @@ export async function addNode(root, directory, arch = process.arch) {
     throw new Error(`Checksum mismatch for ${name}`);
   const extracted = mkdtempSync(join(tmpdir(), 'cxdt-node-'));
   const inside = `${name.replace(/\.(zip|tar\.gz)$/, '')}/${windows ? 'node.exe' : 'bin/node'}`;
-  execFileSync(tar, ['-xf', cached, '-C', extracted, inside]);
+  if (windows && process.platform !== 'win32')
+    execFileSync('unzip', ['-q', cached, inside, '-d', extracted]);
+  else execFileSync(tar, ['-xf', cached, '-C', extracted, inside]);
   cpSync(join(extracted, inside), join(directory, windows ? 'node.exe' : 'node'));
   rmSync(extracted, { recursive: true, force: true });
 }

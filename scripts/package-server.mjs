@@ -48,6 +48,7 @@ export function packageServer(root, output) {
         'README.md',
         'NOTICE',
         'LICENSE',
+        'deploy/install.sh',
         'deploy/manage.sh',
         'deploy/compose.yml',
         'deploy/docker',

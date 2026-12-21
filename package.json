@@ -36,6 +36,7 @@
     "package:server": "node scripts/package-server.mjs",
     "prepare:windows": "pwsh.exe -NoLogo -NoProfile -File scripts/prepare-windows.ps1",
     "prepare:windows:package": "pwsh.exe -NoLogo -NoProfile -File scripts/prepare-windows.ps1 -IncludePowerShell",
+    "package:windows:cross": "node scripts/package-windows-cross.mjs",
     "package:windows": "node scripts/package-windows.mjs",
     "package:macos": "node scripts/package-macos.mjs",
     "package:linux": "node scripts/package-linux.mjs",
@@ -44,6 +45,7 @@
     "desktop": "npm run start --workspace @cc-desk-tunnel/desktop"
   },
   "devDependencies": {
+    "@electron/asar": "3.4.1",
     "@playwright/test": "1.63.0",
     "@types/node": "24.10.1",
     "electron-builder": "26.15.3",

@@ -36,6 +36,7 @@
 !deploy/
 !deploy/docker/
 !deploy/docker/Dockerfile
+!deploy/docker/build.sh
 !deploy/docker/entrypoint.sh
 !deploy/docker/healthcheck.mjs
 !deploy/docker/runtime-level

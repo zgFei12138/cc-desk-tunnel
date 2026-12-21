@@ -1579,7 +1579,7 @@ ipcMain.handle('proxy:disconnect', closeBridge);
 
 // Windows files notifications under this identity; the installer gives the shortcut the same one.
 if (process.platform === 'win32')
-  app.setAppUserModelId(app.isPackaged ? 'io.github.ccdesktunnel.desktop' : process.execPath);
+  app.setAppUserModelId(app.isPackaged ? 'io.github.zgfei12138.cxdt' : process.execPath);
 // Each window has storage of its own: a sign-in window's is in memory and goes with it; a connection's window has
 // its connection's partition (see connections.cjs). Pictures on this computer are served to both; neither may ask
 // for a permission.
