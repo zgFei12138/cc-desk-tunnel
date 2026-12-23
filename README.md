@@ -16,6 +16,8 @@ Claude Code on your own server, working on every computer you own.
 
 **简体中文** · [English](README.en.md)
 
+**使用 Codex？请前往 [CXDT 0.1.0 预览版](https://github.com/zgFei12138/cc-desk-tunnel/releases/tag/v0.1.0)（[安装指南](https://github.com/zgFei12138/cc-desk-tunnel/blob/v0.1.0/README.md)）。**
+
 [📥 下载](https://github.com/sun168567/cc-desk-tunnel/releases/latest) ·
 [🚀 快速开始](#快速开始) ·
 [🖼️ 界面预览](#界面预览) ·
